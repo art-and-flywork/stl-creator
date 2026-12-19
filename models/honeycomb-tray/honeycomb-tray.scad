@@ -15,7 +15,6 @@ wall = 3; // front, sides and back plate
 floor_t = 5; // bottom
 back_rise = 30; // the back plate stands this much above the front and sides
 back_corner_r = 21; // round top corners of the back plate
-edge_r = 3; // round inner top edges of the walls
 
 // Clip grid of the honeycomb wall: holes are 41 mm apart side to side and
 // 47.2 mm apart up and down. The four clips sit as far apart as fits.
@@ -74,7 +73,6 @@ module back_plate() {
 
 // Sides, front and bottom, open at the top, without the back plate.
 module box() {
-  r = min(edge_r, wall);
   difference() {
     translate([-w / 2, -d, 0]) cube([w, d - wall + eps, wall_h]);
     // inside
@@ -82,25 +80,6 @@ module box() {
     // perforated front
     translate([0, -d + wall + eps, 0]) rotate([90, 0, 0])
       linear_extrude(wall + 2 * eps) front_holes();
-    // round the inner top edge of the front (profile in y–z, along x)
-    translate([-inner_w / 2, 0, 0]) rotate([90, 0, 90])
-      linear_extrude(inner_w) edge_round([-d, wall_h], 1);
-    // and of both sides (profile in x–z, along y), up to the back plate
-    for (sx = [-1, 1])
-      mirror([sx < 0 ? 1 : 0, 0, 0])
-        translate([0, -wall, 0]) rotate([90, 0, 0])
-          linear_extrude(d - wall + eps) edge_round([w / 2, wall_h], -1);
-  }
-}
-
-// 2D cut that rounds the inner top edge of a wall whose outer face is at
-// corner.x and whose inside lies toward `inward` (+1 or -1) from it.
-module edge_round(corner, inward) {
-  r = min(edge_r, wall);
-  difference() {
-    translate([inward > 0 ? corner.x - eps : corner.x - wall - eps, corner.y - r])
-      square([wall + 2 * eps, r + eps]);
-    translate([corner.x, corner.y - r]) circle(r);
   }
 }
 
@@ -108,7 +87,7 @@ module edge_round(corner, inward) {
 module front_holes() {
   x_max = w / 2 - wall - hole_margin;
   z_min = floor_t + hole_margin;
-  z_max = wall_h - edge_r - hole_margin;
+  z_max = wall_h - wall - hole_margin;
   zc = (z_min + z_max) / 2;
   pitch = sqrt(3) * hole_r + hole_web; // centre to centre of touching neighbours
   dx = pitch * sqrt(3) / 2; // between columns
