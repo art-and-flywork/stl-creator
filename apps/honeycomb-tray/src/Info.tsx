@@ -26,6 +26,14 @@ const FAQ = [
     a: 'It stands 30 mm above the front and sides, so the top clips sit higher and the tray hangs steady when it is full.',
   },
   {
+    q: 'How big does the label get?',
+    a: 'The label goes on the back plate above the tray, between the round corners. The text is scaled to fill that space as far as it fits, so short words get bigger letters. The preview under the text box shows the size in mm.',
+  },
+  {
+    q: 'Can I make the front lower?',
+    a: 'Yes, with “Lower front”. The sides then slope down from the back plate to the front. The front always keeps at least 25 mm, so things stay in.',
+  },
+  {
     q: 'What is the opening in the bottom for?',
     a: 'Dust, crumbs and small bits fall through instead of piling up. Make it as wide as the inside for a sleeve with feet, or set it to 0 for a closed bottom.',
   },
@@ -42,9 +50,9 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
       lead={
         <>
           Set the width, height and depth of a tray for the{' '}
-          <Ext href={WALL_URL}>Honeycomb storage wall</Ext> by RostaP, and how wide the opening in the bottom is. The
-          front gets a honeycomb pattern and the back gets four clips on the wall's hole grid. Download one STL,
-          ready to print.
+          <Ext href={WALL_URL}>Honeycomb storage wall</Ext> by RostaP, how low the front is, how many dividers it
+          has and how wide the opening in the bottom is, and put a label on top. The front gets a honeycomb pattern
+          and the back gets four clips on the wall's hole grid. Download one STL, ready to print.
         </>
       }
       sections={[
@@ -67,11 +75,16 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
               </li>
               <li>
                 <strong>Opening in the bottom.</strong> Its sides are at 45° and its top is a bridge. If a wide bridge
-                sags on your printer, make the opening narrower or turn up the fan for bridges.
+                sags on your printer, make the opening narrower or turn up the fan for bridges. Dividers over the
+                opening bridge from front to back as well.
               </li>
               <li>
                 <strong>Honeycomb front.</strong> A 0.4 mm nozzle and 0.2 mm layers print the holes cleanly. Slow
                 outer walls help the small hexagons stay sharp.
+              </li>
+              <li>
+                <strong>Label.</strong> The text is cut 1 mm deep. Bold fonts and letters of 8 mm or more print
+                cleanest; thin script fonts can fill in.
               </li>
               <li>
                 <strong>Filament.</strong> PLA works for light things. PETG is tougher and gives the clips a little

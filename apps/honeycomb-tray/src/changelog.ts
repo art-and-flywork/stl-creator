@@ -9,6 +9,9 @@ export const CHANGELOG: Changelog = [
     date: '2026-12-19',
     changes: [
       'First release: a tray with a honeycomb front and four wall clips, in your own width, height and depth, with an optional opening in the bottom.',
+      'Make the front lower than the sides, so you can reach in more easily.',
+      'Split the tray with up to 4 dividers.',
+      'Put a label on the back plate above the tray, in any Google font; it is sized to fit.',
     ],
   },
 ]

@@ -10,11 +10,20 @@ width = 112; // outside width
 height = 175; // overall height, back plate included
 depth = 41; // front to back, back plate included (clips not counted)
 bottom_hole = 70; // opening in the bottom; 0 = solid bottom
+front_drop = 0; // how much lower the front is than the sides at the back
+dividers = 0; // inner walls side to side, 0 to 4
+label_text = ""; // cut into the top of the back plate, above the tray
+label_width = 0; // width of the text (mm); 0 = as wide as fits (the app measures it)
+font = ""; // e.g. "Roboto:style=Bold"; empty uses OpenSCAD's default font
 
 wall = 3; // front, sides and back plate
 floor_t = 5; // bottom
 back_rise = 30; // the back plate stands this much above the front and sides
 back_corner_r = 21; // round top corners of the back plate
+divider_t = 2; // inner walls
+min_front = 25; // the front never gets lower than this
+text_depth = 1; // how deep the label is cut into the back plate
+label_margin = 4; // free space around the label
 
 // Clip grid of the honeycomb wall: holes are 41 mm apart side to side and
 // 47.2 mm apart up and down. The four clips sit as far apart as fits.
@@ -40,8 +49,13 @@ h = max(height, min_height);
 d = max(depth, min_depth);
 wall_h = h - back_rise; // front and side walls
 inner_w = w - 2 * wall;
+front_h = max(wall_h - max(front_drop, 0), min(min_front, wall_h));
+divs = min(max(round(dividers), 0), 4);
 gap = min(max(bottom_hole, 0), inner_w);
 corner_r = min(back_corner_r, back_rise - 1, w / 2 - 1);
+// Label area: the part of the back plate above the tray, between the round
+// corners.
+label_box = [max(w - 2 * corner_r, 10), max(back_rise - 2 * label_margin, 4)];
 
 clips_x = clip_pitch_x * floor((w - 2 * clip_margin_x - clip_width) / clip_pitch_x);
 clips_z = clip_pitch_z * floor((h - 2 * clip_margin_z - clip_height) / clip_pitch_z);
@@ -54,11 +68,18 @@ module tray() {
   difference() {
     union() {
       back_plate();
-      box();
+      intersection() {
+        union() {
+          box();
+          dividers();
+        }
+        side_profile();
+      }
       for (sx = [-1, 1], sz = [-1, 1])
         translate([sx * clips_x / 2, 0, h / 2 + sz * clips_z / 2]) wall_clip();
     }
     if (gap > 0) bottom_opening();
+    if (label_text != "") label();
   }
 }
 
@@ -83,11 +104,42 @@ module box() {
   }
 }
 
+// Sides that slope from full height at the back down to the front, seen
+// from the side and extruded across the whole width.
+module side_profile() {
+  translate([-w / 2 - 1, 0, 0]) rotate([90, 0, 90])
+    linear_extrude(w + 2)
+      polygon([[-d - 1, -1], [1, -1], [1, wall_h], [-wall, wall_h], [-d, front_h], [-d - 1, front_h]]);
+}
+
+// Inner walls that split the tray into equal compartments, front to back.
+module dividers() {
+  if (divs > 0) {
+    pitch = (inner_w + divider_t) / (divs + 1);
+    for (i = [1:divs])
+      translate([-inner_w / 2 - divider_t + i * pitch, -d + wall / 2, 0])
+        cube([divider_t, d - wall, wall_h]);
+  }
+}
+
+// Text cut into the back plate above the tray, scaled to fit the label area.
+// The app measures the text in its font and passes label_width so it fits
+// both ways; without it, the text fills the width.
+module label() {
+  // without a measured width, guess about 0.7 × the height per letter
+  lw = min(label_width > 0 ? label_width : label_box.y * 0.7 * len(label_text), label_box.x);
+  translate([0, -wall - eps, h - back_rise / 2])
+    rotate([90, 0, 0]) mirror([0, 0, 1])
+      linear_extrude(text_depth + eps)
+        resize([lw, 0], auto = [false, true])
+          text(label_text, size = 10, font = font, halign = "center", valign = "center");
+}
+
 // Hexagonal holes that fit whole inside the front, centred.
 module front_holes() {
   x_max = w / 2 - wall - hole_margin;
   z_min = floor_t + hole_margin;
-  z_max = wall_h - wall - hole_margin;
+  z_max = front_h - wall - hole_margin;
   zc = (z_min + z_max) / 2;
   pitch = sqrt(3) * hole_r + hole_web; // centre to centre of touching neighbours
   dx = pitch * sqrt(3) / 2; // between columns

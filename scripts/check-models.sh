@@ -43,6 +43,9 @@ $s models/honeycomb-tray/honeycomb-tray.scad -D bottom_hole=106
 $s models/honeycomb-tray/honeycomb-tray.scad -D width=72 -D height=80 -D depth=20
 $s models/honeycomb-tray/honeycomb-tray.scad -D width=250 -D height=250 -D depth=150
 $s models/honeycomb-tray/honeycomb-tray.scad -D width=72 -D height=250 -D bottom_hole=66
+$s models/honeycomb-tray/honeycomb-tray.scad -D dividers=4 -D front_drop=120
+$s models/honeycomb-tray/honeycomb-tray.scad -D width=72 -D height=80 -D dividers=4 -D front_drop=25 -D 'label_text="Bits"'
+$s models/honeycomb-tray/honeycomb-tray.scad -D 'label_text="Pens and pencils"' -D label_width=60
 
 $s models/keycaps/key.scad
 $s models/keycaps/key.scad -D 'legend_text=""' -D 'bump="on"'

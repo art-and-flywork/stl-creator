@@ -17,6 +17,10 @@ so its overhangs print without supports.
   browser.
 - **Bottom opening**: cut through the full depth with 45° sides; the side
   walls always stay as feet.
+- **Lower front**: the sides slope from full height at the back plate down to
+  the front.
+- **Label**: on the back plate above the tray, between the round corners
+  (`label_box`), scaled with `resize()` to `label_width`.
 
 | Variable | Meaning |
 | --- | --- |
@@ -24,6 +28,11 @@ so its overhangs print without supports.
 | `height` | overall height, back plate included (mm) |
 | `depth` | front to back, back plate included (mm) |
 | `bottom_hole` | width of the opening in the bottom; 0 = solid (mm) |
+| `front_drop` | how much lower the front is than the sides at the back (mm); the front keeps at least 25 mm |
+| `dividers` | inner walls side to side, 0 to 4 |
+| `label_text` | text cut 1 mm into the back plate above the tray |
+| `label_width` | width of the label text (mm); the app measures the text in its font so it fits both ways; 0 = a rough guess |
+| `font` | font for the label, e.g. `"Roboto:style=Bold"` |
 
 Wall thickness, hole size and clip margins are fixed in the model.
 Do not use `minkowski()` — it is too slow for in-browser OpenSCAD.

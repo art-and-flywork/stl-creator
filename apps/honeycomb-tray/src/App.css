@@ -1,1 +1,41 @@
 /* Honeycomb tray styles; the shared layout comes from @stl-creator/stl-kit. */
+
+.label-input {
+  height: 48px !important;
+  font-size: 22px;
+  text-align: center;
+}
+
+.label-preview {
+  margin: 0;
+}
+
+.label-preview svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.label-preview .plate {
+  fill: var(--plastic);
+  stroke: currentColor;
+  stroke-width: 0.4;
+}
+
+.label-preview .area {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.25;
+  stroke-dasharray: 1 1;
+  opacity: 0.5;
+}
+
+.label-preview text {
+  fill: currentColor;
+}
+
+.label-preview figcaption {
+  margin-top: 4px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
