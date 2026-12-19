@@ -16,6 +16,7 @@ without supports. Arcs use `$fa`/`$fs`, so bigger corners get more segments.
 | `corner_radius` | how soft the corners are (mm) |
 | `handle_length` | tip-to-tip length of the press handle (mm) |
 | `handle_height` | how tall the handle stands above the press (mm) |
+| `handle_width` | thickness of the round grip rim (mm) |
 
 Wall thickness, press clearance and plate details are fixed in the model.
 Do not use `minkowski()` — it is too slow for in-browser OpenSCAD.

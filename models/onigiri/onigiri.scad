@@ -8,13 +8,13 @@ corners = 3; // 3 = classic triangle, up to 5
 corner_radius = 12; // how soft the corners are (mm)
 handle_length = 38; // tip-to-tip length of the press handle (mm)
 handle_height = 25; // how tall the handle stands above the press plate (mm)
+handle_width = 7; // thickness of the round grip rim (mm)
 
 wall = 3.5;
 clearance = 0.4; // press sits loose inside the ring
 base_t = 2.5;
 lip_h = 4;
 plate_margin = 6; // base plate beyond the ring
-handle_width = 10; // thickness of the round grip rim (Y)
 handle_web = 3; // thin panel inside the rim
 gap = 10; // space between parts on the plate
 
@@ -34,8 +34,9 @@ corner_r = min(max(corner_radius, 0.5), max_corner_r);
 // the tips in further.
 press_min_w = (diameter - 2 * clearance) * cos(180 / corners);
 handle_max = press_min_w - 5;
-handle_l = min(max(handle_length, handle_width + 4), max(handle_max, handle_width + 4));
-handle_h = max(handle_height, handle_width + 2);
+grip_d = min(max(handle_width, 4), 14);
+handle_l = min(max(handle_length, grip_d + 4), max(handle_max, grip_d + 4));
+handle_h = max(handle_height, grip_d + 2);
 
 // Rounded regular n-gon whose overall width is about `d`.
 module profile(d) {
@@ -56,7 +57,7 @@ module rim_profile(r) {
 // Arched handle: a round rim (two posts and a top bar with rounded bends)
 // around a thin panel, like a dumbbell in cross-section.
 module handle() {
-  r = handle_width / 2;
+  r = grip_d / 2;
   xc = handle_l / 2 - r; // post centre lines
   zt = handle_h - r; // top bar centre line
   bend = max(min(8, xc, zt), 0.01);
