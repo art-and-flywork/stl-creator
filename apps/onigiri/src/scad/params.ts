@@ -8,6 +8,7 @@ export interface Params {
   corner_radius: number
   handle_length: number
   handle_height: number
+  handle_width: number
 }
 
 const SETTINGS = [
@@ -17,6 +18,7 @@ const SETTINGS = [
   'corner_radius',
   'handle_length',
   'handle_height',
+  'handle_width',
 ] as const
 
 /** Defaults read from onigiri.scad itself (only the settings, not its internals). */
@@ -36,6 +38,7 @@ export const RANGES = {
   corner_radius: { min: 2, max: 40, step: 0.5, unit: 'mm' },
   handle_length: { min: 15, max: 90, step: 1, unit: 'mm' },
   handle_height: { min: 10, max: 40, step: 1, unit: 'mm' },
+  handle_width: { min: 3, max: 7, step: 0.5, unit: 'mm' },
 } satisfies Record<string, Range>
 
 export const CORNER_OPTIONS = [
@@ -87,6 +90,7 @@ export function clampParams(params: Params): Params {
     corner_radius: clampRange(params.corner_radius, RANGES.corner_radius),
     handle_length: clampHandleLength(params.handle_length, diameter, corners),
     handle_height: clampRange(params.handle_height, RANGES.handle_height),
+    handle_width: clampRange(params.handle_width, RANGES.handle_width),
   }
 }
 
