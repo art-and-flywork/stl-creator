@@ -1,3 +1,4 @@
+import honeycombTrayImage from './images/honeycomb-tray.png'
 import keycapsImage from './images/keycaps.png'
 import keychainImage from './images/keychain.png'
 import onigiriImage from './images/onigiri.png'
@@ -40,6 +41,15 @@ export const CREATORS: Creator[] = [
     devPort: 5174,
     path: '/onigiri/',
     image: onigiriImage,
+  },
+  {
+    id: 'honeycomb-tray',
+    name: 'Honeycomb wall tray',
+    tagline: 'A tray with clips for the honeycomb storage wall, in your own width, height and depth.',
+    keywords: ['honeycomb', 'wall', 'storage', 'tray', 'box', 'bin', 'holder', 'organizer', 'hexagon', 'stl', '3d print'],
+    devPort: 5175,
+    path: '/honeycomb-tray/',
+    image: honeycombTrayImage,
   },
   {
     id: 'keychain',
