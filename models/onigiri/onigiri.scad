@@ -8,14 +8,14 @@ corners = 3; // 3 = classic triangle, up to 5
 corner_radius = 12; // how soft the corners are (mm)
 handle_length = 38; // tip-to-tip length of the press handle (mm)
 handle_height = 25; // how tall the handle stands above the press plate (mm)
-handle_width = 7; // thickness of the round grip rim (mm)
+handle_width = 5; // thickness of the round grip rim (mm)
 
 wall = 3.5;
 clearance = 0.4; // press sits loose inside the ring
 base_t = 2.5;
 lip_h = 4;
 plate_margin = 6; // base plate beyond the ring
-handle_web = 3; // thin panel inside the rim
+handle_web = 3; // thin panel inside the rim (at most half the rim)
 gap = 10; // space between parts on the plate
 
 // Arcs get more segments as they grow: at most 2° or 0.4 mm per segment,
@@ -34,7 +34,8 @@ corner_r = min(max(corner_radius, 0.5), max_corner_r);
 // the tips in further.
 press_min_w = (diameter - 2 * clearance) * cos(180 / corners);
 handle_max = press_min_w - 5;
-grip_d = min(max(handle_width, 4), 14);
+grip_d = min(max(handle_width, 3), 14);
+web_t = min(handle_web, grip_d / 2);
 handle_l = min(max(handle_length, grip_d + 4), max(handle_max, grip_d + 4));
 handle_h = max(handle_height, grip_d + 2);
 
@@ -81,7 +82,7 @@ module handle() {
         }
   // panel
   rotate([90, 0, 0])
-    linear_extrude(handle_web, center = true)
+    linear_extrude(web_t, center = true)
       hull() {
         translate([-xc, 0]) square([2 * xc, max(post_h, 0.01)]);
         for (side = [-1, 1]) translate([side * (xc - bend), post_h]) circle(r = bend);

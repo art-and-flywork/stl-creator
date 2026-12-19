@@ -38,7 +38,7 @@ export const RANGES = {
   corner_radius: { min: 2, max: 40, step: 0.5, unit: 'mm' },
   handle_length: { min: 15, max: 90, step: 1, unit: 'mm' },
   handle_height: { min: 10, max: 40, step: 1, unit: 'mm' },
-  handle_width: { min: 5, max: 12, step: 0.5, unit: 'mm' },
+  handle_width: { min: 3, max: 7, step: 0.5, unit: 'mm' },
 } satisfies Record<string, Range>
 
 export const CORNER_OPTIONS = [
