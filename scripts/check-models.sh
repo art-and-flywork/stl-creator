@@ -36,6 +36,17 @@ PIECES=3 $s models/onigiri/onigiri.scad -D handle_length=90 -D handle_height=40
 PIECES=3 $s models/onigiri/onigiri.scad -D handle_width=3
 PIECES=3 $s models/onigiri/onigiri.scad -D handle_width=7
 
+$s models/honeycomb-tray/honeycomb-tray.scad
+$s models/honeycomb-tray/honeycomb-tray.scad -D bottom_hole=0
+$s models/honeycomb-tray/honeycomb-tray.scad -D bottom_hole=106
+# smallest and biggest trays, a full-width opening on a narrow one
+$s models/honeycomb-tray/honeycomb-tray.scad -D width=72 -D height=80 -D depth=20
+$s models/honeycomb-tray/honeycomb-tray.scad -D width=250 -D height=250 -D depth=150
+$s models/honeycomb-tray/honeycomb-tray.scad -D width=72 -D height=250 -D bottom_hole=66
+$s models/honeycomb-tray/honeycomb-tray.scad -D dividers=4 -D front_drop=120
+$s models/honeycomb-tray/honeycomb-tray.scad -D width=72 -D height=80 -D dividers=4 -D front_drop=25 -D 'label_text="Bits"'
+$s models/honeycomb-tray/honeycomb-tray.scad -D 'label_text="Pens and pencils"' -D label_width=60
+
 $s models/keycaps/key.scad
 $s models/keycaps/key.scad -D 'legend_text=""' -D 'bump="on"'
 $s models/keycaps/key.scad -D row=0 -D 'legend_text="ESC"'
