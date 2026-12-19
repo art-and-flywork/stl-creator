@@ -33,6 +33,8 @@ PIECES=3 $s models/onigiri/onigiri.scad -D corner_radius=2
 PIECES=3 $s models/onigiri/onigiri.scad -D corner_radius=20
 PIECES=3 $s models/onigiri/onigiri.scad -D handle_length=30 -D handle_height=10
 PIECES=3 $s models/onigiri/onigiri.scad -D handle_length=90 -D handle_height=40
+PIECES=3 $s models/onigiri/onigiri.scad -D handle_width=3
+PIECES=3 $s models/onigiri/onigiri.scad -D handle_width=7
 
 $s models/keycaps/key.scad
 $s models/keycaps/key.scad -D 'legend_text=""' -D 'bump="on"'

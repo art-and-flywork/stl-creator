@@ -125,6 +125,13 @@ export default function App() {
               hint="how tall the grip is"
               onChange={(v) => set('handle_height', v)}
             />
+            <Slider
+              label="Handle thickness"
+              value={params.handle_width}
+              range={RANGES.handle_width}
+              hint="how thick the round rim is"
+              onChange={(v) => set('handle_width', v)}
+            />
           </Section>
 
           <button type="button" className="link reset-all" onClick={() => setParams({ ...DEFAULTS })}>
