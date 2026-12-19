@@ -5,6 +5,15 @@ import type { Changelog } from '@stl-creator/stl-kit'
 // version: patch for fixes, minor for new settings, major for a new design.
 export const CHANGELOG: Changelog = [
   {
+    version: '1.3.0',
+    date: '2026-12-19',
+    changes: [
+      'New press handle: an arched grip with a round rim that prints without supports.',
+      'Set how thick the handle is, from 3 to 7 mm (5 mm by default).',
+      'Smoother rounded corners on bigger molds.',
+    ],
+  },
+  {
     version: '1.2.0',
     date: '2026-10-21',
     changes: [
