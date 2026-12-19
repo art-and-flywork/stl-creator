@@ -27,8 +27,8 @@ app has its own `CLAUDE.md` and `PLAN.md`.
   shared `usageSection()` and `COMMON_FAQ`, and "Made with ❤️ by Art &
   Flywork" (`MadeBy`, with the Ko-fi tip control) at the bottom of the panel.
 - Every creator has a changelog in `src/changelog.ts` (newest first). Its
-  newest version shows in the info sheet's title block, the list under
-  "Version history". Add an entry for every change a visitor can see or print:
+  newest version shows in the info sheet's title block, the list on the
+  sheet's own "Version history" page. Add an entry for every change a visitor can see or print:
   patch for fixes, minor for new settings, major for a new design.
 - Personal use is free; tips go through Ko-fi (`SupportLink` opens the tip
   panel in a dialog; `KOFI_URL` / `KOFI_EMBED_URL` in the kit). Commercial
