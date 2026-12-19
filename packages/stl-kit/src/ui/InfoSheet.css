@@ -226,3 +226,32 @@
   font-size: 13px;
   color: var(--muted);
 }
+
+.changelog {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 20px;
+}
+
+.changelog h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.changelog time {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.info-article .changelog ul {
+  margin: 0;
+  gap: 4px;
+  list-style: disc;
+}

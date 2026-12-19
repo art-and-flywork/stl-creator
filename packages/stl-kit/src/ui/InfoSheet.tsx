@@ -1,5 +1,6 @@
 import { useCallback, useRef, type MouseEvent, type ReactNode } from 'react'
 import { SupportLink } from '../catalog/support'
+import { currentVersion, formatReleaseDate, type Changelog } from '../changelog'
 import { SheetDialog } from './SheetDialog'
 import './InfoSheet.css'
 
@@ -16,17 +17,23 @@ interface Props {
   title: string
   lead: ReactNode
   sections: InfoSection[]
-  /** The drawing's title block, bottom right; the first entry spans the width. */
+  /** The drawing's title block, bottom right; the first entry spans the width. The version is added. */
   titleBlock: { label: string; value: string }[]
+  /** Every version of the creator, newest first; shown as the last section. */
+  changelog: Changelog
 }
 
 /**
  * About a creator, as a drawing sheet over it: a contents list on the left,
  * the sections, and a title block. Every creator has one, with at least
- * print tips, a FAQ and the "Use & license" section (usageSection()).
+ * print tips, a FAQ and the "Use & license" section (usageSection()), and a
+ * changelog: its newest version goes in the title block, the full list in a
+ * "Version history" section at the end.
  */
-export function InfoSheet({ open, onClose, title, lead, sections, titleBlock }: Props) {
+export function InfoSheet({ open, onClose, title, lead, sections: own, titleBlock, changelog }: Props) {
   const scroller = useRef<HTMLDivElement>(null)
+  const sections = [...own, historySection(changelog)]
+  const details = [...titleBlock, { label: 'Version', value: currentVersion(changelog) }]
   const toTop = useCallback(() => scroller.current?.scrollTo(0, 0), [])
 
   const jump = (event: MouseEvent, id: string) => {
@@ -68,7 +75,7 @@ export function InfoSheet({ open, onClose, title, lead, sections, titleBlock }: 
 
       <footer className="title-block" aria-label="Drawing details">
         <dl>
-          {titleBlock.map((item, i) => (
+          {details.map((item, i) => (
             <div key={item.label} className={i === 0 ? 'wide' : undefined}>
               <dt>{item.label}</dt>
               <dd>{item.value}</dd>
@@ -119,6 +126,30 @@ export const COMMON_FAQ: { q: string; a: ReactNode }[] = [
     ),
   },
 ]
+
+/** "Version history": what changed in each version, newest first. */
+function historySection(changelog: Changelog): InfoSection {
+  return {
+    id: 'version-history',
+    title: 'Version history',
+    body: (
+      <ol className="changelog">
+        {changelog.map((release) => (
+          <li key={release.version}>
+            <h3>
+              {release.version} <time dateTime={release.date}>{formatReleaseDate(release.date)}</time>
+            </h3>
+            <ul>
+              {release.changes.map((change) => (
+                <li key={change}>{change}</li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    ),
+  }
+}
 
 /** "Use & license": the same terms for every creator. */
 export function usageSection(): InfoSection {

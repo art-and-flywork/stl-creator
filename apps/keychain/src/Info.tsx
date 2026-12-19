@@ -1,4 +1,5 @@
 import { COMMON_FAQ, Faq, InfoSheet, usageSection } from '@stl-creator/stl-kit'
+import { CHANGELOG } from './changelog'
 
 const FAQ = [
   {
@@ -47,6 +48,7 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
         { id: 'faq', title: 'FAQ', body: <Faq items={FAQ} /> },
         usageSection(),
       ]}
+      changelog={CHANGELOG}
       titleBlock={[
         { label: 'Title', value: 'Name keychain creator' },
         { label: 'Units', value: 'mm' },
