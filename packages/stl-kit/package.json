@@ -8,6 +8,7 @@
     "./scad": "./src/scad.ts",
     "./catalog": "./src/catalog/index.ts",
     "./analytics": "./src/analytics.ts",
+    "./changelog": "./src/changelog.ts",
     "./worker": "./src/render/worker.ts",
     "./fonts": "./src/fonts/index.ts",
     "./styles/base.css": "./src/styles/base.css",

@@ -1,6 +1,7 @@
 import { COMMON_FAQ, Ext, Faq, InfoSheet, usageSection } from '@stl-creator/stl-kit'
 import { ProfileStrip } from './components/ProfileStrip'
 import { DEFAULTS } from './scad/params'
+import { CHANGELOG } from './changelog'
 import './Info.css'
 
 // Original DCS values, from the comments in models/keycaps/profile.scad
@@ -169,6 +170,7 @@ export function Info({ open, onClose }: Props) {
         usageSection(),
         { id: 'made-with', title: 'Made with', body: <MadeWith /> },
       ]}
+      changelog={CHANGELOG}
       titleBlock={[
         { label: 'Title', value: 'Keycap STL, Sofle keycap configurator' },
         { label: 'Profile', value: 'DCS-inspired' },
