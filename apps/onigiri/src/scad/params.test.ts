@@ -15,8 +15,8 @@ describe('DEFAULTS', () => {
       height: 35,
       corners: 3,
       corner_radius: 12,
-      handle_length: 30,
-      handle_height: 15,
+      handle_length: 38,
+      handle_height: 25,
     })
   })
 })
