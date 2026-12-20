@@ -1,27 +1,29 @@
-// Angled marker holder in two parts: a block with a grid of square cells
-// that lean forward, and a wall plate that hangs on the honeycomb storage
+// Angled marker holder in two parts: a block with rows of square cells that
+// slope down into it, and a wall plate that hangs on the honeycomb storage
 // wall. The block slides down over two tapered rails on the plate, or stands
 // on its own on a table.
-// Seen from the side, the block has an upright back, a top that rises to the
-// front, and the open cells facing forward and up.
-// Both parts are modelled standing, as they print: bottom on the bed, front
-// toward -y, back toward +y. All sizes in mm. The app overrides these with -D.
+// Seen from the side, the block has an upright front and back and a flat
+// bottom. The cells open in the front, stacked above each other, and run
+// down toward the back at `angle`; the top runs parallel to them.
+// Both parts are modelled standing, as they are used: bottom on the bed,
+// front toward -y, back toward +y. All sizes in mm. The app overrides these
+// with -D.
 
 include <../honeycomb-tray/clip.scad>
 
 part = "both"; // "both", "holder" or "wall"
 columns = 3; // markers side by side
-rows = 4; // markers from top to bottom of the open face
-tilt = 45; // how far the markers lean forward, in degrees from upright
+rows = 4; // rows of markers, stacked in the front
+angle = 30; // slope of the markers, in degrees above level
 marker_size = 16; // thickness of a round marker, or the side of a square one
 divider = 1.6; // dividers between the cells
-cell_depth = 45; // how deep a marker goes in
+cell_depth = 45; // how deep a marker goes in, along its middle
 
 play = 1; // a cell is this much wider than the marker
-rim = 2.4; // outer walls around the cells
+rim = 2.4; // outer walls around the cells, and the top
 floor_t = 2.4; // closed end of the cells
 base = 3; // under the lowest cell
-back_min = 35; // the upright back is at least this tall (room for the rails)
+back_min = 35; // the back is at least this tall (room for the rails)
 
 // Tapered dovetail between the block and the wall plate: wide at the bottom,
 // narrow at the top, so the block wedges itself tight as it slides down.
@@ -50,32 +52,30 @@ eps = 0.01;
 
 cols = min(max(round(columns), 1), 12);
 rws = min(max(round(rows), 1), 12);
-a = min(max(tilt, 0), 60);
+a = min(max(angle, 15), 80);
 cell = marker_size + play;
 pitch = cell + divider;
-
-// The cells, in their own tilted frame: across (x), from the top row to the
-// bottom row (u) and into the cell (v, from the closed end to the opening).
-grid_w = cols * pitch - divider + 2 * rim;
-grid_u = rws * pitch - divider + 2 * rim;
-grid_v = cell_depth + floor_t;
 
 // Room behind the cells for the grooves.
 back = dt_depth + dt_play + 2;
 
-// Corners of the cell box seen from the side, as [y, z] with the front
-// toward -y: the markers point forward and up, `a` from upright.
-//   p0 closed end, top row     p1 opening, top row
-//   p2 closed end, bottom row  p3 opening, bottom row
-lift = base + grid_u * sin(a);
-p0 = [-back, lift];
-p1 = p0 + grid_v * [-sin(a), cos(a)];
-p2 = p0 + grid_u * [-cos(a), -sin(a)];
-p3 = p1 + grid_u * [-cos(a), -sin(a)];
+grid_w = cols * pitch - divider + 2 * rim;
 
-back_h = max(p0.y, back_min);
-block_d = -min(p1.x, p3.x);
-block_h = max(p1.y, back_h);
+// Side view: y toward the back, z up. A cell runs from the front down
+// toward the back at `a` above level.
+// The deepest point of a cell is the upper corner of its closed end; it stays
+// `back` in front of the back.
+block_d = (cell_depth + floor_t) * cos(a) + cell / 2 * sin(a) + back;
+// Where the middle of each row meets the front: the lowest row keeps `base`
+// under the lower corner of its closed end, the others stack above it.
+row_z0 = base + (cell_depth + floor_t) * sin(a) + cell / 2 * cos(a);
+function row_z(j) = row_z0 + (rws - 1 - j) * pitch / cos(a);
+// The top runs parallel to the cells, `rim` above the top row.
+top_front = row_z(0) + (cell / 2 + rim) / cos(a);
+top_back = top_front - block_d * tan(a);
+
+back_h = max(top_back, back_min);
+block_h = max(top_front, back_h);
 
 rail_len = back_h - dt_stop;
 rail_x = max(grid_w / 2 - dt_margin - dt_neck / 2, 0);
@@ -103,31 +103,27 @@ module holder() {
     translate([-grid_w / 2, 0, 0]) rotate([90, 0, 90])
       linear_extrude(grid_w)
         profile();
-    tilted() cells();
+    cells();
     rails(dt_play, rail_len + 1, 0);
   }
 }
 
-// Side profile: the cell box, filled down to the bed and back to an upright
-// back of at least back_min.
+// Side profile: upright front and back, flat bottom, the top parallel to the
+// cells, and at least back_min tall at the back.
 module profile() {
   hull() {
-    polygon([p0, p1, p3, p2]);
-    polygon([[0, 0], [0, back_h], [-back, back_h], [min(p1.x, p3.x), 0]]);
-    polygon([[p2.x, 0], [p3.x, 0], [p3.x, p3.y], [p2.x, p2.y]]);
+    polygon([[0, 0], [-block_d, 0], [-block_d, top_front], [0, top_back]]);
+    polygon([[0, 0], [0, back_h], [-eps, back_h]]);
   }
 }
 
-// From the tilted frame to the block: the closed end of the top row sits at
-// p0, the cells open toward the front.
-module tilted() {
-  translate([0, p0.x, p0.y]) rotate([a, 0, 0]) children();
-}
-
+// Square cells: from in front of the block (so the front cuts the opening)
+// down along the slope to the closed end, `cell_depth` along the middle.
 module cells() {
   for (i = [0:cols - 1], j = [0:rws - 1])
-    translate([(i - (cols - 1) / 2) * pitch - cell / 2, -(rim + j * pitch + cell), floor_t])
-      cube([cell, cell, grid_v]);
+    translate([(i - (cols - 1) / 2) * pitch, -block_d, row_z(j)])
+      rotate([-a, 0, 0])
+        translate([-cell / 2, -cell, -cell / 2]) cube([cell, cell_depth + cell, cell]);
 }
 
 // Wall plate with four clips on the back and the rails on the front.

@@ -22,8 +22,8 @@ const FAQ = [
     ),
   },
   {
-    q: 'Why do the markers lean forward?',
-    a: 'So you see the caps and their colour names from the front. Set the angle to 0 for markers standing straight up.',
+    q: 'Why do the markers lie at an angle?',
+    a: 'So the caps point at you and you read their colour names from the front, while the markers rest in the cells and can’t slide out. A higher angle makes the holder taller and less deep.',
   },
   {
     q: 'What thickness should I set?',
@@ -45,7 +45,7 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
       title="About the angled marker holder"
       lead={
         <>
-          Set how many markers go side by side and in how many rows, how far they lean, how thick they are and how deep
+          Set how many markers go side by side and in how many rows, how steep they lie, how thick they are and how deep
           the cells are. You get a holder that stands on a table, and a wall plate for the{' '}
           <Ext href={WALL_URL}>Honeycomb storage wall</Ext> by RostaP that the holder slides onto. Download both in
           one STL, or each on its own.
@@ -58,8 +58,13 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
           body: (
             <ul>
               <li>
-                <strong>Print both parts standing.</strong> Print the STL as exported: the holder on its flat bottom,
-                the wall plate upright with the clips pointing back. No supports needed.
+                <strong>Lay the holder on its side.</strong> In the slicer, turn the holder 90° so one side lies on the
+                bed. Then the cells print as upright walls with short bridges, without supports. Standing up, the
+                underside of each cell overhangs too much below about 45°.
+              </li>
+              <li>
+                <strong>Print the wall plate standing.</strong> Upright with the clips pointing back, as exported. The
+                clips then have their pointed side down; no supports needed.
               </li>
               <li>
                 <strong>Low infill for the holder.</strong> The block is solid under the cells. 10–15% infill keeps it
@@ -73,10 +78,6 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
                 <strong>Fit of the rails.</strong> The grooves have 0.3 mm of room all round and taper like the rails, so the holder wedges tight as it slides down. If it is too tight,
                 clean the grooves or scale the holder up by 1% in the slicer; if it rattles, print the wall plate at
                 101%.
-              </li>
-              <li>
-                <strong>Steep angles.</strong> The cells print without supports. Past about 45° the upper side of each cell
-                overhangs more and can get a little rough; slow outer walls help.
               </li>
               <li>
                 <strong>Filament.</strong> PLA is fine for the holder. PETG gives the clips a little flex, so they snap

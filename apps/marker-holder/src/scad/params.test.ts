@@ -7,7 +7,7 @@ describe('DEFAULTS', () => {
       part: 'both',
       columns: 3,
       rows: 4,
-      tilt: 45,
+      angle: 30,
       marker_size: 16,
       divider: 1.6,
       cell_depth: 45,
@@ -17,8 +17,8 @@ describe('DEFAULTS', () => {
 
 describe('clampParams', () => {
   it('keeps counts whole and inside their range', () => {
-    const p = clampParams({ ...DEFAULTS, columns: 30.4, rows: 0, tilt: 80 })
-    expect(p).toMatchObject({ columns: RANGES.columns.max, rows: 1, tilt: 60 })
+    const p = clampParams({ ...DEFAULTS, columns: 30.4, rows: 0, angle: 5 })
+    expect(p).toMatchObject({ columns: RANGES.columns.max, rows: 1, angle: 15 })
   })
 
   it('falls back to both parts for an unknown part', () => {
@@ -28,12 +28,12 @@ describe('clampParams', () => {
 
 describe('holderSize', () => {
   it('matches the model for the defaults', () => {
-    // 3 × 18.6 − 1.6 + 4.8 = 59 wide; open face 77.6 mm, cells 47.4 mm deep at 45°
-    expect(holderSize(DEFAULTS)).toEqual({ width: 59, depth: 95, height: 91 })
+    // 3 × 18.6 − 1.6 + 4.8 = 59 wide; cells 47.4 mm deep at 30°, 4 rows stacked in front
+    expect(holderSize(DEFAULTS)).toEqual({ width: 59, depth: 52, height: 111 })
   })
 
-  it('is a plain box when upright', () => {
-    expect(holderSize({ ...DEFAULTS, tilt: 0 })).toEqual({ width: 59, depth: 84, height: 50 })
+  it('gets taller and shallower when steeper', () => {
+    expect(holderSize({ ...DEFAULTS, angle: 60 })).toEqual({ width: 59, depth: 37, height: 182 })
   })
 })
 
@@ -43,7 +43,7 @@ describe('toDefines', () => {
       'part="both"',
       'columns=3',
       'rows=4',
-      'tilt=45',
+      'angle=30',
       'marker_size=16',
       'divider=1.6',
       'cell_depth=45',

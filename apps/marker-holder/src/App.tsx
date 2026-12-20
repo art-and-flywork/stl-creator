@@ -98,15 +98,15 @@ export default function App() {
               label="Rows"
               value={params.rows}
               range={RANGES.rows}
-              hint={`top to bottom; ${markers(params.columns * params.rows)} in all`}
+              hint={`stacked in the front; ${markers(params.columns * params.rows)} in all`}
               onChange={(v) => set('rows', v)}
             />
             <Slider
               label="Angle"
-              value={params.tilt}
-              range={RANGES.tilt}
-              hint="how far the markers lean forward; 0 is upright"
-              onChange={(v) => set('tilt', v)}
+              value={params.angle}
+              range={RANGES.angle}
+              hint="slope of the markers; higher is steeper"
+              onChange={(v) => set('angle', v)}
             />
             <Slider
               label="Marker thickness"

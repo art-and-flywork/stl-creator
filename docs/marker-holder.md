@@ -12,8 +12,8 @@ the app loads both model folders into the render worker under `/models/`
 | UI | OpenSCAD | Notes |
 | --- | --- | --- |
 | Side by side | `columns` | 1–10 markers |
-| Rows | `rows` | 1–8 rows, top to bottom of the open face |
-| Angle | `tilt` | 0–60°; the markers lean forward |
+| Rows | `rows` | 1–8 rows, stacked in the upright front |
+| Angle | `angle` | 15–80° above level; the cells slope down to the back |
 | Marker thickness | `marker_size` | 8–30 mm, round or square; the cell is 1 mm wider |
 | Dividers | `divider` | 1.2–6 mm between the cells |
 | Cell depth | `cell_depth` | 15–80 mm |
