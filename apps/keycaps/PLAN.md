@@ -1,8 +1,7 @@
 # Plan: keycaps app
 
-A web app where you configure the custom DCS-based keycaps from
-[sofle-optimized-DCS-keycaps](https://github.com/mcbrwr/sofle-optimized-DCS-keycaps),
-preview them in 3D and download STLs. Everything runs in the browser:
+A web app where you configure the custom sculpted keycaps from
+[models/keycaps](../../models/keycaps), preview them in 3D and download STLs. Everything runs in the browser:
 OpenSCAD compiled to WebAssembly renders the existing `.scad` files, so the
 model keeps a single source of truth.
 
@@ -120,7 +119,7 @@ From `layouts/sofle.scad`: `left`, `right` (legend grids), `thumb_length`,
       `#set=` link with base64url JSON of the settings that differ from
       the defaults, plus mode and font. Opening one shows a notice with a
       way back to your own settings.
-- [ ] Presets: "original DCS", "this profile".
+- [ ] Presets for the row profile.
 - [ ] Cache STLs by parameter hash so switching back is instant.
 - [x] Side-view diagram of the rows (like `images/profile-side.png`).
 

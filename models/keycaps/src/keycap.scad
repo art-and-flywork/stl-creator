@@ -1,4 +1,4 @@
-// A sculpted keycap: a hollow body that narrows from a DCS-sized footprint to
+// A sculpted keycap: a hollow body that narrows from a standard 1u footprint to
 // a smaller, tilted top with a cylindrical dish and a bevelled edge, a Cherry
 // MX stem, and optionally a homing bump, an inset legend and thin "tines" on
 // the first layer that hold the stem while printing. All sizes in mm.

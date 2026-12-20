@@ -73,8 +73,8 @@ export const CREATORS: Creator[] = [
   {
     id: 'keycaps',
     name: 'Sofle keycaps',
-    tagline: 'DCS-style keycaps for the Sofle — one key or the whole set, free STL.',
-    keywords: ['keycaps', 'keyboard', 'mechanical', 'sofle', 'legend', 'dcs', 'stl', '3d print'],
+    tagline: 'Sculpted keycaps for the Sofle — one key or the whole set, free STL.',
+    keywords: ['keycaps', 'keyboard', 'mechanical', 'sofle', 'legend', 'sculpted', 'stl', '3d print'],
     devPort: 5171,
     path: '/keycaps/',
     image: keycapsImage,

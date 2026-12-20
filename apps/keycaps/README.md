@@ -1,8 +1,7 @@
 # Keycaps
 
-Web app to configure the
-[Sofle DCS-based keycaps](https://github.com/mcbrwr/sofle-optimized-DCS-keycaps),
-preview them in 3D and download STLs. OpenSCAD runs in the browser via
+Web app to configure the sculpted Sofle keycaps in
+[models/keycaps](../../models/keycaps), preview them in 3D and download STLs. OpenSCAD runs in the browser via
 WebAssembly.
 
 Pick a row, drag the sliders, choose a legend font from Google Fonts, and

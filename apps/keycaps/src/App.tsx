@@ -198,7 +198,7 @@ export default function App() {
           <MoreCreators />
           <h1>Sofle keycaps</h1>
           <p>
-            DCS-style keycaps for a Sofle keyboard — one key or the full set, with your own legends. Download the
+            Sculpted keycaps for a Sofle keyboard — one key or the full set, with your own legends. Download the
             STL.{' '}
             <button type="button" className="link about" onClick={() => setInfoOpen(true)}>
               Print tips, FAQ &amp; license

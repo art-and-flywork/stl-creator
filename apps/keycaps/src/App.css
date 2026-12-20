@@ -17,13 +17,6 @@
   cursor: pointer;
 }
 
-.profile polygon.compare {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 0.3;
-  stroke-dasharray: 0.8 0.6;
-}
-
 .profile polygon {
   fill: #e4e7e3;
   stroke: #9aa49f;
@@ -31,11 +24,11 @@
   stroke-linejoin: round;
 }
 
-.profile.pickable .row:hover polygon:not(.compare) {
+.profile.pickable .row:hover polygon {
   fill: #d8ddd8;
 }
 
-.profile .row.active polygon:not(.compare) {
+.profile .row.active polygon {
   fill: var(--mat);
   stroke: var(--mat-deep);
 }
