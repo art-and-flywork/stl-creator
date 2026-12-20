@@ -37,7 +37,7 @@ toward -y. With `part = "both"` they stand side by side, holder on the left.
 | `part` | `"both"`, `"holder"` or `"wall"` |
 | `columns` | markers side by side, 1–12 |
 | `rows` | rows stacked in the front, 1–12 |
-| `angle` | slope of the cells above level, 15–80° |
+| `angle` | slope of the cells above level, 25–60° |
 | `marker_size` | thickness of a round marker or side of a square one (mm); the cell gets `play` (1 mm) extra |
 | `divider` | thickness of the dividers between cells (mm) |
 | `cell_depth` | how deep a marker goes in (mm) |

@@ -29,7 +29,7 @@ export const PART_OPTIONS: { value: Part; label: string }[] = [
 export const RANGES = {
   columns: { min: 1, max: 10, step: 1 },
   rows: { min: 1, max: 8, step: 1 },
-  angle: { min: 15, max: 80, step: 1, unit: '°' },
+  angle: { min: 25, max: 60, step: 1, unit: '°' },
   marker_size: { min: 8, max: 30, step: 0.5, unit: 'mm' },
   divider: { min: 1.2, max: 6, step: 0.2, unit: 'mm' },
   cell_depth: { min: 15, max: 80, step: 1, unit: 'mm' },

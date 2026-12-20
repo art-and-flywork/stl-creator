@@ -49,8 +49,8 @@ $s models/honeycomb-tray/honeycomb-tray.scad -D 'label_text="Pens and pencils"' 
 
 # holder and wall plate side by side, or one of them
 PIECES=2 $s models/marker-holder/marker-holder.scad
-PIECES=2 $s models/marker-holder/marker-holder.scad -D angle=15
-PIECES=2 $s models/marker-holder/marker-holder.scad -D angle=80 -D cell_depth=80
+PIECES=2 $s models/marker-holder/marker-holder.scad -D angle=25
+PIECES=2 $s models/marker-holder/marker-holder.scad -D angle=60 -D cell_depth=80
 PIECES=2 $s models/marker-holder/marker-holder.scad -D columns=1 -D rows=1 -D marker_size=8 -D cell_depth=15
 PIECES=2 $s models/marker-holder/marker-holder.scad -D columns=10 -D rows=8 -D marker_size=30 -D divider=6
 $s models/marker-holder/marker-holder.scad -D 'part="holder"'

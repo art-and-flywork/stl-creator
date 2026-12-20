@@ -18,7 +18,7 @@ describe('DEFAULTS', () => {
 describe('clampParams', () => {
   it('keeps counts whole and inside their range', () => {
     const p = clampParams({ ...DEFAULTS, columns: 30.4, rows: 0, angle: 5 })
-    expect(p).toMatchObject({ columns: RANGES.columns.max, rows: 1, angle: 15 })
+    expect(p).toMatchObject({ columns: RANGES.columns.max, rows: 1, angle: 25 })
   })
 
   it('falls back to both parts for an unknown part', () => {

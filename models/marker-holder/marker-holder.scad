@@ -52,7 +52,7 @@ eps = 0.01;
 
 cols = min(max(round(columns), 1), 12);
 rws = min(max(round(rows), 1), 12);
-a = min(max(angle, 15), 80);
+a = min(max(angle, 25), 60);
 cell = marker_size + play;
 pitch = cell + divider;
 
