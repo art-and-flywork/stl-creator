@@ -6,7 +6,7 @@ const WALL_URL = 'https://www.printables.com/model/152592-honeycomb-storage-wall
 const FAQ = [
   {
     q: 'What are the two parts?',
-    a: 'The holder is a block with a grid of cells for your markers, at the angle you pick. The wall plate clips onto the honeycomb storage wall and has two tapered rails on the front. The holder slides down over those rails until it sits tight, and lifts off again to take it to your desk.',
+    a: 'The holder is a block with a grid of cells for your markers, at the angle you pick. The wall plate clips onto the honeycomb storage wall and has two tapered grooves in the front. The two rails on the back of the holder slide down into them until it sits tight, and lifts off again to take it to your desk.',
   },
   {
     q: 'Do I need the wall plate?',
@@ -63,8 +63,9 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
                 underside of each cell overhangs too much below about 45°.
               </li>
               <li>
-                <strong>Print the wall plate standing.</strong> Upright with the clips pointing back, as exported. The
-                clips then have their pointed side down; no supports needed.
+                <strong>Print the wall plate lying down.</strong> Turn it so the flat front with the grooves lies on the
+                bed and the clips point up. That is quick and needs no supports. The rails on the holder stick out
+                only 4 mm, so the holder still lies fine on its side.
               </li>
               <li>
                 <strong>Low infill for the holder.</strong> The outer walls are open lattice, the rest of the block is solid between the cells. 10–15% infill keeps it
@@ -76,7 +77,7 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
               </li>
               <li>
                 <strong>Fit of the rails.</strong> The grooves have 0.3 mm of room all round and taper like the rails, so the holder wedges tight as it slides down. If it is too tight,
-                clean the grooves or scale the holder up by 1% in the slicer; if it rattles, print the wall plate at
+                clean the grooves or print the wall plate at 101% in the slicer; if it rattles, print the holder at
                 101%.
               </li>
               <li>

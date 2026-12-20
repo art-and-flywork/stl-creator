@@ -33,7 +33,7 @@ describe('holderSize', () => {
   })
 
   it('gets taller and shallower when steeper', () => {
-    expect(holderSize({ ...DEFAULTS, angle: 60 })).toEqual({ width: 59, depth: 37, height: 182 })
+    expect(holderSize({ ...DEFAULTS, angle: 60 })).toEqual({ width: 59, depth: 38, height: 182 })
   })
 })
 

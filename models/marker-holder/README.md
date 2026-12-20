@@ -13,28 +13,31 @@ A marker holder in two parts:
   lowest row.
 - **Wall plate**: hangs on the [Honeycomb storage wall](https://www.printables.com/model/152592-honeycomb-storage-wall)
   by RostaP with the four clips of the honeycomb tray
-  (`../honeycomb-tray/clip.scad`), and has two tapered dovetail rails on the
-  front: wide at the bottom, narrow at the top.
+  (`../honeycomb-tray/clip.scad`), and has two tapered dovetail grooves in
+  the front, open at the top.
 
-The back of the holder has matching tapered grooves, open at the bottom. The
-holder slides down over the rails and wedges tight; the dovetail keeps it
-against the wall when the markers pull it forward. Off the wall the holder
-stands on the table.
+The back of the holder has two matching tapered dovetail rails: narrow at
+the bottom, wide at the top. The holder slides down into the grooves and
+wedges tight; the dovetail keeps it against the wall when the markers pull
+it forward. Off the wall the holder stands on the table.
 
-Both parts are modelled standing, as they are used: bottom on the bed, front
-toward -y. With `part = "both"` they stand side by side, holder on the left.
+Both parts are modelled standing, as they are used: bottom down, front
+toward -y. The wall plate has a flat front, so it prints lying on that face
+with the clips up. With `part = "both"` they stand side by side, holder on the left.
 
 - **Cells**: `marker_size + play` square, `divider` apart, `cell_depth` deep
   along the middle, with a closed end of `floor_t`. The front cuts the
   openings, so they are a bit taller than wide.
 - **Size**: the block follows the cells. Behind the deepest corner there is
-  room for the grooves (`back`), under the lowest cell a base of `base`, and
+  a solid back wall of `back`, under the lowest cell a base of `base`, and
   `rim` above the top row. The back is at least `back_min` tall, so the rails
   have room.
-- **Rails**: two, `dt_margin` in from the sides; on a narrow holder they
-  merge into one. 0.3 mm of play all round.
+- **Rails**: two, `dt_margin` in from the sides, `dt_depth` out from the
+  back; on a narrow holder they merge into one. The grooves have 0.3 mm of
+  play all round and run straight up out of the plate above the rails.
 - **Wall plate**: as wide and tall as the holder, but never smaller than four
-  clips need (72 × 80 mm).
+  clips need (72 × 80 mm); `plate_t` (8 mm) thick, for the grooves in front
+  and the clips behind.
 
 | Variable | Meaning |
 | --- | --- |

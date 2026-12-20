@@ -1,14 +1,15 @@
 // Angled marker holder in two parts: a block with rows of square cells that
 // slope down into it, and a wall plate that hangs on the honeycomb storage
-// wall. The block slides down over two tapered rails on the plate, or stands
-// on its own on a table.
+// wall. Two tapered rails on the back of the block slide down into grooves
+// in the plate; the block also stands on its own on a table.
 // Seen from the side, the block has an upright front and back. The cells
 // open in the front, stacked above each other, and run down toward the back
 // at `angle`. The bottom has a flat foot at the back and then follows the
 // lowest row. The outer side walls and the top wall have a lattice window
 // at every cell.
-// Both parts are modelled standing, as they are used: bottom on the bed,
-// front toward -y, back toward +y. All sizes in mm. The app overrides these
+// Both parts are modelled standing, as they are used: bottom down, front
+// toward -y, back toward +y. The plate has a flat front, so it prints lying
+// on that face with the clips up. All sizes in mm. The app overrides these
 // with -D.
 
 include <../honeycomb-tray/clip.scad>
@@ -36,19 +37,21 @@ frame = 2.4;
 rib = 1.2;
 lattice = 6;
 
-// Tapered dovetail between the block and the wall plate: wide at the bottom,
-// narrow at the top, so the block wedges itself tight as it slides down.
-dt_neck = 12; // width at the plate, at the bottom
-dt_neck_top = 6; // width at the plate, at the top
+// Tapered dovetail rails on the back of the block, grooves in the plate:
+// narrow at the bottom, wide at the top, so the block wedges itself tight as
+// it slides down. Above the rails the grooves run straight up and out of the
+// top of the plate.
+dt_neck_bottom = 6; // width at the back of the block, at the bottom
+dt_neck = 12; // width at the back of the block, at the top
 dt_depth = 4; // how far a rail sticks out
 dt_angle = 20; // flank angle from straight out
 dt_play = 0.3; // gap all round in the groove
-dt_stop = 6; // closed top of the groove
+dt_stop = 6; // closed bottom of the groove
 dt_margin = 12; // rail centre to the side of the block, at least
 
 // Wall plate with the honeycomb wall's clip grid: holes 41 mm apart side to
 // side, 47.2 mm up and down. Four clips sit as far apart as the plate allows.
-plate_t = 4;
+plate_t = 8; // room for the grooves in front and the clips behind
 plate_corner_r = 6;
 clip_pitch_x = 41;
 clip_pitch_z = 47.2;
@@ -67,8 +70,8 @@ a = min(max(angle, 25), 60);
 cell = marker_size + play;
 pitch = cell + divider;
 
-// Room behind the cells for the grooves.
-back = dt_depth + dt_play + 2;
+// Solid back wall behind the cells, that carries the rails.
+back = 3;
 
 grid_w = cols * pitch - divider + 2 * rim;
 
@@ -116,16 +119,16 @@ if (part == "holder") {
 }
 
 // The block: the side profile across the full width, minus the cells and
-// the grooves.
+// the windows, plus the rails on the back.
 module holder() {
   difference() {
     translate([-grid_w / 2, 0, 0]) rotate([90, 0, 90])
       linear_extrude(grid_w)
         profile();
     cells();
-    rails(dt_play, rail_len + 1, 0);
     windows();
   }
+  rails(0, 0.5);
 }
 
 // Side profile: upright front and back, a flat foot at the back that runs
@@ -188,40 +191,47 @@ module cells() {
         translate([-cell / 2, -cell, -cell / 2]) cube([cell, cell_depth + cell, cell]);
 }
 
-// Wall plate with four clips on the back and the rails on the front.
+// Wall plate with four clips on the back and the grooves in the front.
 module wall_plate() {
-  rotate([90, 0, 0]) translate([0, 0, -eps])
-    linear_extrude(plate_t + eps)
-      hull() {
-        translate([-plate_w / 2, 0]) square([plate_w, plate_h - plate_corner_r]);
-        for (sx = [-1, 1]) translate([sx * (plate_w / 2 - plate_corner_r), plate_h - plate_corner_r]) circle(plate_corner_r);
-      }
-  translate([0, -plate_t + eps, 0]) rails(0, rail_len, eps);
+  difference() {
+    rotate([90, 0, 0]) translate([0, 0, -eps])
+      linear_extrude(plate_t + eps)
+        hull() {
+          translate([-plate_w / 2, 0]) square([plate_w, plate_h - plate_corner_r]);
+          for (sx = [-1, 1]) translate([sx * (plate_w / 2 - plate_corner_r), plate_h - plate_corner_r]) circle(plate_corner_r);
+        }
+    translate([0, -plate_t, 0]) grooves();
+  }
   for (sx = [-1, 1], sz = [-1, 1])
     translate([sx * clips_x / 2, 0, plate_h / 2 + sz * clips_z / 2]) wall_clip();
 }
 
-// Two tapered dovetails from y = 0 toward -y, `h` tall; `grow` makes the
-// groove that fits around a rail, `into` lets a rail reach into the plate.
-// On a narrow block the two rails merge into one.
-module rails(grow, h, into) {
+// Two tapered dovetails from y = 0 toward +y, from dt_stop up to the top of
+// the back. `grow` makes them a groove; `into` lets them reach back past
+// y = 0. On a narrow block the two merge into one.
+module rails(grow, into) {
   for (sx = rail_x > 0 ? [-1, 1] : [0])
-    translate([sx * rail_x, 0, -grow]) dovetail(grow, h + grow, into);
+    translate([sx * rail_x, 0, dt_stop - grow])
+      hull() {
+        linear_extrude(eps) dovetail_section(dt_neck_bottom, grow, into);
+        translate([0, 0, rail_len + grow - eps]) linear_extrude(eps) dovetail_section(dt_neck, grow, into);
+      }
 }
 
-module dovetail(grow, h, into) {
-  hull() {
-    linear_extrude(eps) dovetail_section(dt_neck, grow, into);
-    translate([0, 0, h - eps]) linear_extrude(eps) dovetail_section(dt_neck_top, grow, into);
-  }
+// The grooves: the rails with play, then straight up out of the plate.
+module grooves() {
+  rails(dt_play, 1);
+  for (sx = rail_x > 0 ? [-1, 1] : [0])
+    translate([sx * rail_x, 0, back_h - eps])
+      linear_extrude(plate_h - back_h + 1) dovetail_section(dt_neck, dt_play, 1);
 }
 
 module dovetail_section(neck, grow, into) {
   tip = neck + 2 * dt_depth * tan(dt_angle);
   polygon([
-    [-neck / 2 - grow, into + eps],
-    [neck / 2 + grow, into + eps],
-    [tip / 2 + grow, -dt_depth - grow],
-    [-tip / 2 - grow, -dt_depth - grow],
+    [-neck / 2 - grow, -into],
+    [neck / 2 + grow, -into],
+    [tip / 2 + grow, dt_depth + grow],
+    [-tip / 2 - grow, dt_depth + grow],
   ]);
 }

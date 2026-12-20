@@ -40,7 +40,8 @@ const PLAY = 1 // `play`: a cell is this much wider than the marker
 const RIM = 2.4 // `rim`, also above the top row
 const FLOOR = 2.4 // `floor_t`
 const BASE = 3 // `base`
-const BACK = 4 + 0.3 + 2 // `back`: dovetail depth + play + 2
+const BACK = 3 // `back`: solid wall behind the cells
+const RAILS = 4 // `dt_depth`: the rails stick out behind the back
 const BACK_MIN = 35 // `back_min`
 
 function clampRange(n: number, range: Range): number {
@@ -72,7 +73,7 @@ export function holderSize(params: Params): { width: number; depth: number; heig
   const topFront = lowestRow + ((p.rows - 1) * pitch + cell / 2 + RIM) / Math.cos(a)
   return {
     width: Math.round(p.columns * pitch - p.divider + 2 * RIM),
-    depth: Math.round(along * Math.cos(a) + (cell / 2) * Math.sin(a) + BACK),
+    depth: Math.round(along * Math.cos(a) + (cell / 2) * Math.sin(a) + BACK + RAILS),
     height: Math.round(Math.max(topFront, BACK_MIN)),
   }
 }
