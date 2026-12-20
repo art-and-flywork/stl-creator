@@ -67,7 +67,7 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
                 clips then have their pointed side down; no supports needed.
               </li>
               <li>
-                <strong>Low infill for the holder.</strong> The block is solid under the cells. 10–15% infill keeps it
+                <strong>Low infill for the holder.</strong> The block is mostly solid between the cells; the top has an open lattice. 10–15% infill keeps it
                 light and quick to print; 3 walls are plenty.
               </li>
               <li>

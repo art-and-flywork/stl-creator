@@ -28,12 +28,12 @@ describe('clampParams', () => {
 
 describe('holderSize', () => {
   it('matches the model for the defaults', () => {
-    // 3 × 18.6 − 1.6 + 4.8 = 59 wide; cells 47.4 mm deep at 30°, 4 rows stacked in front
-    expect(holderSize(DEFAULTS)).toEqual({ width: 59, depth: 52, height: 111 })
+    // 3 × 18.6 − 1.6 + 4.8 = 59 wide; cells 47.4 mm deep at 30°, 4 rows and the raised top in front
+    expect(holderSize(DEFAULTS)).toEqual({ width: 59, depth: 52, height: 133 })
   })
 
   it('gets taller and shallower when steeper', () => {
-    expect(holderSize({ ...DEFAULTS, angle: 60 })).toEqual({ width: 59, depth: 37, height: 182 })
+    expect(holderSize({ ...DEFAULTS, angle: 60 })).toEqual({ width: 59, depth: 37, height: 219 })
   })
 })
 

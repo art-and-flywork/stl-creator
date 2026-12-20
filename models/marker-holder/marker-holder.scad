@@ -2,9 +2,10 @@
 // slope down into it, and a wall plate that hangs on the honeycomb storage
 // wall. The block slides down over two tapered rails on the plate, or stands
 // on its own on a table.
-// Seen from the side, the block has an upright front and back and a flat
-// bottom. The cells open in the front, stacked above each other, and run
-// down toward the back at `angle`; the top runs parallel to them.
+// Seen from the side, the block has an upright front and back. The cells
+// open in the front, stacked above each other, and run down toward the back
+// at `angle`. The bottom has a flat foot at the back and then follows the
+// lowest row; the raised top holds an open cross lattice.
 // Both parts are modelled standing, as they are used: bottom on the bed,
 // front toward -y, back toward +y. All sizes in mm. The app overrides these
 // with -D.
@@ -24,6 +25,13 @@ rim = 2.4; // outer walls around the cells, and the top
 floor_t = 2.4; // closed end of the cells
 base = 3; // under the lowest cell
 back_min = 35; // the back is at least this tall (room for the rails)
+foot_min = 0.4; // flat part of the bottom, at the back: at least this share of the depth
+
+// Cross lattice in the raised top, to save filament: a frame of `frame`
+// around ribs of `rib`, `lattice` apart, along and across the cells.
+frame = 2.4;
+rib = 1.2;
+lattice = 6;
 
 // Tapered dovetail between the block and the wall plate: wide at the bottom,
 // narrow at the top, so the block wedges itself tight as it slides down.
@@ -70,12 +78,25 @@ block_d = (cell_depth + floor_t) * cos(a) + cell / 2 * sin(a) + back;
 // under the lower corner of its closed end, the others stack above it.
 row_z0 = base + (cell_depth + floor_t) * sin(a) + cell / 2 * cos(a);
 function row_z(j) = row_z0 + (rws - 1 - j) * pitch / cos(a);
-// The top runs parallel to the cells, `rim` above the top row.
-top_front = row_z(0) + (cell / 2 + rim) / cos(a);
-top_back = top_front - block_d * tan(a);
+row_h = pitch / cos(a); // one row, measured up the front
 
-back_h = max(top_back, back_min);
-block_h = max(top_front, back_h);
+// Top of the wall above the top row, at the front; it runs parallel to the
+// cells. The top of the block rises above it: one row at the front, half a
+// row at the back. The lattice fills that space.
+upper_front = row_z(0) + (cell / 2 + rim) / cos(a);
+upper_back = upper_front - block_d * tan(a);
+top_front = upper_front + row_h;
+top_back = max(upper_back + row_h / 2, back_min);
+
+// The bottom: flat at the back, then up toward the front, parallel to the
+// lowest row and `rim` under it. The flat foot is at least foot_min of the
+// depth, so the block stands steady and sticks to the bed.
+lower_front = row_z(rws - 1) - (cell / 2 + rim) / cos(a);
+foot = max(block_d - lower_front / tan(a), foot_min * block_d);
+bottom_front = (block_d - foot) * tan(a);
+
+back_h = top_back;
+block_h = top_front;
 
 rail_len = back_h - dt_stop;
 rail_x = max(grid_w / 2 - dt_margin - dt_neck / 2, 0);
@@ -105,15 +126,30 @@ module holder() {
         profile();
     cells();
     rails(dt_play, rail_len + 1, 0);
+    translate([-grid_w / 2 - 1, 0, 0]) rotate([90, 0, 90])
+      linear_extrude(grid_w + 2) lattice_holes();
   }
 }
 
-// Side profile: upright front and back, flat bottom, the top parallel to the
-// cells, and at least back_min tall at the back.
+// Side profile: upright front and back, a flat foot at the back that runs
+// up toward the front, and a top that rises to the front.
 module profile() {
-  hull() {
-    polygon([[0, 0], [-block_d, 0], [-block_d, top_front], [0, top_back]]);
-    polygon([[0, 0], [0, back_h], [-eps, back_h]]);
+  polygon([[0, 0], [-foot, 0], [-block_d, bottom_front], [-block_d, top_front], [0, top_back]]);
+}
+
+// The open lattice in the raised top, seen from the side: the space between
+// the wall above the top row and the top, inside a frame, minus the ribs.
+// It stays clear of the grooves at the back.
+module lattice_holes() {
+  difference() {
+    intersection() {
+      offset(delta = -frame)
+        polygon([[-block_d, upper_front], [-block_d, top_front], [0, top_back], [0, upper_back]]);
+      translate([-block_d, 0]) square([block_d - (dt_depth + dt_play + frame), top_front]);
+    }
+    translate([-block_d / 2, (upper_front + top_back) / 2])
+      for (r = [-a, 90 - a], k = [-20:20])
+        rotate(r) translate([-200, k * lattice - rib / 2]) square([400, rib]);
   }
 }
 
