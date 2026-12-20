@@ -47,6 +47,15 @@ $s models/honeycomb-tray/honeycomb-tray.scad -D dividers=4 -D front_drop=120
 $s models/honeycomb-tray/honeycomb-tray.scad -D width=72 -D height=80 -D dividers=4 -D front_drop=25 -D 'label_text="Bits"'
 $s models/honeycomb-tray/honeycomb-tray.scad -D 'label_text="Pens and pencils"' -D label_width=60
 
+# holder and wall plate side by side, or one of them
+PIECES=2 $s models/marker-holder/marker-holder.scad
+PIECES=2 $s models/marker-holder/marker-holder.scad -D tilt=0
+PIECES=2 $s models/marker-holder/marker-holder.scad -D tilt=45 -D hole_depth=80
+PIECES=2 $s models/marker-holder/marker-holder.scad -D columns=1 -D rows=1 -D marker_d=8 -D hole_depth=15
+PIECES=2 $s models/marker-holder/marker-holder.scad -D columns=10 -D rows=8 -D marker_d=30 -D spacing=10
+$s models/marker-holder/marker-holder.scad -D 'part="holder"'
+$s models/marker-holder/marker-holder.scad -D 'part="wall"'
+
 $s models/keycaps/key.scad
 $s models/keycaps/key.scad -D 'legend_text=""' -D 'bump="on"'
 $s models/keycaps/key.scad -D row=0 -D 'legend_text="ESC"'

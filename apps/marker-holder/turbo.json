@@ -1,0 +1,9 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/models/marker-holder/**", "$TURBO_ROOT$/models/honeycomb-tray/clip.scad"]
+    }
+  }
+}

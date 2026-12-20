@@ -13,6 +13,7 @@ apps/
   keychain/    Name tag with a ring                  :5173
   onigiri/     Rice mold (base, ring, press)         :5174
   honeycomb-tray/  Tray for the honeycomb wall       :5175
+  marker-holder/   Angled marker holder + wall plate :5176
 packages/
   stl-kit/     Shared render worker, viewer, fields, catalog
 models/
@@ -21,6 +22,7 @@ models/
   keychain/    Keychain OpenSCAD model
   onigiri/     Onigiri mold OpenSCAD model
   honeycomb-tray/  Honeycomb wall tray OpenSCAD model
+  marker-holder/   Marker holder OpenSCAD model (uses the tray clip)
 scripts/       Model checks, thumbnails, site assembly
 ```
 

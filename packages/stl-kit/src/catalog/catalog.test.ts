@@ -26,6 +26,7 @@ describe('CREATORS', () => {
       '/honeycomb-tray/',
       '/keycaps/',
       '/keychain/',
+      '/marker-holder/',
       '/onigiri/',
       '/vase/',
     ])

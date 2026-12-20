@@ -6,6 +6,7 @@
 - [Vase creator](vase.md) — sides / roundness slider and model notes
 - [Onigiri mold](onigiri.md) — rice mold with diameter, height and corners
 - [Honeycomb wall tray](honeycomb-tray.md) — tray with wall clips for the honeycomb storage wall
+- [Angled marker holder](marker-holder.md) — marker block at an angle, with a wall plate for the honeycomb wall
 - [SEO](seo.md) — titles, descriptions, Open Graph, sitemap per URL
 
 ## Changelog

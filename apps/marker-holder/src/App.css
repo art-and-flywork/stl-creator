@@ -1,0 +1,6 @@
+/* Marker holder styles; the shared layout comes from @stl-creator/stl-kit. */
+.size-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
