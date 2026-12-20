@@ -69,8 +69,7 @@ export function holderSize(params: Params): { width: number; depth: number; heig
   const along = p.cell_depth + FLOOR
   const a = (p.angle * Math.PI) / 180
   const lowestRow = BASE + along * Math.sin(a) + (cell / 2) * Math.cos(a)
-  // the top rises one row above the wall over the top row (room for the lattice)
-  const topFront = lowestRow + (p.rows * pitch + cell / 2 + RIM) / Math.cos(a)
+  const topFront = lowestRow + ((p.rows - 1) * pitch + cell / 2 + RIM) / Math.cos(a)
   return {
     width: Math.round(p.columns * pitch - p.divider + 2 * RIM),
     depth: Math.round(along * Math.cos(a) + (cell / 2) * Math.sin(a) + BACK),

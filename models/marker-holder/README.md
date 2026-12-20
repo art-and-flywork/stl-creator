@@ -6,9 +6,9 @@ A marker holder in two parts:
   round and square markers both fit. Seen from the side it has a flat
   bottom and an upright front and back. The cells open in the front, stacked
   above each other, and run down toward the back at `angle` above level.
-  The top rises to the front, one row above the top row at the front and
-  half a row at the back; that space holds an open cross lattice (seen from
-  the side) to save filament. The bottom has a flat foot at the back, at
+  The top runs parallel to them. Both side walls have a diamond lattice
+  window at every cell, and so does the top wall over every cell of the top
+  row; the dividers stay solid. The bottom has a flat foot at the back, at
   least 40% of the depth, and then runs up to the front parallel to the
   lowest row.
 - **Wall plate**: hangs on the [Honeycomb storage wall](https://www.printables.com/model/152592-honeycomb-storage-wall)
