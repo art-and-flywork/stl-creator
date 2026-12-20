@@ -1,6 +1,7 @@
 import honeycombTrayImage from './images/honeycomb-tray.png'
 import keycapsImage from './images/keycaps.png'
 import keychainImage from './images/keychain.png'
+import markerHolderImage from './images/marker-holder.png'
 import onigiriImage from './images/onigiri.png'
 import vaseImage from './images/vase.png'
 
@@ -50,6 +51,15 @@ export const CREATORS: Creator[] = [
     devPort: 5175,
     path: '/honeycomb-tray/',
     image: honeycombTrayImage,
+  },
+  {
+    id: 'marker-holder',
+    name: 'Angled marker holder',
+    tagline: 'Markers at an angle, on your desk or slid onto the honeycomb storage wall.',
+    keywords: ['marker', 'pen', 'pencil', 'holder', 'stand', 'angle', 'desk', 'organizer', 'honeycomb', 'wall', 'storage', 'stl', '3d print'],
+    devPort: 5176,
+    path: '/marker-holder/',
+    image: markerHolderImage,
   },
   {
     id: 'keychain',
