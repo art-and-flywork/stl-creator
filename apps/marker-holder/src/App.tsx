@@ -98,7 +98,7 @@ export default function App() {
               label="Rows"
               value={params.rows}
               range={RANGES.rows}
-              hint={`front to back; ${markers(params.columns * params.rows)} in all`}
+              hint={`top to bottom; ${markers(params.columns * params.rows)} in all`}
               onChange={(v) => set('rows', v)}
             />
             <Slider
@@ -110,24 +110,24 @@ export default function App() {
             />
             <Slider
               label="Marker thickness"
-              value={params.marker_d}
-              range={RANGES.marker_d}
-              hint="the holes get 1 mm extra room"
-              onChange={(v) => set('marker_d', v)}
+              value={params.marker_size}
+              range={RANGES.marker_size}
+              hint="round or square; each cell gets 1 mm extra room"
+              onChange={(v) => set('marker_size', v)}
             />
             <Slider
-              label="Space between"
-              value={params.spacing}
-              range={RANGES.spacing}
-              hint="more room for wide caps"
-              onChange={(v) => set('spacing', v)}
+              label="Dividers"
+              value={params.divider}
+              range={RANGES.divider}
+              hint="thicker gives more room for wide caps"
+              onChange={(v) => set('divider', v)}
             />
             <Slider
-              label="Hole depth"
-              value={params.hole_depth}
-              range={RANGES.hole_depth}
+              label="Cell depth"
+              value={params.cell_depth}
+              range={RANGES.cell_depth}
               hint="how far a marker goes in"
-              onChange={(v) => set('hole_depth', v)}
+              onChange={(v) => set('cell_depth', v)}
             />
           </Section>
 

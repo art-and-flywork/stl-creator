@@ -12,11 +12,11 @@ the app loads both model folders into the render worker under `/models/`
 | UI | OpenSCAD | Notes |
 | --- | --- | --- |
 | Side by side | `columns` | 1–10 markers |
-| Rows | `rows` | 1–8 rows, front to back |
-| Angle | `tilt` | 0–45°; the markers lean forward |
-| Marker thickness | `marker_d` | 8–30 mm; the hole is 1 mm wider |
-| Space between | `spacing` | 1.5–10 mm of material between holes |
-| Hole depth | `hole_depth` | 15–80 mm |
+| Rows | `rows` | 1–8 rows, top to bottom of the open face |
+| Angle | `tilt` | 0–60°; the markers lean forward |
+| Marker thickness | `marker_size` | 8–30 mm, round or square; the cell is 1 mm wider |
+| Dividers | `divider` | 1.2–6 mm between the cells |
+| Cell depth | `cell_depth` | 15–80 mm |
 | Parts | `part` | Holder + wall plate, holder only, or wall plate only; also sets the file name |
 
 Under Parts the app shows the holder's outside size (`holderSize()` in

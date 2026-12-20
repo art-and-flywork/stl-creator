@@ -8,9 +8,9 @@ export const CHANGELOG: Changelog = [
     version: '1.0.0',
     date: '2026-12-20',
     changes: [
-      'First release: a block for markers with the holes at an angle, and a wall plate with clips for the honeycomb storage wall.',
-      'The block slides down over dovetail rails on the wall plate, or stands on its own on a table.',
-      'Set how many markers go side by side and front to back, the angle, the marker thickness, the space between them and how deep they go in.',
+      'First release: a block with square cells that hold your markers at an angle, and a wall plate with clips for the honeycomb storage wall.',
+      'The block slides down over two tapered rails on the wall plate, or stands on its own on a table.',
+      'Set how many markers go side by side and in how many rows, the angle, the marker thickness, the dividers and how deep the cells are. Round and square markers both fit.',
     ],
   },
 ]

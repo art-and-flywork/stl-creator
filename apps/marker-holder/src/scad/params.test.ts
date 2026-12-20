@@ -5,12 +5,12 @@ describe('DEFAULTS', () => {
   it('come from marker-holder.scad', () => {
     expect(DEFAULTS).toEqual({
       part: 'both',
-      columns: 4,
-      rows: 3,
-      tilt: 30,
-      marker_d: 16,
-      spacing: 3,
-      hole_depth: 45,
+      columns: 3,
+      rows: 4,
+      tilt: 45,
+      marker_size: 16,
+      divider: 1.6,
+      cell_depth: 45,
     })
   })
 })
@@ -18,7 +18,7 @@ describe('DEFAULTS', () => {
 describe('clampParams', () => {
   it('keeps counts whole and inside their range', () => {
     const p = clampParams({ ...DEFAULTS, columns: 30.4, rows: 0, tilt: 80 })
-    expect(p).toMatchObject({ columns: RANGES.columns.max, rows: 1, tilt: 45 })
+    expect(p).toMatchObject({ columns: RANGES.columns.max, rows: 1, tilt: 60 })
   })
 
   it('falls back to both parts for an unknown part', () => {
@@ -28,12 +28,12 @@ describe('clampParams', () => {
 
 describe('holderSize', () => {
   it('matches the model for the defaults', () => {
-    // 4 × 20 − 3 + 6 = 83 wide; slope 63 mm, markers 48 mm deep at 30°
-    expect(holderSize(DEFAULTS)).toEqual({ width: 83, depth: 86, height: 76 })
+    // 3 × 18.6 − 1.6 + 4.8 = 59 wide; open face 77.6 mm, cells 47.4 mm deep at 45°
+    expect(holderSize(DEFAULTS)).toEqual({ width: 59, depth: 95, height: 91 })
   })
 
   it('is a plain box when upright', () => {
-    expect(holderSize({ ...DEFAULTS, tilt: 0 })).toEqual({ width: 83, depth: 70, height: 51 })
+    expect(holderSize({ ...DEFAULTS, tilt: 0 })).toEqual({ width: 59, depth: 84, height: 50 })
   })
 })
 
@@ -41,12 +41,12 @@ describe('toDefines', () => {
   it('passes every setting', () => {
     expect(toDefines(DEFAULTS)).toEqual([
       'part="both"',
-      'columns=4',
-      'rows=3',
-      'tilt=30',
-      'marker_d=16',
-      'spacing=3',
-      'hole_depth=45',
+      'columns=3',
+      'rows=4',
+      'tilt=45',
+      'marker_size=16',
+      'divider=1.6',
+      'cell_depth=45',
     ])
   })
 })

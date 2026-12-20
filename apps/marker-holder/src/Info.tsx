@@ -6,7 +6,7 @@ const WALL_URL = 'https://www.printables.com/model/152592-honeycomb-storage-wall
 const FAQ = [
   {
     q: 'What are the two parts?',
-    a: 'The holder is a block with holes for your markers, at the angle you pick. The wall plate clips onto the honeycomb storage wall and has rails on the front. The holder slides down over those rails, and lifts off again to take it to your desk.',
+    a: 'The holder is a block with a grid of cells for your markers, at the angle you pick. The wall plate clips onto the honeycomb storage wall and has two tapered rails on the front. The holder slides down over those rails until it sits tight, and lifts off again to take it to your desk.',
   },
   {
     q: 'Do I need the wall plate?',
@@ -27,7 +27,7 @@ const FAQ = [
   },
   {
     q: 'What thickness should I set?',
-    a: 'Measure the thickest part of the end that goes in, without the cap. Each hole is 1 mm wider than that. If your caps are wider than the markers, add space between the holes so the caps don’t bump.',
+    a: 'Measure the thickest part of the end that goes in, without the cap: the diameter of a round marker, or the side of a square one. Each cell is 1 mm wider than that. If your caps are wider than the markers, make the dividers thicker so the caps don’t bump.',
   },
   {
     q: 'Why does the wall plate stick out above a small holder?',
@@ -45,8 +45,8 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
       title="About the angled marker holder"
       lead={
         <>
-          Set how many markers go side by side and front to back, how far they lean, how thick they are and how deep
-          they go in. You get a holder that stands on a table, and a wall plate for the{' '}
+          Set how many markers go side by side and in how many rows, how far they lean, how thick they are and how deep
+          the cells are. You get a holder that stands on a table, and a wall plate for the{' '}
           <Ext href={WALL_URL}>Honeycomb storage wall</Ext> by RostaP that the holder slides onto. Download both in
           one STL, or each on its own.
         </>
@@ -62,7 +62,7 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
                 the wall plate upright with the clips pointing back. No supports needed.
               </li>
               <li>
-                <strong>Low infill for the holder.</strong> The block is solid under the holes. 10–15% infill keeps it
+                <strong>Low infill for the holder.</strong> The block is solid under the cells. 10–15% infill keeps it
                 light and quick to print; 3 walls are plenty.
               </li>
               <li>
@@ -70,13 +70,13 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
                 plate, so the clips are nearly solid.
               </li>
               <li>
-                <strong>Fit of the rails.</strong> The slots have 0.3 mm of room all round. If the holder is tight,
-                clean the slots or scale the holder up by 1% in the slicer; if it rattles, print the wall plate at
+                <strong>Fit of the rails.</strong> The grooves have 0.3 mm of room all round and taper like the rails, so the holder wedges tight as it slides down. If it is too tight,
+                clean the grooves or scale the holder up by 1% in the slicer; if it rattles, print the wall plate at
                 101%.
               </li>
               <li>
-                <strong>Steep angles.</strong> Up to 45° the holes print cleanly. The upper side of each hole can get
-                a little rough near 45°; slow outer walls help.
+                <strong>Steep angles.</strong> The cells print without supports. Past about 45° the upper side of each cell
+                overhangs more and can get a little rough; slow outer walls help.
               </li>
               <li>
                 <strong>Filament.</strong> PLA is fine for the holder. PETG gives the clips a little flex, so they snap
