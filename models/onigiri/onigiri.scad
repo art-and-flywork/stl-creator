@@ -7,7 +7,7 @@ height = 35; // ring / rice thickness
 corners = 3; // 3 = classic triangle, up to 5
 corner_radius = 12; // how soft the corners are (mm)
 handle_length = 38; // tip-to-tip length of the press handle (mm)
-handle_height = 25; // how tall the handle stands above the press plate (mm)
+handle_height = 15; // how tall the handle stands above the press plate (mm)
 handle_width = 5; // thickness of the round grip rim (mm)
 
 wall = 3.5;
