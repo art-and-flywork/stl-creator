@@ -53,7 +53,13 @@ export function fetchFontList(): Promise<FontFamily[]> {
 
 const cache = new Map<string, Promise<LoadedFont>>()
 
+/** Font ids and weights can come from a shared link: only allow real Fontsource ones into the URL. */
+export function isFontsourceFont({ id, weight }: Pick<FontChoice, 'id' | 'weight'>): boolean {
+  return typeof id === 'string' && /^[a-z0-9-]+$/.test(id) && Number.isInteger(weight)
+}
+
 export function loadFont(choice: FontChoice, subset = 'latin'): Promise<LoadedFont> {
+  if (!isFontsourceFont(choice)) return Promise.reject(new Error('Unknown font'))
   const style = choice.italic ? 'italic' : 'normal'
   const url = `https://cdn.jsdelivr.net/fontsource/fonts/${choice.id}@latest/${subset}-${choice.weight}-${style}.ttf`
   let promise = cache.get(url)
