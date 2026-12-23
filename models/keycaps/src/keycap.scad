@@ -3,7 +3,7 @@
 // MX stem, and optionally a homing bump, an inset legend and thin "tines" on
 // the first layer that hold the stem while printing. All sizes in mm.
 //
-// Written for stl-creator by Art & Flywork. CC BY-NC 4.0.
+// Written for stl-creator by Art & Flywork. AGPL-3.0-or-later.
 
 unit = 19.05; // distance between two keys on a keyboard
 

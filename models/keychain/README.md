@@ -12,5 +12,5 @@ ring into the text, so the ring stays attached whatever the first letter is.
 | `border` | tag margin around the letters, mm |
 | `hole`, `hole_side` | ring on/off; `"left"`, `"right"` or `"top"` |
 
-© Art & Flywork, CC BY-NC 4.0: free for personal use, commercial use needs a
-license. See [`../LICENSE.md`](../LICENSE.md).
+© Art & Flywork, AGPL-3.0-or-later, like the rest of the repository. See
+[`LICENSE`](../../LICENSE).

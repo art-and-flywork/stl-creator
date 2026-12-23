@@ -60,5 +60,5 @@ the file you opened, so profile settings don't appear there.
 
 ## License
 
-© Art & Flywork, CC BY-NC 4.0: free for personal use, commercial use needs a
-license. See [`../LICENSE.md`](../LICENSE.md).
+© Art & Flywork, AGPL-3.0-or-later, like the rest of the repository. See
+[`LICENSE`](../../LICENSE).

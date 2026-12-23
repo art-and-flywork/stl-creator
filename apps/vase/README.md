@@ -12,4 +12,4 @@ The model lives in `models/vase` at the root of the monorepo.
 
 ## License
 
-GPL-3.0. See [LICENSE.md](LICENSE.md).
+AGPL-3.0-or-later, like the rest of the repository. See [LICENSE](../../LICENSE).

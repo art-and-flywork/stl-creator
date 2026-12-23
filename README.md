@@ -41,3 +41,10 @@ pnpm build
 pnpm lint
 pnpm test
 ```
+
+## License
+
+© Art & Flywork. The apps and the models in this repository are licensed
+under the GNU Affero General Public License v3.0 or later
+(AGPL-3.0-or-later); see [LICENSE](LICENSE). The apps bundle OpenSCAD (GPL).
+STL files made with the creators are free to use, also commercially.

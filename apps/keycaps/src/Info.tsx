@@ -175,7 +175,7 @@ export function Info({ open, onClose }: Props) {
         { label: 'Title', value: 'Keycap STL, Sofle keycap configurator' },
         { label: 'Profile', value: 'DCS-inspired' },
         { label: 'Units', value: 'mm' },
-        { label: 'License', value: 'CC BY-NC 4.0' },
+        { label: 'License', value: 'AGPL-3.0' },
       ]}
     />
   )

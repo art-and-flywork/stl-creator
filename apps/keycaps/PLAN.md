@@ -140,8 +140,8 @@ From `layouts/sofle.scad`: `left`, `right` (legend grids), `thumb_length`,
    a font is loaded.
 2. ~~**Viewer.**~~ Decided: react-three-fiber.
 3. ~~**UI library.**~~ Decided: plain CSS.
-4. **License:** OpenSCAD and the keycap model are GPL-3.0, so this app
-   should be GPL-3.0 too.
+4. ~~**License.**~~ Decided: AGPL-3.0-or-later, like the rest of the
+   repository.
 
 ## Risks
 

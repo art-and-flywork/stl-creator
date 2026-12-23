@@ -22,4 +22,4 @@ The keycap model lives in `models/keycaps` at the root of the monorepo.
 
 ## License
 
-GPL-3.0, like OpenSCAD and the keycap model. See [LICENSE.md](LICENSE.md).
+AGPL-3.0-or-later, like the rest of the repository. See [LICENSE](../../LICENSE).

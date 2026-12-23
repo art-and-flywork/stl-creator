@@ -30,13 +30,12 @@ app has its own `CLAUDE.md` and `PLAN.md`.
   newest version shows in the info sheet's title block, the list on the
   sheet's own "Version history" page. Add an entry for every change a visitor can see or print:
   patch for fixes, minor for new settings, major for a new design.
-- Personal use is free; tips go through Ko-fi (`SupportLink` opens the tip
-  panel in a dialog; `KOFI_URL` / `KOFI_EMBED_URL` in the kit). Commercial
-  licenses: contact via artandflywork.com.
-- Licenses: models and the STLs made with them are (c) Art & Flywork,
-  CC BY-NC 4.0 (`models/LICENSE.md`); never copy code from GPL or other
-  outside projects into `models/`. App code is GPL-3.0 because it bundles
-  OpenSCAD.
+- Free to use, also commercially; tips go through Ko-fi (`SupportLink`
+  opens the tip panel in a dialog; `KOFI_URL` / `KOFI_EMBED_URL` in the kit).
+- License: the whole repository, apps and models, is (c) Art & Flywork under
+  AGPL-3.0-or-later (`LICENSE`). Only add outside code or models whose
+  license is compatible with that (e.g. GPL-3.0, AGPL-3.0, MIT), and credit
+  them in the creator's info sheet.
 - Button shapes: choices (segmented controls like Single key / Sofle set)
   are rounded; action buttons (Add bulge, Back to all models) have square
   corners.

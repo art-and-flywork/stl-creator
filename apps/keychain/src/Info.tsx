@@ -52,7 +52,7 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
       titleBlock={[
         { label: 'Title', value: 'Name keychain creator' },
         { label: 'Units', value: 'mm' },
-        { label: 'License', value: 'CC BY-NC 4.0' },
+        { label: 'License', value: 'AGPL-3.0' },
       ]}
     />
   )
