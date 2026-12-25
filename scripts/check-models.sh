@@ -67,6 +67,15 @@ $s $f -D 'part="box"'
 $s $f -D 'part="lid"'
 PIECES=2 $s $f -D 'part="closed"'
 
+f=models/ice-cube-tray/ice-cube-tray.scad
+$s $f
+# one tiny cup, the most cups, the biggest tray, narrow and flat ice cubes
+$s $f -D cube_width=15 -D cube_length=15 -D cube_height=10 -D columns=1 -D rows=1
+$s $f -D cube_width=15 -D cube_length=15 -D cube_height=50 -D columns=10 -D rows=10
+$s $f -D cube_width=60 -D cube_length=60 -D cube_height=50 -D columns=6 -D rows=6
+$s $f -D cube_width=15 -D cube_length=60 -D cube_height=30 -D columns=8 -D rows=1
+$s $f -D cube_width=60 -D cube_length=60 -D cube_height=10 -D columns=2 -D rows=2
+
 $s models/keycaps/key.scad
 $s models/keycaps/key.scad -D 'legend_text=""' -D 'bump="on"'
 $s models/keycaps/key.scad -D row=0 -D 'legend_text="ESC"'

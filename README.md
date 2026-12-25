@@ -16,6 +16,7 @@ apps/
   honeycomb-tray/  Tray for the honeycomb wall       :5175
   marker-holder/   Angled marker holder + wall plate :5176
   storage-box/ Drawer box with a lid + text          :5177
+  ice-cube-tray/   Ice cube tray in your own size    :5179
 packages/
   stl-kit/     Shared render worker, viewer, fields, catalog
   keycap-kit/  Settings, panel and info shared by the two keycap apps
@@ -27,6 +28,7 @@ models/
   honeycomb-tray/  Honeycomb wall tray OpenSCAD model
   marker-holder/   Marker holder OpenSCAD model (uses the tray clip)
   storage-box/ Storage box OpenSCAD model
+  ice-cube-tray/   Ice cube tray OpenSCAD model
 scripts/       Model checks, thumbnails, site assembly
 ```
 
