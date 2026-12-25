@@ -1,4 +1,4 @@
-import { loadStored, saveStored, toScad, type Range } from '@stl-creator/stl-kit'
+import { clampRange, pickSettings, toScad, type Range } from '@stl-creator/stl-kit'
 import { scadDefaults } from './files'
 
 export interface Params {
@@ -22,9 +22,7 @@ const SETTINGS = [
 ] as const
 
 /** Defaults read from onigiri.scad itself (only the settings, not its internals). */
-export const DEFAULTS = Object.fromEntries(
-  Object.entries(scadDefaults()).filter(([name]) => (SETTINGS as readonly string[]).includes(name)),
-) as unknown as Params
+export const DEFAULTS = pickSettings<Params>(scadDefaults(), SETTINGS)
 
 /** Handle tip-to-tip must stay this much shorter than the press plate. */
 export const HANDLE_LENGTH_MARGIN = 5
@@ -50,10 +48,6 @@ export const CORNER_OPTIONS = [
 /** Clamp corners to 3–5 for hand-edited share links. */
 export function clampCorners(n: number): number {
   return Math.min(5, Math.max(3, Math.round(n)))
-}
-
-function clampRange(n: number, range: Range): number {
-  return Math.min(range.max, Math.max(range.min, n))
 }
 
 /**
@@ -97,19 +91,4 @@ export function clampParams(params: Params): Params {
 /** `-D name=value` overrides for every setting. */
 export function toDefines(params: Params): string[] {
   return Object.entries(clampParams(params)).map(([name, value]) => `${name}=${toScad(value)}`)
-}
-
-const STORAGE_KEY = 'onigiri-stl:params'
-
-export function loadParams(): Params {
-  return loadStored(STORAGE_KEY, { ...DEFAULTS }, (defaults, saved) =>
-    clampParams({
-      ...defaults,
-      ...Object.fromEntries(Object.entries(saved as object).filter(([k]) => k in defaults)),
-    }),
-  )
-}
-
-export function saveParams(params: Params) {
-  saveStored(STORAGE_KEY, clampParams(params))
 }

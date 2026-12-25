@@ -1,4 +1,4 @@
-import { loadStored, saveStored, toScad, type Range } from '@stl-creator/stl-kit'
+import { pickSettings, toScad, type Range } from '@stl-creator/stl-kit'
 import { scadDefaults } from './files'
 
 /** A bulge in the wall: [height, amount] in mm; amount > 0 bulges out. */
@@ -16,9 +16,7 @@ export interface Params {
 const SETTINGS = ['height', 'bottom_radius', 'top_radius', 'wall', 'sides', 'bulges'] as const
 
 /** Defaults read from vase.scad itself (only the settings, not its internals). */
-export const DEFAULTS = Object.fromEntries(
-  Object.entries(scadDefaults()).filter(([name]) => (SETTINGS as readonly string[]).includes(name)),
-) as unknown as Params
+export const DEFAULTS = pickSettings<Params>(scadDefaults(), SETTINGS)
 
 export const RANGES = {
   height: { min: 40, max: 250, step: 1, unit: 'mm' },
@@ -65,17 +63,10 @@ export function toDefines(params: Params): string[] {
   return Object.entries(clean).map(([name, value]) => `${name}=${toScad(value)}`)
 }
 
-const STORAGE_KEY = 'vase-stl:params'
-
-export function loadParams(): Params {
-  return loadStored(STORAGE_KEY, { ...DEFAULTS }, (defaults, saved) => ({
-    ...defaults,
-    ...Object.fromEntries(Object.entries(saved as object).filter(([k]) => k in defaults)),
-  }))
-}
-
-export function saveParams(params: Params) {
-  saveStored(STORAGE_KEY, params)
+/** Saved or shared settings could hold anything in the list. */
+export function cleanParams(params: Params): Params {
+  const valid = (b: unknown) => Array.isArray(b) && b.length === 2 && b.every((n) => Number.isFinite(n))
+  return { ...params, bulges: params.bulges.filter(valid).slice(0, MAX_BULGES) }
 }
 
 const round = (n: number) => Math.round(n * 100) / 100

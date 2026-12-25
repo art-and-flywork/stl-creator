@@ -1,4 +1,4 @@
-import { loadStored, saveStored, toScad, type Range } from '@stl-creator/stl-kit'
+import { knownFrom, loadStored, saveStored, toScad, type Range } from '@stl-creator/stl-kit'
 import { scadDefaults } from './files'
 
 /** Which creator: one key (apps/single-keycap) or the whole keyboard (apps/keycaps). */
@@ -108,11 +108,7 @@ const STORAGE_KEY = 'keycap-stl:params'
 export const FONT_KEY = 'keycap-stl:font'
 
 export function loadParams(): Params {
-  // only keep known settings, so renamed .scad variables don't linger
-  return loadStored(STORAGE_KEY, { ...DEFAULTS }, (defaults, saved) => ({
-    ...defaults,
-    ...Object.fromEntries(Object.entries(saved as object).filter(([k]) => k in defaults)),
-  }))
+  return loadStored(STORAGE_KEY, { ...DEFAULTS }, knownFrom)
 }
 
 export function saveParams(params: Params) {

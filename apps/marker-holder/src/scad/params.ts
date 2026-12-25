@@ -1,4 +1,4 @@
-import { loadStored, saveStored, toScad, type Range } from '@stl-creator/stl-kit'
+import { clampRange, pickSettings, toScad, type Range } from '@stl-creator/stl-kit'
 import { scadDefaults } from './files'
 
 export type Part = 'both' | 'holder' | 'wall'
@@ -16,9 +16,7 @@ export interface Params {
 const SETTINGS = ['part', 'columns', 'rows', 'angle', 'marker_size', 'divider', 'cell_depth'] as const
 
 /** Defaults read from marker-holder.scad itself (only the settings, not its internals). */
-export const DEFAULTS = Object.fromEntries(
-  Object.entries(scadDefaults()).filter(([name]) => (SETTINGS as readonly string[]).includes(name)),
-) as unknown as Params
+export const DEFAULTS = pickSettings<Params>(scadDefaults(), SETTINGS)
 
 export const PART_OPTIONS: { value: Part; label: string }[] = [
   { value: 'both', label: 'Holder + wall plate' },
@@ -43,11 +41,6 @@ const BASE = 3 // `base`
 const BACK = 3 // `back`: solid wall behind the cells
 const RAILS = 4 // `dt_depth`: the rails stick out behind the back
 const BACK_MIN = 35 // `back_min`
-
-function clampRange(n: number, range: Range): number {
-  const v = Number.isFinite(n) ? n : range.min
-  return Math.min(range.max, Math.max(range.min, v))
-}
 
 /** Keep every setting in a valid range. */
 export function clampParams(params: Params): Params {
@@ -86,19 +79,4 @@ export function toDefines(params: Params): string[] {
 /** File name for the download, by part. */
 export function fileName(part: Part): string {
   return { both: 'marker-holder.stl', holder: 'marker-holder-block.stl', wall: 'marker-holder-wall-plate.stl' }[part]
-}
-
-const STORAGE_KEY = 'marker-holder-stl:params'
-
-export function loadParams(): Params {
-  return loadStored(STORAGE_KEY, { ...DEFAULTS }, (defaults, saved) =>
-    clampParams({
-      ...defaults,
-      ...Object.fromEntries(Object.entries(saved as object).filter(([k]) => k in defaults)),
-    }),
-  )
-}
-
-export function saveParams(params: Params) {
-  saveStored(STORAGE_KEY, clampParams(params))
 }
