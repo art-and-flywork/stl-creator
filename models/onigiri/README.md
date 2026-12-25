@@ -25,5 +25,5 @@ Do not use `minkowski()` — it is too slow for in-browser OpenSCAD.
 openscad --backend=manifold -o onigiri.stl -D corners=4 -D diameter=100 onigiri.scad
 ```
 
-© Art & Flywork, CC BY-NC 4.0: free for personal use, commercial use needs a
-license. See [`../LICENSE.md`](../LICENSE.md).
+© Art & Flywork, AGPL-3.0-or-later, like the rest of the repository. See
+[`LICENSE`](../../LICENSE).

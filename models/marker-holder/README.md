@@ -56,5 +56,5 @@ Do not use `minkowski()` — it is too slow for in-browser OpenSCAD.
 openscad --backend=manifold -o marker-holder.stl -D angle=40 -D columns=5 marker-holder.scad
 ```
 
-© Art & Flywork, CC BY-NC 4.0: free for personal use, commercial use needs a
-license. See [`../LICENSE.md`](../LICENSE.md).
+© Art & Flywork, AGPL-3.0-or-later, like the rest of the repository. See
+[`LICENSE`](../../LICENSE).

@@ -32,5 +32,5 @@ Do not use `minkowski()` — it is too slow for in-browser OpenSCAD.
 openscad --backend=manifold -o box.stl -D length=120 -D 'label_text="Rice"' storage-box.scad
 ```
 
-© Art & Flywork, CC BY-NC 4.0: free for personal use, commercial use needs a
-license. See [`../LICENSE.md`](../LICENSE.md).
+© Art & Flywork, AGPL-3.0-or-later, like the rest of the repository. See
+[`LICENSE`](../../LICENSE).

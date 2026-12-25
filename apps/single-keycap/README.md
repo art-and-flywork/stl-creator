@@ -13,4 +13,4 @@ The model is `models/keycaps/key.scad`. For a whole Sofle set, see
 
 ## License
 
-GPL-3.0, like OpenSCAD. See [LICENSE.md](LICENSE.md).
+AGPL-3.0-or-later, like the rest of the repository. See [LICENSE](../../LICENSE).

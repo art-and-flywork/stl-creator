@@ -72,7 +72,7 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
       titleBlock={[
         { label: 'Title', value: 'Storage box with lid' },
         { label: 'Units', value: 'mm' },
-        { label: 'License', value: 'CC BY-NC 4.0' },
+        { label: 'License', value: 'AGPL-3.0' },
       ]}
     />
   )

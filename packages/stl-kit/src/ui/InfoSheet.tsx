@@ -100,8 +100,8 @@ export function InfoSheet({ open, onClose, title, lead, sections, titleBlock, ch
                 </section>
               ))}
               <p className="source-note">
-                The app itself is open source: its code is on{' '}
-                <Ext href="https://github.com/art-and-flywork/stl-creator">GitHub</Ext>, under the GPL-3.0.
+                The app and its models are open source: the code is on{' '}
+                <Ext href="https://github.com/art-and-flywork/stl-creator">GitHub</Ext>, under the AGPL-3.0.
               </p>
             </article>
           ) : (
@@ -198,12 +198,7 @@ export const COMMON_FAQ: { q: string; a: ReactNode }[] = [
   },
   {
     q: 'Can I sell what I print?',
-    a: (
-      <>
-        Not without a commercial license; see Use &amp; license below. Get in touch via{' '}
-        <Ext href="https://artandflywork.com">artandflywork.com</Ext>.
-      </>
-    ),
+    a: 'Yes. You can sell prints and use the STL commercially. A mention of Art & Flywork is appreciated.',
   },
 ]
 
@@ -214,21 +209,21 @@ export function usageSection(): InfoSection {
     title: 'Use & license',
     body: (
       <>
-        <p>This creator is free for everyone to use.</p>
+        <p>This creator and the STL files you make with it are free for everyone to use.</p>
         <ul>
           <li>
-            <strong>Personal use is free.</strong> Print the STL, give the result away, share your design. Please
+            <strong>Print, share and sell.</strong> Print the STL, give or sell the result, share your design. Please
             mention Art &amp; Flywork when you share it. If you like it, you can{' '}
             <SupportLink from="info">buy me a coffee</SupportLink>.
           </li>
           <li>
-            <strong>Commercial use needs a license.</strong> Selling prints, or using the STL in a product or service,
-            needs a commercial license. Get in touch via <Ext href="https://artandflywork.com">artandflywork.com</Ext>.
+            <strong>Changing the model?</strong> The model's source is open too. If you change it and publish it or run
+            it as a service, share your changes under the same license.
           </li>
         </ul>
         <p>
-          The model and the STL files made with it are © Art &amp; Flywork, licensed under{' '}
-          <Ext href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</Ext>.
+          The model and this app are © Art &amp; Flywork, licensed under the{' '}
+          <Ext href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL-3.0</Ext>.
         </p>
       </>
     ),

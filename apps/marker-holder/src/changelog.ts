@@ -5,6 +5,13 @@ import type { Changelog } from '@stl-creator/stl-kit'
 // version: patch for fixes, minor for new settings, major for a new design.
 export const CHANGELOG: Changelog = [
   {
+    version: '1.0.1',
+    date: '2026-12-23',
+    changes: [
+      'New license, the GNU AGPL-3.0: you may now also sell what you print.',
+    ],
+  },
+  {
     version: '1.0.0',
     date: '2026-12-20',
     changes: [

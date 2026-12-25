@@ -40,7 +40,7 @@ export function StageActions({
     <>
     {thanks && (
       <div className="thanks-notice" role="status">
-        <span>Enjoy your print! Free for personal use; if you like it, you can buy me a coffee.</span>
+        <span>Enjoy your print! It is free to use; if you like it, you can buy me a coffee.</span>
         <SupportLink from="download" creator={creator} className="secondary">
           ☕ Buy me a coffee
         </SupportLink>
