@@ -34,7 +34,8 @@ story as the static head.
 | `/honeycomb-tray/` | Honeycomb wall tray STL \| stl-creator.app |
 | `/marker-holder/` | Angled marker holder STL \| stl-creator.app |
 | `/keychain/` | Name keychain STL generator \| stl-creator.app |
-| `/keycaps/` | Sofle keycap STL generator \| stl-creator.app |
+| `/keycaps/` | Sofle keycap set STL generator \| stl-creator.app |
+| `/single-keycap/` | Single keycap STL generator \| stl-creator.app |
 
 ## Editing
 

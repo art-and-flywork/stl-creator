@@ -1,5 +1,5 @@
 /// <reference lib="webworker" />
+import { modelFiles } from '@stl-creator/keycap-kit/files'
 import { serveRenders } from '@stl-creator/stl-kit/worker'
-import { modelFiles } from './scad/files'
 
 serveRenders(modelFiles, 'keycaps')

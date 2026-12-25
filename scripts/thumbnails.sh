@@ -29,3 +29,4 @@ thumb marker-holder 65,0,330 models/marker-holder/marker-holder.scad -D 'part="h
 thumb storage-box 50,0,20 models/storage-box/storage-box.scad -D 'part="closed"' -D 'font="Playwrite NL"'
 thumb keychain 40,0,20 models/keychain/keychain.scad -D 'font="Arial Rounded MT Bold"' -D 'name="Robin"'
 thumb keycaps 45,0,25 models/keycaps/layouts/sofle.scad -D 'half="left"'
+thumb single-keycap 45,0,25 models/keycaps/key.scad -D 'legend_text="A"' -D '$font="DejaVu Sans Mono:style=Bold"'

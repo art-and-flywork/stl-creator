@@ -1,0 +1,7 @@
+/* Key-specific styles; the shared layout comes from @stl-creator/stl-kit. */
+
+.panel .legend-input {
+  height: 52px;
+  font-size: 26px;
+  text-align: center;
+}

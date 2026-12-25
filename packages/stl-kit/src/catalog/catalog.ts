@@ -3,6 +3,7 @@ import keycapsImage from './images/keycaps.png'
 import keychainImage from './images/keychain.png'
 import markerHolderImage from './images/marker-holder.png'
 import onigiriImage from './images/onigiri.png'
+import singleKeycapImage from './images/single-keycap.png'
 import storageBoxImage from './images/storage-box.png'
 import vaseImage from './images/vase.png'
 
@@ -82,12 +83,21 @@ export const CREATORS: Creator[] = [
   },
   {
     id: 'keycaps',
-    name: 'Sofle keycaps',
-    tagline: 'DCS-style keycaps for the Sofle — one key or the whole set, free STL.',
-    keywords: ['keycaps', 'keyboard', 'mechanical', 'sofle', 'legend', 'dcs', 'stl', '3d print'],
+    name: 'Sofle keycap set',
+    tagline: 'Sculpted keycaps for a whole Sofle keyboard, with your own legends.',
+    keywords: ['keycaps', 'keyboard', 'mechanical', 'sofle', 'split', 'set', 'legend', 'sculpted', 'stl', '3d print'],
     devPort: 5171,
     path: '/keycaps/',
     image: keycapsImage,
+  },
+  {
+    id: 'single-keycap',
+    name: 'Single keycap',
+    tagline: 'One sculpted keycap with your own legend, for MX-style switches.',
+    keywords: ['keycap', 'key', 'keyboard', 'mechanical', 'mx', 'cherry', 'spare', 'legend', 'sculpted', 'stl', '3d print'],
+    devPort: 5178,
+    path: '/single-keycap/',
+    image: singleKeycapImage,
   },
 ]
 
