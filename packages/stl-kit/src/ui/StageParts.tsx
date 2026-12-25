@@ -3,6 +3,7 @@ import { track } from '../analytics'
 import { SupportLink } from '../catalog/support'
 import { shareLink, downloadStl } from './actions'
 import { DownloadIcon, ShareIcon } from './icons'
+import { LicenseLink } from './InfoSheet'
 
 /** Share and download buttons in the corner of the 3D stage; every creator uses these. */
 export function StageActions({
@@ -40,7 +41,10 @@ export function StageActions({
     <>
     {thanks && (
       <div className="thanks-notice" role="status">
-        <span>Enjoy your print! It is free to use; if you like it, you can buy me a coffee.</span>
+        <span>
+          Enjoy your print! It is free to use, also commercially, under the <LicenseLink /> license. If you like it, you
+          can buy me a coffee.
+        </span>
         <SupportLink from="download" creator={creator} className="secondary">
           ☕ Buy me a coffee
         </SupportLink>

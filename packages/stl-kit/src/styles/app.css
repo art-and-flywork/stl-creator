@@ -681,6 +681,11 @@
   font-size: 14px;
 }
 
+.thanks-notice span a {
+  color: var(--mat);
+  text-underline-offset: 3px;
+}
+
 .thanks-notice .secondary {
   flex: none;
   color: var(--ink);
