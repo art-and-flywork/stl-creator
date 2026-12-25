@@ -46,7 +46,8 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
                 <strong>Material.</strong> PLA works. PETG is tougher on a busy key ring and in a hot car.
               </li>
               <li>
-                <strong>Paper.</strong> Normal printer paper and thin card slide in. Cut it straight, so it does not jam.
+                <strong>Paper.</strong> The standard slot of 0.4 mm fits printer paper and thin card. Make it thicker for
+                thick card or laminated paper. Cut the paper straight, so it does not jam.
               </li>
             </ul>
           ),

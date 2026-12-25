@@ -3,7 +3,7 @@ import { clampParams, DEFAULTS, holeRange, labelSize, toDefines } from './params
 
 describe('DEFAULTS', () => {
   it('come from key-label.scad', () => {
-    expect(DEFAULTS).toEqual({ paper_width: 38, paper_height: 18, open_back: false, hole_size: 5 })
+    expect(DEFAULTS).toEqual({ paper_width: 38, paper_height: 18, slot_thickness: 0.4, open_back: false, hole_size: 5 })
   })
 })
 
@@ -14,9 +14,10 @@ describe('clampParams', () => {
   })
 
   it('keeps sizes within what prints and holds paper', () => {
-    expect(clampParams({ ...DEFAULTS, paper_width: 500, paper_height: 1, hole_size: 20 })).toEqual({
+    expect(clampParams({ ...DEFAULTS, paper_width: 500, paper_height: 1, slot_thickness: 5, hole_size: 20 })).toEqual({
       paper_width: 90,
       paper_height: 10,
+      slot_thickness: 2,
       open_back: false,
       hole_size: 5,
     })
@@ -37,6 +38,10 @@ describe('labelSize', () => {
     expect(size.height).toBeCloseTo(24.5)
     expect(size.thickness).toBeCloseTo(2.6)
   })
+
+  it('gets thicker with a thicker slot', () => {
+    expect(labelSize({ ...DEFAULTS, slot_thickness: 1 }).thickness).toBeCloseTo(3.2)
+  })
 })
 
 describe('toDefines', () => {
@@ -44,6 +49,7 @@ describe('toDefines', () => {
     expect(toDefines({ ...DEFAULTS, open_back: true })).toEqual([
       'paper_width=38',
       'paper_height=18',
+      'slot_thickness=0.4',
       'open_back=true',
       'hole_size=5',
     ])

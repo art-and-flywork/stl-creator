@@ -85,6 +85,9 @@ PIECES=2 $s $f -D paper_width=20 -D paper_height=10 -D hole_size=5 -D open_back=
 PIECES=2 $s $f -D paper_width=90 -D paper_height=50 -D hole_size=3 -D open_back=true
 PIECES=2 $s $f -D paper_width=20 -D paper_height=50
 PIECES=2 $s $f -D paper_width=90 -D paper_height=10
+# thinnest and thickest paper
+PIECES=2 $s $f -D slot_thickness=0.2
+PIECES=2 $s $f -D slot_thickness=2
 PIECES=2 $s $f -D 'part="closed"'
 
 $s models/keycaps/key.scad

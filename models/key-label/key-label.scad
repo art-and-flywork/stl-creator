@@ -6,13 +6,13 @@
 
 paper_width = 38; // the paper, left to right
 paper_height = 18; // the paper, bottom to top
+slot_thickness = 0.4; // room for the thickness of the paper
 open_back = false; // window in the back, to read or push out the paper
 hole_size = 5; // hole for the key ring, across
 
 part = "both"; // "both": label and cap as printed; "closed": put together
 
 back_t = 1; // the back, behind the paper
-slot_t = 0.4; // room for the paper
 lip = 1.2; // how far the edges lean over the paper and the cap, at 45 degrees
 play = 0.5; // the pocket is this much bigger than the paper
 cap_play = 0.25; // room between the cap and the label, on each side
@@ -31,7 +31,7 @@ assert(hole_size <= paper_height - 5, "the hole leaves too little of the cap");
 pocket_w = paper_width + play;
 pocket_h = paper_height + play;
 label_h = pocket_h + 2 * frame;
-thickness = back_t + slot_t + lip;
+thickness = back_t + slot_thickness + lip;
 key_end = -(pocket_w / 2 + 2 * frame + hole_size); // outer edge on the key ring side
 far_end = pocket_w / 2 + frame;
 hole_x = key_end + frame + hole_size / 2;
@@ -63,9 +63,9 @@ module slab(end, inset, z, height) {
 // Groove for the paper and the cap, open on the key ring side. Both long sides
 // and the far end lean inward above it.
 module groove() {
-  slab(pocket_w / 2, 0, back_t, slot_t);
+  slab(pocket_w / 2, 0, back_t, slot_thickness);
   hull() {
-    slab(pocket_w / 2, 0, back_t + slot_t - eps, eps);
+    slab(pocket_w / 2, 0, back_t + slot_thickness - eps, eps);
     slab(pocket_w / 2, lip, thickness, 1);
   }
 }
@@ -90,12 +90,12 @@ module cap() {
       body();
       translate([key_end, 0, back_t]) rotate([90, 0, 90]) linear_extrude(length)
         polygon([
-          [-half, 0], [half, 0], [half, slot_t], [half - lip, slot_t + lip],
-          [lip - half, slot_t + lip], [-half, slot_t],
+          [-half, 0], [half, 0], [half, slot_thickness], [half - lip, slot_thickness + lip],
+          [lip - half, slot_thickness + lip], [-half, slot_thickness],
         ]);
     }
     // room for the end of the paper
-    translate([-pocket_w / 2, -pocket_h, 0]) cube([pocket_w, 2 * pocket_h, back_t + slot_t]);
+    translate([-pocket_w / 2, -pocket_h, 0]) cube([pocket_w, 2 * pocket_h, back_t + slot_thickness]);
     key_ring_hole(hole_size + cap_play);
   }
 }

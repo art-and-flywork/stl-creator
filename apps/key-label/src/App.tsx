@@ -68,6 +68,13 @@ export default function App() {
           hint="cut the paper to this size"
           onChange={(v) => set('paper_height', v)}
         />
+        <Slider
+          label="Slot thickness"
+          value={params.slot_thickness}
+          range={RANGES.slot_thickness}
+          hint="a bit more than the paper"
+          onChange={(v) => set('slot_thickness', v)}
+        />
       </Section>
 
       <Section title="Label">

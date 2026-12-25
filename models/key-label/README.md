@@ -16,6 +16,7 @@ label and a small cap, print flat next to each other, as exported.
 | Variable | Meaning |
 | --- | --- |
 | `paper_width`, `paper_height` | the paper (mm) |
+| `slot_thickness` | room for the thickness of the paper (mm); the label gets as much thicker |
 | `open_back` | window in the back |
 | `hole_size` | hole for the key ring, across (mm) |
 | `part` | `"both"` as printed, `"closed"` put together |
