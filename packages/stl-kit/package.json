@@ -11,6 +11,7 @@
     "./changelog": "./src/changelog.ts",
     "./worker": "./src/render/worker.ts",
     "./fonts": "./src/fonts/index.ts",
+    "./vite": "./vite/index.ts",
     "./styles/base.css": "./src/styles/base.css",
     "./styles/app.css": "./src/styles/app.css"
   },
@@ -21,9 +22,11 @@
   "devDependencies": {
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
+    "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.186.0",
+    "@vitejs/plugin-react": "^6.1.2",
     "openscad-wasm-prebuilt": "^1.2.0",
     "oxlint": "^1.89.0",
     "react": "^19.3.1",

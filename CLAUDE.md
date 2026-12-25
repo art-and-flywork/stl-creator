@@ -18,12 +18,14 @@ app has its own `CLAUDE.md` and `PLAN.md`.
 - All apps deploy as one site (Vercel project stl-creator): index at `/`,
   each creator under its own path. A new creator: add it to the catalog in
   `packages/stl-kit/src/catalog/catalog.ts` (fixed dev port + path), set the
-  same path as `base` in its `vite.config.ts`, add it to
+  same path and port in its `vite.config.ts` (`creatorConfig`), add it to
   `scripts/assemble-site.mjs` and `scripts/thumbnails.sh`, and add a config
   to `.claude/launch.json`.
 - Code that runs in the render worker imports from
   `@stl-creator/stl-kit/scad`, never the main entry (that pulls React and
   three.js into the worker).
+- OpenSCAD's WebAssembly is one file for all creators, `/shared/openscad-<hash>.wasm`:
+  the Vite plugin in `packages/stl-kit/vite` takes it out of the npm package.
 - Visitors don't use CAD: plain words and mm in the UI, no OpenSCAD jargon.
 - Every creator has an info sheet (`InfoSheet` from the kit, opened by the
   "Print tips, FAQ & license" link): its own print tips and FAQ, plus the
