@@ -14,6 +14,7 @@ apps/
   onigiri/     Rice mold (base, ring, press)         :5174
   honeycomb-tray/  Tray for the honeycomb wall       :5175
   marker-holder/   Angled marker holder + wall plate :5176
+  storage-box/ Drawer box with a lid + text          :5177
 packages/
   stl-kit/     Shared render worker, viewer, fields, catalog
 models/
@@ -23,6 +24,7 @@ models/
   onigiri/     Onigiri mold OpenSCAD model
   honeycomb-tray/  Honeycomb wall tray OpenSCAD model
   marker-holder/   Marker holder OpenSCAD model (uses the tray clip)
+  storage-box/ Storage box OpenSCAD model
 scripts/       Model checks, thumbnails, site assembly
 ```
 

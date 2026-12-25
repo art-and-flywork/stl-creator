@@ -1,0 +1,16 @@
+/* Storage box styles; the shared layout comes from @stl-creator/stl-kit. */
+
+.label-input {
+  /* room for the long tails of handwriting fonts */
+  height: 60px !important;
+  padding-block: 0;
+  font-size: 20px;
+  line-height: 58px;
+  text-align: center;
+}
+
+.size-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}

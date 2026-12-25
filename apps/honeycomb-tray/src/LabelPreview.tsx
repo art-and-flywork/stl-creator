@@ -1,28 +1,5 @@
+import { REFERENCE_PX, type TextInk } from '@stl-creator/stl-kit/fonts'
 import { BACK_CORNER_R, BACK_RISE, labelBox } from './scad/params'
-
-/** Ink box of a text in a CSS font at 100 px: width, height and how far the baseline sits below its top. */
-export interface TextInk {
-  width: number
-  height: number
-  ascent: number
-}
-
-const REFERENCE_PX = 100
-let canvas: HTMLCanvasElement | null = null
-
-/** Measure the inked part of `text` in `cssFamily`, or null when there is nothing to draw. */
-export function measureInk(text: string, cssFamily: string): TextInk | null {
-  if (!text.trim()) return null
-  canvas ??= document.createElement('canvas')
-  const ctx = canvas.getContext('2d')
-  if (!ctx) return null
-  ctx.font = `${REFERENCE_PX}px "${cssFamily}"`
-  const m = ctx.measureText(text)
-  const width = m.actualBoundingBoxLeft + m.actualBoundingBoxRight
-  const height = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent
-  if (!(width > 0 && height > 0)) return null
-  return { width, height, ascent: m.actualBoundingBoxAscent }
-}
 
 /**
  * The top of the back plate, drawn to scale, with the label as it will be
