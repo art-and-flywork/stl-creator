@@ -132,11 +132,11 @@
       "port": 5179
     },
     {
-      "name": "key-label",
+      "name": "key-tag",
       "runtimeExecutable": "pnpm",
       "runtimeArgs": [
         "--filter",
-        "key-label",
+        "key-tag",
         "dev",
         "--port",
         "5181",

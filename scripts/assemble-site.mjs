@@ -7,7 +7,7 @@ import { cpSync, existsSync, rmSync, writeFileSync } from 'node:fs'
 
 const SITE = 'https://www.stl-creator.app'
 
-const apps = { index: '', keycaps: 'keycaps', 'single-keycap': 'single-keycap', vase: 'vase', keychain: 'keychain', onigiri: 'onigiri', 'honeycomb-tray': 'honeycomb-tray', 'marker-holder': 'marker-holder', 'storage-box': 'storage-box', 'ice-cube-tray': 'ice-cube-tray', 'key-label': 'key-label' }
+const apps = { index: '', keycaps: 'keycaps', 'single-keycap': 'single-keycap', vase: 'vase', keychain: 'keychain', onigiri: 'onigiri', 'honeycomb-tray': 'honeycomb-tray', 'marker-holder': 'marker-holder', 'storage-box': 'storage-box', 'ice-cube-tray': 'ice-cube-tray', 'key-tag': 'key-tag' }
 
 rmSync('site', { recursive: true, force: true })
 for (const [app, path] of Object.entries(apps)) {

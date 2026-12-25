@@ -308,7 +308,7 @@ importers:
         specifier: ^8.3.7
         version: 8.4.5(@types/node@24.19.2)
 
-  apps/key-label:
+  apps/key-tag:
     dependencies:
       '@react-three/drei':
         specifier: ^10.7.9

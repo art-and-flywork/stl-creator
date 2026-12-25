@@ -1,4 +1,4 @@
-// Key label: a tag for a paper name card, with a hole for a key ring. The paper
+// Key tag for a paper name card, with a hole for a key ring. The paper
 // slides in from the key ring side; a small cap slides in after it and the key
 // ring locks it. Both parts print flat without supports. Check edge cases with
 // scripts/check-models.sh. All sizes in mm. The stl-creator app overrides
@@ -10,17 +10,17 @@ slot_thickness = 0.4; // room for the thickness of the paper
 open_back = false; // window in the back, to read or push out the paper
 hole_size = 5; // hole for the key ring, across
 
-part = "both"; // "both": label and cap as printed; "closed": put together
+part = "both"; // "both": tag and cap as printed; "closed": put together
 
 back_t = 1; // the back, behind the paper
 lip = 1.2; // how far the edges lean over the paper and the cap, at 45 degrees
 play = 0.5; // the pocket is this much bigger than the paper
-cap_play = 0.1; // room between the cap and the label, on each side; test printed: 0.25 is loose
+cap_play = 0.1; // room between the cap and the tag, on each side; test printed: 0.25 is loose
 head = 3; // wide end of the cap: stops it flush and keeps it from going in backwards
 overlap = 2; // how far the cap reaches over the paper
 frame = 3; // material around the paper and around the key ring hole
 ledge = 2; // what is left of the back around an open window
-corner_r = 5; // corners of the label
+corner_r = 5; // corners of the tag
 bevel = 0.4; // slanted outer edges
 part_gap = 5; // between the two parts on the print bed
 
@@ -31,7 +31,7 @@ assert(hole_size <= paper_height - 5, "the hole leaves too little of the cap");
 
 pocket_w = paper_width + play;
 pocket_h = paper_height + play;
-label_h = pocket_h + 2 * frame;
+tag_h = pocket_h + 2 * frame;
 thickness = back_t + slot_thickness + lip;
 key_end = -(pocket_w / 2 + 2 * frame + hole_size); // outer edge on the key ring side
 far_end = pocket_w / 2 + frame;
@@ -41,7 +41,7 @@ eps = 0.01;
 module outline(inset = 0) {
   offset(delta = -inset) hull()
     for (x = [key_end + corner_r, far_end - corner_r], y = [-1, 1])
-      translate([x, y * (label_h / 2 - corner_r)]) circle(corner_r);
+      translate([x, y * (tag_h / 2 - corner_r)]) circle(corner_r);
 }
 
 module body() {
@@ -71,13 +71,13 @@ module groove() {
   }
 }
 
-// The front of the label on the key ring side, across its whole width. The
+// The front of the tag on the key ring side, across its whole width. The
 // wide end of the cap takes its place.
 module front_end(length) {
-  translate([key_end - 1, -label_h / 2 - 1, back_t]) cube([length + 1, label_h + 2, thickness]);
+  translate([key_end - 1, -tag_h / 2 - 1, back_t]) cube([length + 1, tag_h + 2, thickness]);
 }
 
-module label() {
+module tag() {
   difference() {
     body();
     groove();
@@ -89,7 +89,7 @@ module label() {
 }
 
 // Closes the groove from the key ring side up to just over the paper, in its
-// place in the label. The key ring goes through both parts and locks it.
+// place in the tag. The key ring goes through both parts and locks it.
 module cap() {
   half = pocket_h / 2 - cap_play;
   length = overlap - pocket_w / 2 - key_end;
@@ -111,7 +111,7 @@ module cap() {
   }
 }
 
-label();
+tag();
 if (part == "closed") cap();
-// upside down next to the label, so nothing hangs in the air
-else translate([0, -label_h - part_gap, thickness]) rotate([180, 0, 0]) cap();
+// upside down next to the tag, so nothing hangs in the air
+else translate([0, -tag_h - part_gap, thickness]) rotate([180, 0, 0]) cap();

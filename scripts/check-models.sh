@@ -76,8 +76,8 @@ $s $f -D cube_width=60 -D cube_length=60 -D cube_height=50 -D columns=6 -D rows=
 $s $f -D cube_width=15 -D cube_length=60 -D cube_height=30 -D columns=8 -D rows=1
 $s $f -D cube_width=60 -D cube_length=60 -D cube_height=10 -D columns=2 -D rows=2
 
-# label and cap side by side, or put together
-f=models/key-label/key-label.scad
+# tag and cap side by side, or put together
+f=models/key-tag/key-tag.scad
 PIECES=2 $s $f
 PIECES=2 $s $f -D open_back=true
 # smallest and biggest paper, with the biggest and smallest hole

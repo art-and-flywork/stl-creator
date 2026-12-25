@@ -9,7 +9,7 @@
 - [Angled marker holder](marker-holder.md) — marker block at an angle, with a wall plate for the honeycomb wall
 - [Storage box with lid](storage-box.md) — drawer box with a lid and a text cut into it
 - [Ice cube tray](ice-cube-tray.md) — tray by ice cube size, columns and rows
-- [Key label](key-label.md) — key tag for a paper name card, with a closed or open back
+- [Key tag](key-tag.md) — key tag for a paper name card, with a closed or open back
 - [SEO](seo.md) — titles, descriptions, Open Graph, sitemap per URL
 
 ## Changelog

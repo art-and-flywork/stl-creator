@@ -25,7 +25,7 @@ describe('CREATORS', () => {
     expect(CREATORS.map((c) => c.path).sort()).toEqual([
       '/honeycomb-tray/',
       '/ice-cube-tray/',
-      '/key-label/',
+      '/key-tag/',
       '/keycaps/',
       '/keychain/',
       '/marker-holder/',

@@ -1,6 +1,6 @@
 import honeycombTrayImage from './images/honeycomb-tray.png'
 import iceCubeTrayImage from './images/ice-cube-tray.png'
-import keyLabelImage from './images/key-label.png'
+import keyTagImage from './images/key-tag.png'
 import keycapsImage from './images/keycaps.png'
 import keychainImage from './images/keychain.png'
 import markerHolderImage from './images/marker-holder.png'
@@ -93,13 +93,13 @@ export const CREATORS: Creator[] = [
     image: keychainImage,
   },
   {
-    id: 'key-label',
-    name: 'Key label for paper',
+    id: 'key-tag',
+    name: 'Key tag',
     tagline: 'A key tag that holds a paper name card, in your own size, with a closed or open back.',
     keywords: ['key', 'label', 'tag', 'ring', 'fob', 'keychain', 'paper', 'insert', 'window', 'name', 'stl', '3d print'],
     devPort: 5181,
-    path: '/key-label/',
-    image: keyLabelImage,
+    path: '/key-tag/',
+    image: keyTagImage,
   },
   {
     id: 'keycaps',
