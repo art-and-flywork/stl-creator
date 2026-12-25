@@ -14,6 +14,7 @@ import {
   FontPicker,
   loadFont,
   loadFontChoice,
+  measureInk,
   saveFontChoice,
   type FontChoice,
   type LoadedFont,
@@ -39,7 +40,7 @@ import {
 } from './scad/params'
 import { DEFAULT_FONT } from './font'
 import { Info } from './Info'
-import { LabelPreview, measureInk } from './LabelPreview'
+import { LabelPreview } from './LabelPreview'
 import { clearSharedTray, readSharedTray, shareUrl } from './share'
 import './App.css'
 
