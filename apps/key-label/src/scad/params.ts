@@ -21,6 +21,8 @@ const PLAY = scad.play as number
 const BACK = scad.back_t as number
 const SLOT = scad.slot_t as number
 const LIP = scad.lip as number
+const RAMP = scad.ramp as number
+const RING_GAP = scad.ring_gap as number
 
 export const RANGES = {
   paper_width: { min: 20, max: 90, step: 1, unit: 'mm' },
@@ -42,8 +44,7 @@ export function clampParams(params: Params): Params {
 export function labelSize(params: Params): { width: number; height: number; thickness: number } {
   const p = clampParams(params)
   return {
-    // frame on both ends and between the paper and the key ring hole
-    width: p.paper_width + PLAY + p.hole_size + 3 * FRAME,
+    width: FRAME + p.paper_width + PLAY + RAMP + RING_GAP + p.hole_size + FRAME,
     height: p.paper_height + PLAY + 2 * FRAME,
     thickness: BACK + SLOT + LIP,
   }

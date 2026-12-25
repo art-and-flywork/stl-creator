@@ -4,11 +4,15 @@ import { CHANGELOG } from './changelog'
 const FAQ = [
   {
     q: 'How do I put the paper in?',
-    a: 'Cut it to the size you set. Slide one long side under the edge, bend the paper a little and tuck the other long side under.',
+    a: 'Cut it to the size you set. Slide it in from the key ring side, down the slope and under the edges, until its end drops behind the small step.',
+  },
+  {
+    q: 'How do I take the paper out?',
+    a: 'Lift the end near the key ring over the small step with your nail and slide it out. With an open back you can also push it from behind.',
   },
   {
     q: 'Closed or open back?',
-    a: 'A closed back protects the paper. With an open back you can write on both sides, and push the paper out with a finger to replace it.',
+    a: 'A closed back protects the paper. With an open back you can write on both sides of the paper and use either side of the label as the front.',
   },
   {
     q: 'Can I protect the paper?',
@@ -42,8 +46,7 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
                 <strong>Material.</strong> PLA works. PETG is tougher on a busy key ring and in a hot car.
               </li>
               <li>
-                <strong>Paper.</strong> Normal printer paper bends in easily. Thick card is harder to tuck under the
-                edges.
+                <strong>Paper.</strong> Normal printer paper and thin card slide in. Cut it straight, so it does not jam.
               </li>
             </ul>
           ),

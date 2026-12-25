@@ -4,9 +4,11 @@ A tag for a paper name card, with a hole for a key ring. Prints flat on its
 back, as exported.
 
 - **Paper sizes** are those of the paper you cut; the pocket is 0.5 mm bigger.
-- **Holding the paper**: both long sides lean 1.2 mm over the paper at 45°.
-  Bend the paper a little and tuck it under. The short ends are upright.
+- **Holding the paper**: it slides in from the key ring side, down a slope and
+  under edges that lean 1.2 mm over it at 45° on the other three sides. At the
+  end it drops behind a 0.4 mm step, so it does not slide back out.
 - **Back**: closed, or with a window that leaves a 2 mm ledge for the paper.
+  With an open back either side can be the front.
 - **Printing**: no supports; nothing overhangs beyond 45° and there are no
   bridges.
 

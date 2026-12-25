@@ -24,9 +24,9 @@ describe('clampParams', () => {
 })
 
 describe('labelSize', () => {
-  it('counts the frame, the play and the key ring hole', () => {
+  it('counts the frame, the play, the slope and the key ring hole', () => {
     const size = labelSize(DEFAULTS)
-    expect(size.width).toBeCloseTo(52.5)
+    expect(size.width).toBeCloseTo(56.5)
     expect(size.height).toBeCloseTo(24.5)
     expect(size.thickness).toBeCloseTo(2.6)
   })
