@@ -4,7 +4,7 @@
 // each app's dist/shared) goes in /shared once. Run after `turbo run build`.
 import { cpSync, existsSync, rmSync } from 'node:fs'
 
-const apps = { index: '', keycaps: 'keycaps', 'single-keycap': 'single-keycap', vase: 'vase', keychain: 'keychain', onigiri: 'onigiri', 'honeycomb-tray': 'honeycomb-tray', 'marker-holder': 'marker-holder', 'storage-box': 'storage-box', 'ice-cube-tray': 'ice-cube-tray' }
+const apps = { index: '', keycaps: 'keycaps', 'single-keycap': 'single-keycap', vase: 'vase', keychain: 'keychain', onigiri: 'onigiri', 'honeycomb-tray': 'honeycomb-tray', 'marker-holder': 'marker-holder', 'storage-box': 'storage-box', 'ice-cube-tray': 'ice-cube-tray', 'key-label': 'key-label' }
 
 rmSync('site', { recursive: true, force: true })
 for (const [app, path] of Object.entries(apps)) {

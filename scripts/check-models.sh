@@ -76,6 +76,15 @@ $s $f -D cube_width=60 -D cube_length=60 -D cube_height=50 -D columns=6 -D rows=
 $s $f -D cube_width=15 -D cube_length=60 -D cube_height=30 -D columns=8 -D rows=1
 $s $f -D cube_width=60 -D cube_length=60 -D cube_height=10 -D columns=2 -D rows=2
 
+f=models/key-label/key-label.scad
+$s $f
+$s $f -D open_back=true
+# smallest and biggest paper, with the biggest and smallest hole
+$s $f -D paper_width=20 -D paper_height=10 -D hole_size=8 -D open_back=true
+$s $f -D paper_width=90 -D paper_height=50 -D hole_size=3 -D open_back=true
+$s $f -D paper_width=20 -D paper_height=50
+$s $f -D paper_width=90 -D paper_height=10
+
 $s models/keycaps/key.scad
 $s models/keycaps/key.scad -D 'legend_text=""' -D 'bump="on"'
 $s models/keycaps/key.scad -D row=0 -D 'legend_text="ESC"'
