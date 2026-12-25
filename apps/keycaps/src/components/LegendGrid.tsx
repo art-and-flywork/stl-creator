@@ -1,4 +1,4 @@
-import type { Params } from '../scad/params'
+import type { Params } from '@stl-creator/keycap-kit'
 import { layoutKeys, type HalfName } from '../scad/sofle'
 
 interface Props {

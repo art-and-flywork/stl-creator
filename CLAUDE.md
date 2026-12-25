@@ -12,6 +12,9 @@ app has its own `CLAUDE.md` and `PLAN.md`.
 - Shared code lives in `packages/stl-kit` (render worker, viewer, fields,
   fonts, share links, base CSS, creator catalog). Don't move things there
   speculatively; do it when a second app needs the same thing.
+- `packages/keycap-kit` holds what `apps/keycaps` (the Sofle set) and
+  `apps/single-keycap` share: settings, panel sections, info sections, share
+  links. Both use the model in `models/keycaps`.
 - All apps deploy as one site (Vercel project stl-creator): index at `/`,
   each creator under its own path. A new creator: add it to the catalog in
   `packages/stl-kit/src/catalog/catalog.ts` (fixed dev port + path), set the
@@ -36,7 +39,7 @@ app has its own `CLAUDE.md` and `PLAN.md`.
   AGPL-3.0-or-later (`LICENSE`). Only add outside code or models whose
   license is compatible with that (e.g. GPL-3.0, AGPL-3.0, MIT), and credit
   them in the creator's info sheet.
-- Button shapes: choices (segmented controls like Single key / Sofle set)
+- Button shapes: choices (segmented controls like Both / Left / Right)
   are rounded; action buttons (Add bulge, Back to all models) have square
   corners.
 - Analytics (Umami, cookie-free): count actions with `track(event, { creator })`

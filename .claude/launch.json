@@ -28,6 +28,19 @@
       "port": 5171
     },
     {
+      "name": "single-keycap",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "single-keycap",
+        "dev",
+        "--port",
+        "5178",
+        "--strictPort"
+      ],
+      "port": 5178
+    },
+    {
       "name": "vase",
       "runtimeExecutable": "pnpm",
       "runtimeArgs": [
@@ -91,6 +104,19 @@
         "--strictPort"
       ],
       "port": 5176
+    },
+    {
+      "name": "storage-box",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "storage-box",
+        "dev",
+        "--port",
+        "5177",
+        "--strictPort"
+      ],
+      "port": 5177
     },
     {
       "name": "site",

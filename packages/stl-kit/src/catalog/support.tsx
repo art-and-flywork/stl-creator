@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { track } from '../analytics'
 import './SupportDialog.css'
 
-/** Where visitors can tip Art & Flywork for free personal use. */
+/** Where visitors can tip Art & Flywork for the free creators. */
 export const KOFI_URL = 'https://ko-fi.com/artandflywork'
 
 /** Tip panel only (no feed / profile chrome), for the in-app dialog. */

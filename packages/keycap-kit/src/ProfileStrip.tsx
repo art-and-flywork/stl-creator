@@ -1,3 +1,5 @@
+import './keycap.css'
+
 interface Profile {
   heights: number[]
   tilts: number[]
@@ -6,15 +8,13 @@ interface Profile {
 
 interface Props {
   profile: Profile
-  /** Drawn as a dashed outline behind the rows, e.g. the original DCS. */
-  compare?: Profile
   active?: number
   onPick?: (row: number) => void
   /** Draw a height dimension line at the centre of each row. */
   dimensions?: boolean
 }
 
-const W = 18.16 // DCS base width in mm
+const W = 18.16 // base width in mm
 const GAP = 3
 const MAX_H = 18
 
@@ -37,7 +37,7 @@ function outline(profile: Profile, r: number): string {
 }
 
 /** Side view of all five rows. */
-export function ProfileStrip({ profile, compare, active, onPick, dimensions }: Props) {
+export function ProfileStrip({ profile, active, onPick, dimensions }: Props) {
   return (
     <svg
       className={onPick ? 'profile pickable' : 'profile'}
@@ -48,7 +48,6 @@ export function ProfileStrip({ profile, compare, active, onPick, dimensions }: P
       {profile.heights.map((_, r) => (
         <g key={r} className={r === active ? 'row active' : 'row'} onClick={() => onPick?.(r)}>
           <polygon points={outline(profile, r)} />
-          {compare && <polygon className="compare" points={outline(compare, r)} />}
           {dimensions && <Dimension x={r * (W + GAP) + W / 2} h={profile.heights[r]} />}
           <text x={r * (W + GAP) + W / 2} y={3.6}>
             {r === 4 ? 'T' : r}

@@ -5,8 +5,8 @@
 OpenSCAD model for a custom keycap profile, with a complete set for the
 Sofle split keyboard, written by Art & Flywork for stl-creator.
 
-The keycap profile is a modification of DCS by Signature Plastics. The main
-changes are the row heights and angles, and the bevelled top edges.
+Each row has its own height and top angle, and the tops have a bevelled
+edge.
 
 ![Side view of the rows](images/profile-side.png)
 
@@ -45,7 +45,7 @@ image is at the top of its file.
 
 ### `src/keycap.scad`: the keycap generator
 
-The geometry behind every key: the body that narrows from the DCS footprint
+The geometry behind every key: the body that narrows from the base footprint
 to the tilted top, the cylindrical dish, the bevelled edge, the Cherry MX
 stem (its cross hole grows with `stem_slop`), the tines, the homing bump and
 the inset legend. `profile.scad` calls it through `custom_key()`. Run

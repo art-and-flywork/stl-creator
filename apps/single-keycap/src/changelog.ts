@@ -1,0 +1,26 @@
+import type { Changelog } from '@stl-creator/stl-kit'
+
+// What changed in this creator, newest first, in plain words for visitors.
+// Add an entry for every change a visitor can see or print, and bump the
+// version: patch for fixes, minor for new settings, major for a new design.
+export const CHANGELOG: Changelog = [
+  {
+    version: '1.0.2',
+    date: '2026-12-25',
+    changes: [
+      'New license, the GNU AGPL-3.0: you may now also sell what you print.',
+    ],
+  },
+  {
+    version: '1.0.1',
+    date: '2026-12-25',
+    changes: ['Clearer description of the profile in the info sheet.'],
+  },
+  {
+    version: '1.0.0',
+    date: '2026-12-25',
+    changes: [
+      'First release as its own creator: one keycap with your own legend. It used to be part of the Sofle keycaps creator.',
+    ],
+  },
+]

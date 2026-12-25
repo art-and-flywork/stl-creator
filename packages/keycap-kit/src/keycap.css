@@ -1,0 +1,62 @@
+/* Styles both keycap creators use. */
+
+/* side view of the rows (ProfileStrip) */
+
+.profile {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.profile.pickable .row {
+  cursor: pointer;
+}
+
+.profile polygon {
+  fill: #e4e7e3;
+  stroke: #9aa49f;
+  stroke-width: 0.35;
+  stroke-linejoin: round;
+}
+
+.profile.pickable .row:hover polygon {
+  fill: #d8ddd8;
+}
+
+.profile .row.active polygon {
+  fill: var(--mat);
+  stroke: var(--mat-deep);
+}
+
+.profile text {
+  font-size: 3px;
+  text-anchor: middle;
+  fill: var(--muted);
+}
+
+.profile .dimension line {
+  stroke: var(--mat);
+  stroke-width: 0.22;
+}
+
+.profile .dimension text {
+  font-size: 2.4px;
+  fill: var(--mat);
+  dominant-baseline: middle;
+}
+
+.profile text.side {
+  font-size: 2.6px;
+  fill: #8a948f;
+}
+
+.profile .row.active text {
+  fill: var(--ink);
+  font-weight: 600;
+}
+
+/* Link to the other keycap creator, in the panel header. */
+.other-creator a {
+  color: var(--mat);
+  text-underline-offset: 3px;
+}
