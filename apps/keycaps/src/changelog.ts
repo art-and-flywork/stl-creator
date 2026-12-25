@@ -5,6 +5,11 @@ import type { Changelog } from '@stl-creator/stl-kit'
 // version: patch for fixes, minor for new settings, major for a new design.
 export const CHANGELOG: Changelog = [
   {
+    version: '2.0.1',
+    date: '2026-12-25',
+    changes: ['Clearer description of the profile in the info sheet.'],
+  },
+  {
     version: '2.0.0',
     date: '2026-12-25',
     changes: [
@@ -15,7 +20,7 @@ export const CHANGELOG: Changelog = [
     version: '1.0.0',
     date: '2026-10-21',
     changes: [
-      'First release: DCS-style keycaps for the Sofle, one key or the whole set, with your own legends.',
+      'First release: sculpted keycaps for the Sofle, one key or the whole set, with your own legends.',
     ],
   },
 ]

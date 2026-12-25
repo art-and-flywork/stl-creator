@@ -3,7 +3,7 @@ import type { Params } from '@stl-creator/keycap-kit'
 // Mirrors the placement in models/keycaps/layouts/sofle.scad (sofle_half and the two
 // calls below it). Keep in sync when that file changes.
 const UNIT = 19.05 // $unit in models/keycaps/src/constants.scad
-const BASE = 18.16 // DCS bottom width and depth
+const BASE = 18.16 // bottom width and depth
 
 const HALVES = {
   left: { x0: -2, offsets: [-1, -1, -1, -1, 1], bigCol: 4 },

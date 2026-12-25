@@ -1,12 +1,12 @@
-// Custom keycap profile, based on DCS.
+// Custom sculpted keycap profile.
 // Shared by key.scad (single key) and the layouts in layouts/.
 
 include <./includes.scad>
 
 // --- profile per row 0–4 (row 4 = thumb keys) ---
-heights   = [12,   8,    6,    6.5,  6];    // original DCS: 11.5, 8.5, 7.5, 6, 6
-tilts     = [-14,  -10,  -3,   7,    -11];  // original DCS: -6, -1, 3, 7, 16
-skews     = [1.75, 1.75, 1.75, 1.75, 0.8];  // original DCS: 1.75
+heights   = [12,   8,    6,    6.5,  6];
+tilts     = [-14,  -10,  -3,   7,    -11];
+skews     = [1.75, 1.75, 1.75, 1.75, 0.8];
 fontSizes = [6,    6,    6,    6,    3];
 
 // --- bevelled top edge ---

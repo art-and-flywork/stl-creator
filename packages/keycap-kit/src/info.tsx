@@ -4,13 +4,6 @@ import { DEFAULTS, type Mode } from './params'
 import { ProfileStrip } from './ProfileStrip'
 import './info.css'
 
-// Original DCS values, from the comments in models/keycaps/profile.scad
-const DCS = {
-  heights: [11.5, 8.5, 7.5, 6, 6],
-  tilts: [-6, -1, 3, 7, 16],
-  skews: [1.75, 1.75, 1.75, 1.75, 1.75],
-}
-
 const ROW_NAMES = ['Number row', 'Top row', 'Home row', 'Bottom row', 'Thumb row']
 
 /** Questions for both keycap creators. */
@@ -80,15 +73,14 @@ export function keycapSections(mode: Mode): InfoSection[] {
     </>) },
     { id: 'profile', title: 'The profile', body: (<>
           <p>
-            DCS is a sculpted keycap profile by Signature Plastics. Every row has its own height and top angle, so
-            the tops of the keys form a curve under your fingers. This profile keeps the DCS footprint and its
-            cylindrical dish, but changes the row heights and angles to suit a split keyboard with a thumb row, and
-            adds a bevelled top edge.
+            The keycaps have a sculpted profile: every row has its own height and top angle, so the tops of the keys
+            form a curve under your fingers. The heights and angles suit a split keyboard with a thumb row. The top
+            has a cylindrical dish and a bevelled edge.
           </p>
           <figure className="profile-figure">
-            <ProfileStrip profile={DEFAULTS} compare={DCS} dimensions />
+            <ProfileStrip profile={DEFAULTS} dimensions />
             <figcaption>
-              <span className="swatch filled" /> This profile <span className="swatch dashed" /> Original DCS <span className="swatch dim" /> Height in mm, at the centre of the top
+              <span className="swatch dim" /> Height in mm, at the centre of the top
             </figcaption>
           </figure>
           <table className="profile-table">
@@ -96,9 +88,7 @@ export function keycapSections(mode: Mode): InfoSection[] {
               <tr>
                 <th scope="col">Row</th>
                 <th scope="col">Height</th>
-                <th scope="col">DCS</th>
                 <th scope="col">Top tilt</th>
-                <th scope="col">DCS</th>
               </tr>
             </thead>
             <tbody>
@@ -108,9 +98,7 @@ export function keycapSections(mode: Mode): InfoSection[] {
                     {name} <span className="muted">{r === 4 ? 'T' : r}</span>
                   </th>
                   <td>{DEFAULTS.heights[r]} mm</td>
-                  <td className="muted">{DCS.heights[r]} mm</td>
                   <td>{DEFAULTS.tilts[r]}°</td>
-                  <td className="muted">{DCS.tilts[r]}°</td>
                 </tr>
               ))}
             </tbody>
@@ -153,8 +141,6 @@ export function keycapSections(mode: Mode): InfoSection[] {
 export function KeycapCredits({ mode }: { mode: Mode }) {
   return (
     <dl className="credits">
-      <dt>DCS by Signature Plastics</dt>
-      <dd>The sculpted profile the shape starts from.</dd>
       {mode === 'set' && (
         <>
           <dt>
