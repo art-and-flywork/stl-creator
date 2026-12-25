@@ -15,6 +15,8 @@ interface Options {
   warnings?: string[]
   /** Show OpenSCAD's own warnings too (jargon for visitors; on in development). */
   modelWarnings?: boolean
+  /** For the Viewer: comes back as `shownFrameKey` once the model it belongs to is there. */
+  frameKey?: string
 }
 
 /** Re-renders shortly after the last change; the latest settings win. */
@@ -27,8 +29,9 @@ export function useLiveRender({
   label,
   warnings = [],
   modelWarnings = import.meta.env.DEV,
+  frameKey = '',
 }: Options) {
-  const [stl, setStl] = useState<ArrayBuffer | null>(null)
+  const [model, setModel] = useState<{ stl: ArrayBuffer; key: string; frameKey: string } | null>(null)
   const [status, setStatus] = useState<RenderStatus>({ kind: 'idle' })
   const renderer = useRef<Renderer | null>(null)
   const lastMs = useRef(1000)
@@ -44,7 +47,7 @@ export function useLiveRender({
       renderer.current!.render({ file, defines: JSON.parse(key), font }).then(
         (result) => {
           lastMs.current = result.ms
-          setStl(result.stl)
+          setModel({ stl: result.stl, key, frameKey })
           setStatus({
             kind: 'done',
             ms: result.ms,
@@ -59,7 +62,28 @@ export function useLiveRender({
       )
     }, 120)
     return () => clearTimeout(timer)
-  }, [spawnWorker, file, key, font, ready, label, extra, modelWarnings])
+  }, [spawnWorker, file, key, font, ready, label, extra, modelWarnings, frameKey])
 
-  return { stl, status, busy: status.kind === 'rendering' }
+  /** One render on the side, e.g. of parts to download that are not on screen. */
+  const renderOnce = async (once: string[]): Promise<ArrayBuffer | null> => {
+    renderer.current ??= new Renderer(spawnWorker)
+    try {
+      return (await renderer.current.render({ file, defines: once, font })).stl
+    } catch (error) {
+      if (!(error instanceof Superseded)) {
+        const { message, logs = [] } = error as Error & { logs?: string[] }
+        setStatus({ kind: 'error', message, logs })
+      }
+      return null
+    }
+  }
+
+  return {
+    stl: model?.stl ?? null,
+    shownFrameKey: model?.frameKey ?? frameKey,
+    status,
+    // also while `stl` is still the model of earlier settings, so that one can't be downloaded
+    busy: status.kind === 'rendering' || model?.key !== key,
+    renderOnce,
+  }
 }

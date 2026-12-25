@@ -123,7 +123,11 @@ export default function App() {
   )
   const closedDefines = useMemo(() => toClosedDefines(defines), [defines])
   const warnings = useMemo(() => (hasLabel && fontStatus === 'error' ? [NO_FONT] : []), [hasLabel, fontStatus])
-  const renderOptions = {
+  // Only the view on screen renders live. The closed box is just to look at, so
+  // from there the parts are made when you download them.
+  const closed = view === 'closed'
+  const frameKey = `${closed ? 'closed' : params.part}-${Math.round(params.length / 40)}-${Math.round(params.width / 40)}-${Math.round(params.height / 40)}`
+  const { stl, shownFrameKey, status, busy, renderOnce } = useLiveRender({
     spawnWorker,
     file: MODEL_FILE,
     font: hasLabel ? font?.bytes : undefined,
@@ -131,15 +135,12 @@ export default function App() {
     ready: !hasLabel || fontStatus !== 'loading',
     label: 'Building the box',
     warnings,
-  }
-  // the parts are what you download; the closed box is only to look at
-  const parts = useLiveRender({ ...renderOptions, defines })
-  const closed = useLiveRender({ ...renderOptions, defines: closedDefines })
-  const shown = view === 'closed' ? closed : parts
+    defines: closed ? closedDefines : defines,
+    frameKey,
+  })
 
   const set = <K extends keyof Params>(key: K, value: Params[K]) =>
     setParams((p) => clampParams({ ...p, [key]: value }))
-  const frameKey = `${view}-${params.part}-${Math.round(params.length / 40)}-${Math.round(params.width / 40)}-${Math.round(params.height / 40)}`
   const inside = insideSize(params)
 
   return (
@@ -260,8 +261,8 @@ export default function App() {
       </aside>
 
       <main className="stage">
-        <Viewer stl={shown.stl} frameKey={frameKey} cameraPosition={CAMERA} />
-        <StatusLine status={shown.status} hasModel={shown.stl !== null} />
+        <Viewer stl={stl} frameKey={shownFrameKey} cameraPosition={CAMERA} />
+        <StatusLine status={status} hasModel={stl !== null} />
         {sharedNotice && (
           <SharedNotice
             text="You opened a shared box. It replaced your own settings."
@@ -278,9 +279,10 @@ export default function App() {
           shareUrl={() => shareUrl({ params, font: fontChoice })}
           shareTitle="My storage box"
           shareLabel="Share this box"
-          stl={parts.stl}
+          stl={stl}
+          makeStl={closed ? () => renderOnce(defines) : undefined}
           fileName={fileName(params.part)}
-          busy={parts.busy}
+          busy={busy}
         />
       </main>
       <Info open={infoOpen} onClose={() => setInfoOpen(false)} />

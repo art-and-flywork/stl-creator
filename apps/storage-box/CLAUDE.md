@@ -8,8 +8,9 @@ fields, fonts, shared CSS).
   never patches or copies the `.scad` files.
 - Never use `minkowski()` in the model — it hangs the browser WASM render.
 - Pass all settings to OpenSCAD as `-D` overrides.
-- The app renders twice: the parts to download, and `part="closed"` to look
-  at. The download must always be the first one.
+- Only the view on screen renders live: `part="closed"` to look at, or the
+  parts as they print. The download must always be the parts; from the closed
+  view they are rendered when the visitor downloads.
 - The fixed sizes (bottom, lid, text area) live in the model and in
   `src/scad/params.ts`; a test keeps them in step.
 - Native reference render: `PIECES=2 ../../scripts/smoke-render.sh ../../models/storage-box/storage-box.scad`
