@@ -2,4 +2,4 @@
 import { serveRenders } from '@stl-creator/stl-kit/worker'
 import { modelFiles } from './scad/files'
 
-serveRenders(modelFiles, 'key-label')
+serveRenders(modelFiles, 'key-tag')

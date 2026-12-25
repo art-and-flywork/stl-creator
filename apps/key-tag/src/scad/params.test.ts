@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { clampParams, DEFAULTS, holeRange, labelSize, toDefines } from './params'
+import { clampParams, DEFAULTS, holeRange, tagSize, toDefines } from './params'
 
 describe('DEFAULTS', () => {
-  it('come from key-label.scad', () => {
+  it('come from key-tag.scad', () => {
     expect(DEFAULTS).toEqual({ paper_width: 38, paper_height: 18, slot_thickness: 0.4, open_back: false, hole_size: 5 })
   })
 })
@@ -25,22 +25,22 @@ describe('clampParams', () => {
 })
 
 describe('holeRange', () => {
-  it('allows a smaller hole in a low label', () => {
+  it('allows a smaller hole in a low tag', () => {
     expect(holeRange(10).max).toBe(5)
     expect(holeRange(18).max).toBe(8)
   })
 })
 
-describe('labelSize', () => {
+describe('tagSize', () => {
   it('counts the frame, the play and the key ring hole', () => {
-    const size = labelSize(DEFAULTS)
+    const size = tagSize(DEFAULTS)
     expect(size.width).toBeCloseTo(52.5)
     expect(size.height).toBeCloseTo(24.5)
     expect(size.thickness).toBeCloseTo(2.6)
   })
 
   it('gets thicker with a thicker slot', () => {
-    expect(labelSize({ ...DEFAULTS, slot_thickness: 1 }).thickness).toBeCloseTo(3.2)
+    expect(tagSize({ ...DEFAULTS, slot_thickness: 1 }).thickness).toBeCloseTo(3.2)
   })
 })
 

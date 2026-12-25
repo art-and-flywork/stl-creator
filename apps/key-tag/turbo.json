@@ -3,7 +3,7 @@
   "extends": ["//"],
   "tasks": {
     "build": {
-      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/models/key-label/**"]
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/models/key-tag/**"]
     }
   }
 }

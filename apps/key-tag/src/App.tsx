@@ -11,7 +11,7 @@ import {
 import { useMemo } from 'react'
 import { Info } from './Info'
 import { MODEL_FILE } from './scad/files'
-import { holeRange, labelSize, RANGES, toDefines } from './scad/params'
+import { holeRange, tagSize, RANGES, toDefines } from './scad/params'
 import { settingsStore } from './settings'
 import './App.css'
 
@@ -26,25 +26,25 @@ export default function App() {
     spawnWorker,
     file: MODEL_FILE,
     defines,
-    label: 'Shaping the label',
+    label: 'Shaping the tag',
   })
 
-  const size = labelSize(params)
+  const size = tagSize(params)
   const frameKey = [size.width, size.height].map((mm) => Math.round(mm / 10)).join('-')
 
   return (
     <CreatorPage
-      creator="key-label"
-      title="Key label for paper"
+      creator="key-tag"
+      title="Key tag"
       intro="A key tag with a paper name card that slides in, and a small cap that closes it. Change the text whenever you like. Prints without supports."
-      noun="label"
-      shareTitle="My key label"
+      noun="tag"
+      shareTitle="My key tag"
       shareUrl={() => settingsStore.shareUrl(settings.current)}
       settings={settings}
       onReset={settings.reset}
       Info={Info}
       stl={stl}
-      fileName="key-label.stl"
+      fileName="key-tag.stl"
       busy={busy}
       stage={
         <>
@@ -77,7 +77,7 @@ export default function App() {
         />
       </Section>
 
-      <Section title="Label">
+      <Section title="Tag">
         <Toggle label="Open back" checked={params.open_back} onChange={(v) => set('open_back', v)} />
         <Slider
           label="Key ring hole"
@@ -87,7 +87,7 @@ export default function App() {
           onChange={(v) => set('hole_size', v)}
         />
         <p className="size-note">
-          Two parts: the label and a small cap. Together they are {size.width.toFixed(0)} × {size.height.toFixed(0)} × {size.thickness.toFixed(1)} mm.
+          Two parts: the tag and a small cap. Together they are {size.width.toFixed(0)} × {size.height.toFixed(0)} × {size.thickness.toFixed(1)} mm.
         </p>
       </Section>
     </CreatorPage>

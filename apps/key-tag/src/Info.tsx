@@ -4,15 +4,15 @@ import { CHANGELOG } from './changelog'
 const FAQ = [
   {
     q: 'How do I put the paper in?',
-    a: 'Cut it to the size you set. Slide it in from the key ring side, under the edges. Slide the cap in after it, narrow end first and flat side up, until its wide end meets the label. Put the key ring through both holes.',
+    a: 'Cut it to the size you set. Slide it in from the key ring side, under the edges. Slide the cap in after it, narrow end first and flat side up, until its wide end meets the tag. Put the key ring through both holes.',
   },
   {
     q: 'How do I take the paper out?',
-    a: 'Take the label off the key ring, slide the cap out and then the paper. The key ring keeps the cap in place, so it cannot open by itself.',
+    a: 'Take the tag off the key ring, slide the cap out and then the paper. The key ring keeps the cap in place, so it cannot open by itself.',
   },
   {
     q: 'Closed or open back?',
-    a: 'A closed back protects the paper. With an open back you can write on both sides of the paper and use either side of the label as the front.',
+    a: 'A closed back protects the paper. With an open back you can write on both sides of the paper and use either side of the tag as the front.',
   },
   {
     q: 'Can I protect the paper?',
@@ -21,13 +21,13 @@ const FAQ = [
   ...COMMON_FAQ,
 ]
 
-/** About the key label creator, as a drawing sheet over it. */
+/** About the key tag creator, as a drawing sheet over it. */
 export function Info({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
     <InfoSheet
       open={open}
       onClose={onClose}
-      title="About the key label"
+      title="About the key tag"
       lead="Set the size of your paper, choose a closed or open back, and pick the hole for your key ring. Download one STL, ready to print."
       sections={[
         {
@@ -36,7 +36,7 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
           body: (
             <ul>
               <li>
-                <strong>As exported.</strong> The label and its cap lie flat next to each other. No supports needed.
+                <strong>As exported.</strong> The tag and its cap lie flat next to each other. No supports needed.
               </li>
               <li>
                 <strong>Layers.</strong> Use layers of 0.2 mm or thinner, so the edges come out clean and the cap
@@ -58,7 +58,7 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
       ]}
       changelog={CHANGELOG}
       titleBlock={[
-        { label: 'Title', value: 'Key label for paper' },
+        { label: 'Title', value: 'Key tag' },
         { label: 'Units', value: 'mm' },
         { label: 'License', value: 'AGPL-3.0' },
       ]}

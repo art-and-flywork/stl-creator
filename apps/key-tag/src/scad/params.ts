@@ -13,10 +13,10 @@ const SETTINGS = ['paper_width', 'paper_height', 'slot_thickness', 'open_back', 
 
 const scad = scadDefaults()
 
-/** Defaults read from key-label.scad itself (only the settings, not its internals). */
+/** Defaults read from key-tag.scad itself (only the settings, not its internals). */
 export const DEFAULTS = pickSettings<Params>(scad, SETTINGS)
 
-// fixed sizes of the model, for the size of the whole label
+// fixed sizes of the model, for the size of the whole tag
 const FRAME = scad.frame as number
 const PLAY = scad.play as number
 const BACK = scad.back_t as number
@@ -47,8 +47,8 @@ export function clampParams(params: Params): Params {
   }
 }
 
-/** Outside of the label with its cap in mm. */
-export function labelSize(params: Params): { width: number; height: number; thickness: number } {
+/** Outside of the tag with its cap in mm. */
+export function tagSize(params: Params): { width: number; height: number; thickness: number } {
   const p = clampParams(params)
   return {
     // frame at both ends and between the paper and the key ring hole
