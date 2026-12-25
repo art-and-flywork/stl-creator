@@ -27,7 +27,7 @@ export default function App() {
             onChange={(e) => setQuery(e.target.value)}
           />
           <p className="count" aria-live="polite">
-            {searching ? `${found.length} of ${CREATORS.length} creators` : `${CREATORS.length} creators`}
+            {searching ? `${found.length} of ${CREATORS.length} models` : `${CREATORS.length} models`}
           </p>
         </div>
 
