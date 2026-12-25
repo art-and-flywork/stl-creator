@@ -41,10 +41,12 @@ export function StageActions({
     <>
     {thanks && (
       <div className="thanks-notice" role="status">
-        <span>
-          Enjoy your print! It is free to use, also commercially, under the <LicenseLink /> license. If you like it, you
-          can buy me a coffee.
-        </span>
+        <div className="thanks-text">
+          <p>Enjoy your print! It is free to use. If you like it you can buy me a coffee.</p>
+          <p>
+            License: <LicenseLink />
+          </p>
+        </div>
         <SupportLink from="download" creator={creator} className="secondary">
           ☕ Buy me a coffee
         </SupportLink>

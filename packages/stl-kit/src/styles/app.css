@@ -681,7 +681,11 @@
   font-size: 14px;
 }
 
-.thanks-notice span a {
+.thanks-text p {
+  margin: 0;
+}
+
+.thanks-text a {
   color: var(--mat);
   text-underline-offset: 3px;
 }
