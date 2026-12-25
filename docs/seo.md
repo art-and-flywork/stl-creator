@@ -31,6 +31,7 @@ story as the static head.
 | `/vase/` | Custom vase STL generator \| stl-creator.app |
 | `/onigiri/` | Onigiri rice mold STL \| stl-creator.app |
 | `/storage-box/` | Storage box with lid STL \| stl-creator.app |
+| `/ice-cube-tray/` | Ice cube tray STL \| stl-creator.app |
 | `/honeycomb-tray/` | Honeycomb wall tray STL \| stl-creator.app |
 | `/marker-holder/` | Angled marker holder STL \| stl-creator.app |
 | `/keychain/` | Name keychain STL generator \| stl-creator.app |

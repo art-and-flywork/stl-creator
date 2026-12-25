@@ -1,4 +1,5 @@
 import honeycombTrayImage from './images/honeycomb-tray.png'
+import iceCubeTrayImage from './images/ice-cube-tray.png'
 import keycapsImage from './images/keycaps.png'
 import keychainImage from './images/keychain.png'
 import markerHolderImage from './images/marker-holder.png'
@@ -44,6 +45,15 @@ export const CREATORS: Creator[] = [
     devPort: 5174,
     path: '/onigiri/',
     image: onigiriImage,
+  },
+  {
+    id: 'ice-cube-tray',
+    name: 'Ice cube tray',
+    tagline: 'Ice cubes in your own size, as many as you like. Prints without supports.',
+    keywords: ['ice', 'cube', 'tray', 'mold', 'freezer', 'water', 'drinks', 'kitchen', 'petg', 'tpu', 'stl', '3d print'],
+    devPort: 5179,
+    path: '/ice-cube-tray/',
+    image: iceCubeTrayImage,
   },
   {
     id: 'storage-box',
