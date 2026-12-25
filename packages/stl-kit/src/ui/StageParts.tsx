@@ -13,6 +13,7 @@ export function StageActions({
   shareTitle,
   shareLabel,
   stl,
+  makeStl,
   fileName,
   busy,
 }: {
@@ -25,11 +26,26 @@ export function StageActions({
   shareTitle: string
   shareLabel: string
   stl: ArrayBuffer | null
+  /** Makes the download when it is not the model on screen; null when that failed. */
+  makeStl?: () => Promise<ArrayBuffer | null>
   fileName: string
   busy: boolean
 }) {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
   const [thanks, setThanks] = useState(false)
+  const [making, setMaking] = useState(false)
+  const download = async () => {
+    let file = stl
+    if (makeStl) {
+      setMaking(true)
+      file = await makeStl()
+      setMaking(false)
+    }
+    if (!file) return
+    downloadStl(file, fileName)
+    track('download', { creator, ...eventData })
+    setThanks(true)
+  }
   const share = async () => {
     track('share', { creator, ...eventData })
     const result = await shareLink(shareUrl(), shareTitle)
@@ -65,13 +81,8 @@ export function StageActions({
       <button
         type="button"
         className="keycap-button download"
-        onClick={() => {
-          if (!stl) return
-          downloadStl(stl, fileName)
-          track('download', { creator, ...eventData })
-          setThanks(true)
-        }}
-        disabled={!stl || busy}
+        onClick={download}
+        disabled={!stl || busy || making}
       >
         <DownloadIcon />
         Download {fileName}

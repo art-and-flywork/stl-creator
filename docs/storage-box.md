@@ -17,9 +17,9 @@ passed as `-D` overrides; the `.scad` files are not patched by the app.
 | Text depth | `label_depth` | 0.2–1.2 mm; the lid is 2 mm thick |
 | Download | `part` | Box + lid, box only, or lid only; also sets the file name |
 
-**View** switches the 3D view between the closed box (`part="closed"`, a
-second render) and the parts as they print. The download is always the parts
-as they print.
+**View** switches the 3D view between the closed box (`part="closed"`)
+and the parts as they print. The download is always the parts as they print;
+from the closed view they are rendered when you press Download.
 
 ## Dev
 
