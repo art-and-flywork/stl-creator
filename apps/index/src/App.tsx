@@ -12,7 +12,7 @@ export default function App() {
       <header className="intro">
         <h1>Create 3D-printable STLs on the fly</h1>
         <p>
-          Free tools for a vase, keycaps, a name tag, a rice mold or a wall tray. Move a few sliders, download an STL for your
+          Free tools for a vase, a storage box, an ice cube tray, keycaps, a name tag and more. Move a few sliders, download an STL for your
           printer. No CAD, no account — everything runs in your browser, nothing is uploaded.
         </p>
 
