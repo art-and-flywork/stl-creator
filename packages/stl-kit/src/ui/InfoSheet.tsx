@@ -176,6 +176,11 @@ export function Ext({ href, children }: { href: string; children: ReactNode }) {
   )
 }
 
+/** The license of every creator, linked to its full text. */
+export function LicenseLink() {
+  return <Ext href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL-3.0</Ext>
+}
+
 /** Questions and answers, for the FAQ section. */
 export function Faq({ items }: { items: { q: string; a: ReactNode }[] }) {
   return (
@@ -222,8 +227,7 @@ export function usageSection(): InfoSection {
           </li>
         </ul>
         <p>
-          The model and this app are © Art &amp; Flywork, licensed under the{' '}
-          <Ext href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL-3.0</Ext>.
+          The model and this app are © Art &amp; Flywork, licensed under the <LicenseLink />.
         </p>
       </>
     ),

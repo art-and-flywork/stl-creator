@@ -5,6 +5,11 @@ import type { Changelog } from '@stl-creator/stl-kit'
 // version: patch for fixes, minor for new settings, major for a new design.
 export const CHANGELOG: Changelog = [
   {
+    version: '1.1.2',
+    date: '2026-12-25',
+    changes: ['The note after a download now names the license.'],
+  },
+  {
     version: '1.1.1',
     date: '2026-12-23',
     changes: [
