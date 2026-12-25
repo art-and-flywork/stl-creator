@@ -5,18 +5,7 @@ import { shareLink, downloadStl } from './actions'
 import { DownloadIcon, ShareIcon } from './icons'
 import { LicenseLink } from './InfoSheet'
 
-/** Share and download buttons in the corner of the 3D stage; every creator uses these. */
-export function StageActions({
-  creator,
-  eventData,
-  shareUrl,
-  shareTitle,
-  shareLabel,
-  stl,
-  makeStl,
-  fileName,
-  busy,
-}: {
+export interface StageActionsProps {
   /** Catalog id, for the download and share counts. */
   creator: string
   /** Extra details for those counts, e.g. { mode: 'set' }. Never what visitors typed. */
@@ -30,7 +19,20 @@ export function StageActions({
   makeStl?: () => Promise<ArrayBuffer | null>
   fileName: string
   busy: boolean
-}) {
+}
+
+/** Share and download buttons in the corner of the 3D stage; every creator uses these. */
+export function StageActions({
+  creator,
+  eventData,
+  shareUrl,
+  shareTitle,
+  shareLabel,
+  stl,
+  makeStl,
+  fileName,
+  busy,
+}: StageActionsProps) {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
   const [thanks, setThanks] = useState(false)
   const [making, setMaking] = useState(false)

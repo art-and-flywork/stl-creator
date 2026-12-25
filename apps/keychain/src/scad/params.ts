@@ -1,4 +1,4 @@
-import { loadStored, saveStored, toScad, type Range } from '@stl-creator/stl-kit'
+import { pickSettings, toScad, type Range } from '@stl-creator/stl-kit'
 import { scadDefaults } from './files'
 
 export type HoleSide = 'left' | 'right' | 'top'
@@ -16,9 +16,7 @@ export interface Params {
 const SETTINGS = ['name', 'text_size', 'plate_thickness', 'text_height', 'border', 'hole', 'hole_side'] as const
 
 /** Defaults read from keychain.scad itself (only the settings, not its internals). */
-export const DEFAULTS = Object.fromEntries(
-  Object.entries(scadDefaults()).filter(([name]) => (SETTINGS as readonly string[]).includes(name)),
-) as unknown as Params
+export const DEFAULTS = pickSettings<Params>(scadDefaults(), SETTINGS)
 
 export const RANGES = {
   text_size: { min: 6, max: 30, step: 0.5, unit: 'mm' },
@@ -57,16 +55,7 @@ export function fileName(name: string): string {
   return safe ? `${safe}-keychain.stl` : 'keychain.stl'
 }
 
-const STORAGE_KEY = 'keychain-stl:params'
-export const FONT_KEY = 'keychain-stl:font'
-
-export function loadParams(): Params {
-  return loadStored(STORAGE_KEY, { ...DEFAULTS }, (defaults, saved) => ({
-    ...defaults,
-    ...Object.fromEntries(Object.entries(saved as object).filter(([k]) => k in defaults)),
-  }))
-}
-
-export function saveParams(params: Params) {
-  saveStored(STORAGE_KEY, params)
+/** Saved or shared settings could name a side that doesn't exist. */
+export function cleanParams(params: Params): Params {
+  return ['left', 'right', 'top'].includes(params.hole_side) ? params : { ...params, hole_side: DEFAULTS.hole_side }
 }

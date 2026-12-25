@@ -8,6 +8,11 @@ export interface Range {
   unit?: string
 }
 
+/** The nearest value inside the range; anything that is no number becomes the minimum. */
+export function clampRange(n: number, range: Range): number {
+  return Number.isFinite(n) ? Math.min(range.max, Math.max(range.min, n)) : range.min
+}
+
 interface SliderProps {
   label: string
   value: number
@@ -68,6 +73,38 @@ export function Slider({ label, value, range, hint, onChange }: SliderProps) {
         />
         {range.unit && <span className="unit">{range.unit}</span>}
       </span>
+    </div>
+  )
+}
+
+interface TextFieldProps {
+  label: string
+  value: string
+  placeholder: string
+  maxLength: number
+  /** CSS font family, to show the text in its own font. */
+  fontFamily?: string
+  className?: string
+  onChange: (value: string) => void
+}
+
+/** Text that ends up on the model. */
+export function TextField({ label, value, placeholder, maxLength, fontFamily, className, onChange }: TextFieldProps) {
+  const id = useId()
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      <input
+        id={id}
+        className={className}
+        type="text"
+        value={value}
+        placeholder={placeholder}
+        maxLength={maxLength}
+        autoComplete="off"
+        style={{ fontFamily }}
+        onChange={(e) => onChange(e.target.value)}
+      />
     </div>
   )
 }

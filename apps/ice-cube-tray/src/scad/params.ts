@@ -1,4 +1,4 @@
-import { loadStored, saveStored, toScad, type Range } from '@stl-creator/stl-kit'
+import { clampRange, pickSettings, toScad, type Range } from '@stl-creator/stl-kit'
 import { scadDefaults } from './files'
 
 export interface Params {
@@ -9,14 +9,12 @@ export interface Params {
   rows: number
 }
 
-const SETTINGS: readonly string[] = ['cube_width', 'cube_length', 'cube_height', 'columns', 'rows']
+const SETTINGS = ['cube_width', 'cube_length', 'cube_height', 'columns', 'rows'] as const
 
 const scad = scadDefaults()
 
 /** Defaults read from ice-cube-tray.scad itself (only the settings, not its internals). */
-export const DEFAULTS = Object.fromEntries(
-  Object.entries(scad).filter(([name]) => SETTINGS.includes(name)),
-) as unknown as Params
+export const DEFAULTS = pickSettings<Params>(scad, SETTINGS)
 
 // fixed sizes of the model, for the size of the whole tray
 const WALL = scad.wall as number
@@ -36,10 +34,6 @@ export const RANGES = {
 /** How many ice cubes of this size fit next to each other. */
 export function countRange(cubeSize: number): Range {
   return { min: 1, max: Math.min(MAX_COUNT, Math.floor((MAX_TRAY - WALL) / (cubeSize + WALL))), step: 1 }
-}
-
-function clampRange(n: number, range: Range): number {
-  return Math.min(range.max, Math.max(range.min, n))
 }
 
 /** Keep every setting in a valid range, and the tray on the printer. */
@@ -68,19 +62,4 @@ export function traySize(params: Params): { width: number; length: number; heigh
 /** `-D name=value` overrides for every setting. */
 export function toDefines(params: Params): string[] {
   return Object.entries(clampParams(params)).map(([name, value]) => `${name}=${toScad(value)}`)
-}
-
-const STORAGE_KEY = 'ice-cube-tray-stl:params'
-
-export function loadParams(): Params {
-  return loadStored(STORAGE_KEY, { ...DEFAULTS }, (defaults, saved) =>
-    clampParams({
-      ...defaults,
-      ...Object.fromEntries(Object.entries(saved as object).filter(([k]) => k in defaults)),
-    }),
-  )
-}
-
-export function saveParams(params: Params) {
-  saveStored(STORAGE_KEY, clampParams(params))
 }

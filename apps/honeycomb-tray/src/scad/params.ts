@@ -1,4 +1,4 @@
-import { loadStored, saveStored, toScad, type Range } from '@stl-creator/stl-kit'
+import { clampRange, pickSettings, toScad, type Range } from '@stl-creator/stl-kit'
 import { scadDefaults } from './files'
 
 export interface Params {
@@ -14,9 +14,7 @@ export interface Params {
 const SETTINGS = ['width', 'height', 'depth', 'bottom_hole', 'front_drop', 'dividers', 'label_text'] as const
 
 /** Defaults read from honeycomb-tray.scad itself (only the settings, not its internals). */
-export const DEFAULTS = Object.fromEntries(
-  Object.entries(scadDefaults()).filter(([name]) => (SETTINGS as readonly string[]).includes(name)),
-) as unknown as Params
+export const DEFAULTS = pickSettings<Params>(scadDefaults(), SETTINGS)
 
 /** Matches `wall` in models/honeycomb-tray: front, sides and back plate. */
 export const WALL = 3
@@ -36,7 +34,6 @@ export const LABEL_MARGIN = 4
 
 export const MAX_LABEL_LENGTH = 24
 export const MAX_DIVIDERS = 4
-export const FONT_KEY = 'honeycomb-tray-stl:font'
 
 // The smallest box that still takes four clips (see min_width / min_height
 // in the model), rounded up to whole millimetres.
@@ -47,10 +44,6 @@ export const RANGES = {
   bottom_hole: { min: 0, max: 250 - 2 * WALL, step: 1, unit: 'mm' },
   front_drop: { min: 0, max: 250 - BACK_RISE - MIN_FRONT, step: 1, unit: 'mm' },
 } satisfies Record<string, Range>
-
-function clampRange(n: number, range: Range): number {
-  return Math.min(range.max, Math.max(range.min, n))
-}
 
 /** Widest bottom opening: the whole inside, so the side walls stay as feet. */
 export function maxBottomHole(width: number): number {
@@ -122,19 +115,4 @@ export function toDefines(params: Params, label?: LabelFit): string[] {
   const defines = Object.entries(p).map(([name, value]) => `${name}=${toScad(value)}`)
   if (label && p.label_text.trim()) defines.push(`font=${toScad(label.font)}`, `label_width=${toScad(label.width)}`)
   return defines
-}
-
-const STORAGE_KEY = 'honeycomb-tray-stl:params'
-
-export function loadParams(): Params {
-  return loadStored(STORAGE_KEY, { ...DEFAULTS }, (defaults, saved) =>
-    clampParams({
-      ...defaults,
-      ...Object.fromEntries(Object.entries(saved as object).filter(([k]) => k in defaults)),
-    }),
-  )
-}
-
-export function saveParams(params: Params) {
-  saveStored(STORAGE_KEY, clampParams(params))
 }

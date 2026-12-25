@@ -82,7 +82,7 @@ export function KeycapSections({ settings, row, onRow, pickRow = false }: Props)
         )}
       </Section>
 
-      <button type="button" className="link reset-all" onClick={settings.resetAll}>
+      <button type="button" className="link reset-all" onClick={settings.reset}>
         Reset all settings
       </button>
     </>

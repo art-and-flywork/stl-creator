@@ -12,6 +12,12 @@ app has its own `CLAUDE.md` and `PLAN.md`.
 - Shared code lives in `packages/stl-kit` (render worker, viewer, fields,
   fonts, share links, base CSS, creator catalog). Don't move things there
   speculatively; do it when a second app needs the same thing.
+- An app holds only what is its own: `src/scad/params.ts` (settings, ranges,
+  defines), `src/settings.ts` (`createSettings`: storage key, link name,
+  default font), `src/Info.tsx`, and `src/App.tsx` with the sections inside
+  `CreatorPage`. Saving, share links and undo come from `useSettings`, fonts
+  from `useFont`, rendering from `useLiveRender`. Never change a creator's
+  storage key or link name: visitors lose their settings and shared links.
 - `packages/keycap-kit` holds what `apps/keycaps` (the Sofle set) and
   `apps/single-keycap` share: settings, panel sections, info sections, share
   links. Both use the model in `models/keycaps`.

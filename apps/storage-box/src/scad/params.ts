@@ -1,4 +1,4 @@
-import { loadStored, saveStored, toScad, type Range } from '@stl-creator/stl-kit'
+import { clampRange, pickSettings, toScad, type Range } from '@stl-creator/stl-kit'
 import { scadDefaults } from './files'
 
 /** What goes into the download. */
@@ -29,9 +29,7 @@ const SETTINGS = [
 ] as const
 
 /** Defaults read from storage-box.scad itself (only the settings, not its internals). */
-export const DEFAULTS = Object.fromEntries(
-  Object.entries(scadDefaults()).filter(([name]) => (SETTINGS as readonly string[]).includes(name)),
-) as unknown as Params
+export const DEFAULTS = pickSettings<Params>(scadDefaults(), SETTINGS)
 
 export const PART_OPTIONS: { value: Part; label: string }[] = [
   { value: 'both', label: 'Box + lid' },
@@ -49,7 +47,6 @@ export const LABEL_MARGIN = 6
 export const LABEL_SHARE = 0.6
 
 export const MAX_LABEL_LENGTH = 24
-export const FONT_KEY = 'storage-box-stl:font'
 
 // The largest sizes are those of big home printers.
 export const RANGES = {
@@ -61,10 +58,6 @@ export const RANGES = {
   lid_play: { min: 0.1, max: 0.6, step: 0.05, unit: 'mm' },
   label_depth: { min: 0.2, max: 1.2, step: 0.2, unit: 'mm' },
 } satisfies Record<string, Range>
-
-function clampRange(n: number, range: Range): number {
-  return Math.min(range.max, Math.max(range.min, n))
-}
 
 const round1 = (n: number) => Math.round(n * 10) / 10
 
@@ -153,19 +146,4 @@ export function toClosedDefines(defines: string[]): string[] {
 /** Download name for the chosen parts. */
 export function fileName(part: Part): string {
   return part === 'both' ? 'storage-box.stl' : part === 'box' ? 'storage-box-box.stl' : 'storage-box-lid.stl'
-}
-
-const STORAGE_KEY = 'storage-box-stl:params'
-
-export function loadParams(): Params {
-  return loadStored(STORAGE_KEY, { ...DEFAULTS }, (defaults, saved) =>
-    clampParams({
-      ...defaults,
-      ...Object.fromEntries(Object.entries(saved as object).filter(([k]) => k in defaults)),
-    }),
-  )
-}
-
-export function saveParams(params: Params) {
-  saveStored(STORAGE_KEY, clampParams(params))
 }
