@@ -15,7 +15,8 @@ part = "both"; // "both": label and cap as printed; "closed": put together
 back_t = 1; // the back, behind the paper
 lip = 1.2; // how far the edges lean over the paper and the cap, at 45 degrees
 play = 0.5; // the pocket is this much bigger than the paper
-cap_play = 0.25; // room between the cap and the label, on each side
+cap_play = 0.1; // room between the cap and the label, on each side; test printed: 0.25 is loose
+head = 3; // wide end of the cap: stops it flush and keeps it from going in backwards
 overlap = 2; // how far the cap reaches over the paper
 frame = 3; // material around the paper and around the key ring hole
 ledge = 2; // what is left of the back around an open window
@@ -70,10 +71,17 @@ module groove() {
   }
 }
 
+// The front of the label on the key ring side, across its whole width. The
+// wide end of the cap takes its place.
+module front_end(length) {
+  translate([key_end - 1, -label_h / 2 - 1, back_t]) cube([length + 1, label_h + 2, thickness]);
+}
+
 module label() {
   difference() {
     body();
     groove();
+    front_end(head);
     key_ring_hole(hole_size);
     if (open_back)
       translate([0, 0, back_t / 2]) cube([paper_width - 2 * ledge, paper_height - 2 * ledge, back_t + 2 * eps], center = true);
@@ -88,19 +96,22 @@ module cap() {
   difference() {
     intersection() {
       body();
-      translate([key_end, 0, back_t]) rotate([90, 0, 90]) linear_extrude(length)
-        polygon([
-          [-half, 0], [half, 0], [half, slot_thickness], [half - lip, slot_thickness + lip],
-          [lip - half, slot_thickness + lip], [-half, slot_thickness],
-        ]);
+      union() {
+        front_end(head - cap_play);
+        translate([key_end, 0, back_t]) rotate([90, 0, 90]) linear_extrude(length)
+          polygon([
+            [-half, 0], [half, 0], [half, slot_thickness], [half - lip, slot_thickness + lip],
+            [lip - half, slot_thickness + lip], [-half, slot_thickness],
+          ]);
+      }
     }
     // room for the end of the paper
     translate([-pocket_w / 2, -pocket_h, 0]) cube([pocket_w, 2 * pocket_h, back_t + slot_thickness]);
-    key_ring_hole(hole_size + cap_play);
+    key_ring_hole(hole_size + 2 * cap_play);
   }
 }
 
 label();
 if (part == "closed") cap();
 // upside down next to the label, so nothing hangs in the air
-else translate([0, -(label_h + pocket_h) / 2 - part_gap, thickness]) rotate([180, 0, 0]) cap();
+else translate([0, -label_h - part_gap, thickness]) rotate([180, 0, 0]) cap();
