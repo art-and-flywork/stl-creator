@@ -6,6 +6,11 @@ preview them in 3D and download STLs. Everything runs in the browser:
 OpenSCAD compiled to WebAssembly renders the existing `.scad` files, so the
 model keeps a single source of truth.
 
+Since December 2026 this app makes the whole set only. The single key has its
+own app, [single-keycap](../single-keycap); shared code (settings, panel and
+info sections, share links, model files) is in `packages/keycap-kit`. The
+milestones below were written when both were one app.
+
 ## Starting point
 
 - Vite + React + TypeScript app in the stl-creator monorepo
@@ -32,7 +37,7 @@ three.js viewer (react-three-fiber) · download button
 ```
 
 - **Model files:** `import.meta.glob('models/keycaps/**/*.scad', { query: '?raw' })`
-  inlines them into the worker bundle (`src/scad/files.ts`); no build script.
+  inlines them into the worker bundle (`packages/keycap-kit/src/files.ts`); no build script.
   The worker, renderer, viewer, fields and fonts live in
   `packages/stl-kit`; `src/render.worker.ts` hands the kit's worker the
   keycap files.

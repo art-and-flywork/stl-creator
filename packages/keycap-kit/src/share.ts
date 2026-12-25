@@ -1,9 +1,9 @@
 // Shareable links: the whole configuration in the URL hash, as base64url JSON.
 // Only settings that differ from the .scad defaults are included, so links
 // stay short and pick up future default changes for untouched settings.
-import { changedFrom, clearHash, fromBase64Url, mergeKnown, toBase64Url } from '@stl-creator/stl-kit'
+import { changedFrom, clearHash, CREATORS, creatorUrl, fromBase64Url, mergeKnown, toBase64Url } from '@stl-creator/stl-kit'
 import { DEFAULT_FONT, type FontChoice } from '@stl-creator/stl-kit/fonts'
-import { DEFAULTS, type Mode, type Params } from './scad/params'
+import { DEFAULTS, ownParams, type Mode, type Params } from './params'
 
 export interface SharedSet {
   mode: Mode
@@ -21,7 +21,7 @@ interface Payload {
 const PREFIX = '#set='
 
 export function shareUrl({ mode, params, font }: SharedSet): string {
-  const payload: Payload = { v: 1, m: mode, p: changedFrom(DEFAULTS, params) }
+  const payload: Payload = { v: 1, m: mode, p: ownParams(mode, changedFrom(DEFAULTS, params)) }
   if (JSON.stringify(font) !== JSON.stringify(DEFAULT_FONT)) payload.f = font
   const url = new URL(location.href)
   url.hash = PREFIX.slice(1) + toBase64Url(JSON.stringify(payload))
@@ -46,4 +46,20 @@ export function readSharedSet(): SharedSet | null {
 /** Remove the set from the address bar once it has been applied. */
 export function clearSharedSet() {
   clearHash()
+}
+
+/** Address of the creator for one key or for the whole set. */
+export function keycapUrl(mode: Mode): string {
+  const id = mode === 'key' ? 'single-keycap' : 'keycaps'
+  return creatorUrl(CREATORS.find((c) => c.id === id)!)
+}
+
+/**
+ * Where a shared link for the other creator belongs, or null when it is for
+ * this one. Both used to be one creator at /keycaps/, so older links for a
+ * single key still point there.
+ */
+export function otherCreatorLink(mode: Mode): string | null {
+  const shared = readSharedSet()
+  return shared && shared.mode !== mode ? keycapUrl(shared.mode) + location.hash : null
 }

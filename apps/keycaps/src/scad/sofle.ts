@@ -1,4 +1,4 @@
-import type { Params } from './params'
+import type { Params } from '@stl-creator/keycap-kit'
 
 // Mirrors the placement in models/keycaps/layouts/sofle.scad (sofle_half and the two
 // calls below it). Keep in sync when that file changes.
