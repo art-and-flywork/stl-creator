@@ -7,6 +7,6 @@ export const CHANGELOG: Changelog = [
   {
     version: '1.0.0',
     date: '2026-12-25',
-    changes: ['First release: a key label for a paper name card in your own size, with a closed or open back.'],
+    changes: ['First release: a key label for a paper name card in your own size, with a cap and a closed or open back.'],
   },
 ]

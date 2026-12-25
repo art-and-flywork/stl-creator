@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { clampParams, DEFAULTS, labelSize, toDefines } from './params'
+import { clampParams, DEFAULTS, holeRange, labelSize, toDefines } from './params'
 
 describe('DEFAULTS', () => {
   it('come from key-label.scad', () => {
@@ -18,15 +18,22 @@ describe('clampParams', () => {
       paper_width: 90,
       paper_height: 10,
       open_back: false,
-      hole_size: 8,
+      hole_size: 5,
     })
   })
 })
 
+describe('holeRange', () => {
+  it('allows a smaller hole in a low label', () => {
+    expect(holeRange(10).max).toBe(5)
+    expect(holeRange(18).max).toBe(8)
+  })
+})
+
 describe('labelSize', () => {
-  it('counts the frame, the play, the slope and the key ring hole', () => {
+  it('counts the frame, the play and the key ring hole', () => {
     const size = labelSize(DEFAULTS)
-    expect(size.width).toBeCloseTo(56.5)
+    expect(size.width).toBeCloseTo(52.5)
     expect(size.height).toBeCloseTo(24.5)
     expect(size.thickness).toBeCloseTo(2.6)
   })

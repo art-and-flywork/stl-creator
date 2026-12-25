@@ -4,11 +4,11 @@ import { CHANGELOG } from './changelog'
 const FAQ = [
   {
     q: 'How do I put the paper in?',
-    a: 'Cut it to the size you set. Slide it in from the key ring side, down the slope and under the edges, until its end drops behind the small step.',
+    a: 'Cut it to the size you set. Slide it in from the key ring side, under the edges. Slide the cap in after it with its flat side up, until the two holes line up, and put the key ring through.',
   },
   {
     q: 'How do I take the paper out?',
-    a: 'Lift the end near the key ring over the small step with your nail and slide it out. With an open back you can also push it from behind.',
+    a: 'Take the label off the key ring, slide the cap out and then the paper. The key ring keeps the cap in place, so it cannot open by itself.',
   },
   {
     q: 'Closed or open back?',
@@ -36,11 +36,11 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
           body: (
             <ul>
               <li>
-                <strong>As exported.</strong> The label lies flat on its back. No supports needed.
+                <strong>As exported.</strong> The label and its cap lie flat next to each other. No supports needed.
               </li>
               <li>
-                <strong>Layers.</strong> Use layers of 0.2 mm or thinner, so the edges that hold the paper come out
-                clean.
+                <strong>Layers.</strong> Use layers of 0.2 mm or thinner, so the edges come out clean and the cap
+                slides in. If it is tight, scrape the first layer of the cap with a knife.
               </li>
               <li>
                 <strong>Material.</strong> PLA works. PETG is tougher on a busy key ring and in a hot car.

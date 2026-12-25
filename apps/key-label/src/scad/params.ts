@@ -21,8 +21,6 @@ const PLAY = scad.play as number
 const BACK = scad.back_t as number
 const SLOT = scad.slot_t as number
 const LIP = scad.lip as number
-const RAMP = scad.ramp as number
-const RING_GAP = scad.ring_gap as number
 
 export const RANGES = {
   paper_width: { min: 20, max: 90, step: 1, unit: 'mm' },
@@ -30,21 +28,28 @@ export const RANGES = {
   hole_size: { min: 3, max: 8, step: 0.5, unit: 'mm' },
 } satisfies Record<string, Range>
 
+/** Hole sizes that leave enough of the cap on both sides of the hole. */
+export function holeRange(paperHeight: number): Range {
+  return { ...RANGES.hole_size, max: Math.min(RANGES.hole_size.max, paperHeight - 5) }
+}
+
 /** Keep every setting in a valid range. */
 export function clampParams(params: Params): Params {
+  const paper_height = clampRange(params.paper_height, RANGES.paper_height)
   return {
     paper_width: clampRange(params.paper_width, RANGES.paper_width),
-    paper_height: clampRange(params.paper_height, RANGES.paper_height),
+    paper_height,
     open_back: params.open_back === true,
-    hole_size: clampRange(params.hole_size, RANGES.hole_size),
+    hole_size: clampRange(params.hole_size, holeRange(paper_height)),
   }
 }
 
-/** Outside of the whole label in mm. */
+/** Outside of the label with its cap in mm. */
 export function labelSize(params: Params): { width: number; height: number; thickness: number } {
   const p = clampParams(params)
   return {
-    width: FRAME + p.paper_width + PLAY + RAMP + RING_GAP + p.hole_size + FRAME,
+    // frame at both ends and between the paper and the key ring hole
+    width: p.paper_width + PLAY + p.hole_size + 3 * FRAME,
     height: p.paper_height + PLAY + 2 * FRAME,
     thickness: BACK + SLOT + LIP,
   }

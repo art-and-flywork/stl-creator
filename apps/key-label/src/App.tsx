@@ -11,7 +11,7 @@ import {
 import { useMemo } from 'react'
 import { Info } from './Info'
 import { MODEL_FILE } from './scad/files'
-import { labelSize, RANGES, toDefines } from './scad/params'
+import { holeRange, labelSize, RANGES, toDefines } from './scad/params'
 import { settingsStore } from './settings'
 import './App.css'
 
@@ -36,7 +36,7 @@ export default function App() {
     <CreatorPage
       creator="key-label"
       title="Key label for paper"
-      intro="A key tag with a paper name card that slides in from the key ring side, so you can change the text later. Prints without supports."
+      intro="A key tag with a paper name card that slides in, and a small cap that closes it. Change the text whenever you like. Prints without supports."
       noun="label"
       shareTitle="My key label"
       shareUrl={() => settingsStore.shareUrl(settings.current)}
@@ -75,12 +75,12 @@ export default function App() {
         <Slider
           label="Key ring hole"
           value={params.hole_size}
-          range={RANGES.hole_size}
+          range={holeRange(params.paper_height)}
           hint="across"
           onChange={(v) => set('hole_size', v)}
         />
         <p className="size-note">
-          The whole label is {size.width.toFixed(0)} × {size.height.toFixed(0)} × {size.thickness.toFixed(1)} mm.
+          Two parts: the label and a small cap. Together they are {size.width.toFixed(0)} × {size.height.toFixed(0)} × {size.thickness.toFixed(1)} mm.
         </p>
       </Section>
     </CreatorPage>
