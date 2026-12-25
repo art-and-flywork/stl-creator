@@ -25,6 +25,7 @@ describe('CREATORS', () => {
     expect(CREATORS.map((c) => c.path).sort()).toEqual([
       '/honeycomb-tray/',
       '/ice-cube-tray/',
+      '/key-label/',
       '/keycaps/',
       '/keychain/',
       '/marker-holder/',
@@ -46,7 +47,7 @@ describe('searchCreators', () => {
   })
 
   it('needs every word to match somewhere', () => {
-    expect(searchCreators(CREATORS, 'key ring').map((c) => c.id)).toEqual(['keychain'])
+    expect(searchCreators(CREATORS, 'name font').map((c) => c.id)).toEqual(['keychain'])
   })
 
   it('returns nothing when nothing matches', () => {

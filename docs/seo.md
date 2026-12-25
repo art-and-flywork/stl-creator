@@ -50,6 +50,7 @@ effect or event handler, or behind a check. The build stops when the render fail
 | `/honeycomb-tray/` | Honeycomb storage wall tray STL generator \| stl-creator.app |
 | `/marker-holder/` | Angled marker holder STL generator \| stl-creator.app |
 | `/keychain/` | Name keychain STL generator \| stl-creator.app |
+| `/key-label/` | Paper insert key label STL generator \| stl-creator.app |
 | `/keycaps/` | Sofle keycap set STL generator \| stl-creator.app |
 | `/single-keycap/` | Single keycap STL generator \| stl-creator.app |
 
