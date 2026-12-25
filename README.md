@@ -8,21 +8,25 @@ preview, and an STL download. Everything runs locally in the browser.
 ```
 apps/
   index/       Front page with all creators          :5170
-  keycaps/     Sofle split-keyboard keycaps          :5171
+  keycaps/     Keycap set for the Sofle keyboard     :5171
+  single-keycap/   One keycap                        :5178
   vase/        Vase with bulges in the wall          :5172
   keychain/    Name tag with a ring                  :5173
   onigiri/     Rice mold (base, ring, press)         :5174
   honeycomb-tray/  Tray for the honeycomb wall       :5175
   marker-holder/   Angled marker holder + wall plate :5176
+  storage-box/ Drawer box with a lid + text          :5177
 packages/
   stl-kit/     Shared render worker, viewer, fields, catalog
+  keycap-kit/  Settings, panel and info shared by the two keycap apps
 models/
-  keycaps/     Keycap OpenSCAD model
+  keycaps/     Keycap OpenSCAD model (one key and the Sofle set)
   vase/        Vase OpenSCAD model
   keychain/    Keychain OpenSCAD model
   onigiri/     Onigiri mold OpenSCAD model
   honeycomb-tray/  Honeycomb wall tray OpenSCAD model
   marker-holder/   Marker holder OpenSCAD model (uses the tray clip)
+  storage-box/ Storage box OpenSCAD model
 scripts/       Model checks, thumbnails, site assembly
 ```
 

@@ -1,6 +1,7 @@
 import { loadStored, saveStored, toScad, type Range } from '@stl-creator/stl-kit'
 import { scadDefaults } from './files'
 
+/** Which creator: one key (apps/single-keycap) or the whole keyboard (apps/keycaps). */
 export type Mode = 'key' | 'set'
 export type Bump = 'auto' | 'on' | 'off'
 export type Half = 'both' | 'left' | 'right'
@@ -75,18 +76,36 @@ export function modelFile(mode: Mode): string {
 // $shape_facets for the rounded corners (src/keycap.scad uses 24 without it).
 const RESOLUTION_DEFINES = ['$fs=0.4', '$shape_facets=12']
 
+/** Settings that only the other creator uses. */
+function foreignKeys(mode: Mode): readonly (keyof Params)[] {
+  return mode === 'key' ? SET_ONLY : KEY_ONLY
+}
+
+/**
+ * New settings for one creator. Both share their stored settings (the row
+ * profile and fit carry over from a test key to the whole set), so what only
+ * the other one uses stays as it is in `current`.
+ */
+export function replaceParams(mode: Mode, next: Params, current: Params): Params {
+  return { ...next, ...Object.fromEntries(foreignKeys(mode).map((key) => [key, current[key]])) }
+}
+
+/** The settings that one creator uses. */
+export function ownParams(mode: Mode, params: Partial<Params>): Partial<Params> {
+  const skip = new Set<string>(foreignKeys(mode))
+  return Object.fromEntries(Object.entries(params).filter(([key]) => !skip.has(key)))
+}
+
 /** `-D name=value` overrides for every setting that applies to the mode. */
 export function toDefines(params: Params, mode: Mode, font?: string): string[] {
-  const skip = new Set<string>(mode === 'key' ? SET_ONLY : KEY_ONLY)
-  const defines = Object.entries(params)
-    .filter(([name]) => !skip.has(name))
-    .map(([name, value]) => `${name}=${toScad(value)}`)
+  const defines = Object.entries(ownParams(mode, params)).map(([name, value]) => `${name}=${toScad(value)}`)
   if (font) defines.push(`$font=${toScad(font)}`)
   defines.push(...RESOLUTION_DEFINES)
   return defines
 }
 
 const STORAGE_KEY = 'keycap-stl:params'
+export const FONT_KEY = 'keycap-stl:font'
 
 export function loadParams(): Params {
   // only keep known settings, so renamed .scad variables don't linger

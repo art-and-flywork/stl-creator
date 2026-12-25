@@ -30,10 +30,12 @@ story as the static head.
 | `/` | Create STLs in your browser \| stl-creator.app |
 | `/vase/` | Custom vase STL generator \| stl-creator.app |
 | `/onigiri/` | Onigiri rice mold STL \| stl-creator.app |
+| `/storage-box/` | Storage box with lid STL \| stl-creator.app |
 | `/honeycomb-tray/` | Honeycomb wall tray STL \| stl-creator.app |
 | `/marker-holder/` | Angled marker holder STL \| stl-creator.app |
 | `/keychain/` | Name keychain STL generator \| stl-creator.app |
-| `/keycaps/` | Sofle keycap STL generator \| stl-creator.app |
+| `/keycaps/` | Sofle keycap set STL generator \| stl-creator.app |
+| `/single-keycap/` | Single keycap STL generator \| stl-creator.app |
 
 ## Editing
 

@@ -8,6 +8,8 @@ interface Props {
   stl: ArrayBuffer | null
   /** Which kind of model `stl` is; the camera re-frames when it changes. */
   frameKey: string
+  /** Where the camera starts (mm); the first model is framed from that direction. */
+  cameraPosition?: [number, number, number]
   /** Draws the model instead of the plain mesh, e.g. with click handling. */
   children?: (model: Model) => ReactNode
   /** Called for clicks that hit nothing. */
@@ -60,7 +62,7 @@ function Frame({ frameKey, geometry }: { frameKey: string; geometry: BufferGeome
 }
 
 /** The 3D stage: the model on a green cutting mat with a mm grid. */
-export function Viewer({ stl, frameKey, children, onPointerMissed }: Props) {
+export function Viewer({ stl, frameKey, cameraPosition = [40, -60, 55], children, onPointerMissed }: Props) {
   const model = useModel(stl)
   return (
     <Canvas
@@ -68,7 +70,7 @@ export function Viewer({ stl, frameKey, children, onPointerMissed }: Props) {
       frameloop="demand"
       gl={{ powerPreference: 'low-power' }}
       className="viewer-canvas"
-      camera={{ position: [40, -60, 55], up: [0, 0, 1], fov: 35, near: 0.5, far: 5000 }}
+      camera={{ position: cameraPosition, up: [0, 0, 1], fov: 35, near: 0.5, far: 5000 }}
       dpr={[1, 1.5]}
       onPointerMissed={onPointerMissed}
     >

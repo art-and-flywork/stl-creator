@@ -26,5 +26,7 @@ thumb vase 65,0,30 models/vase/vase.scad -D 'bulges=[[45,22],[105,-10],[145,6]]'
 thumb onigiri 55,0,25 models/onigiri/onigiri.scad
 thumb honeycomb-tray 65,0,330 models/honeycomb-tray/honeycomb-tray.scad
 thumb marker-holder 65,0,330 models/marker-holder/marker-holder.scad -D 'part="holder"'
+thumb storage-box 50,0,20 models/storage-box/storage-box.scad -D 'part="closed"' -D 'font="Playwrite NL"'
 thumb keychain 40,0,20 models/keychain/keychain.scad -D 'font="Arial Rounded MT Bold"' -D 'name="Robin"'
 thumb keycaps 45,0,25 models/keycaps/layouts/sofle.scad -D 'half="left"'
+thumb single-keycap 45,0,25 models/keycaps/key.scad -D 'legend_text="A"' -D '$font="DejaVu Sans Mono:style=Bold"'

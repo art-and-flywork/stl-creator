@@ -1,3 +1,5 @@
+import './keycap.css'
+
 interface Profile {
   heights: number[]
   tilts: number[]

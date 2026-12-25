@@ -5,9 +5,16 @@ import type { Changelog } from '@stl-creator/stl-kit'
 // version: patch for fixes, minor for new settings, major for a new design.
 export const CHANGELOG: Changelog = [
   {
-    version: '1.0.1',
-    date: '2026-12-20',
+    version: '2.0.1',
+    date: '2026-12-25',
     changes: ['Clearer description of the profile in the info sheet.'],
+  },
+  {
+    version: '2.0.0',
+    date: '2026-12-25',
+    changes: [
+      'This creator now makes the whole Sofle set only. Single keys have their own creator, Single keycap; your settings and old links still work.',
+    ],
   },
   {
     version: '1.0.0',

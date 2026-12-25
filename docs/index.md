@@ -7,6 +7,7 @@
 - [Onigiri mold](onigiri.md) — rice mold with diameter, height and corners
 - [Honeycomb wall tray](honeycomb-tray.md) — tray with wall clips for the honeycomb storage wall
 - [Angled marker holder](marker-holder.md) — marker block at an angle, with a wall plate for the honeycomb wall
+- [Storage box with lid](storage-box.md) — drawer box with a lid and a text cut into it
 - [SEO](seo.md) — titles, descriptions, Open Graph, sitemap per URL
 
 ## Changelog
