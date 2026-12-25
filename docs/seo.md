@@ -1,6 +1,6 @@
 # SEO
 
-Titles, descriptions and share previews for [stl-creator.app](https://stl-creator.app).
+Titles, descriptions and share previews for [stl-creator.app](https://www.stl-creator.app).
 
 ## Approach
 
@@ -11,29 +11,44 @@ Each URL has its own:
 
 - `<title>` — primary phrase + `| stl-creator.app`
 - `meta description` — one short sentence visitors might search for
-- `canonical` — `https://stl-creator.app/…`
+- `canonical` — `https://www.stl-creator.app/…`. The address without www redirects there, so every absolute link in
+  the pages, `robots.txt` and the sitemap uses www
 - Open Graph + Twitter cards + `og.png` (catalog thumbnail, 800×600)
 - JSON-LD (`WebSite` on the index, `WebApplication` on each creator)
 
-Also at the site root (from `apps/index/public/`):
+Also at the site root:
 
-- `robots.txt` — allow all, points at the sitemap
-- `sitemap.xml` — index + every creator path
+- `robots.txt` — allow all, AI crawlers included; points at the sitemap (`apps/index/public/`)
+- `404.html` — shown by Vercel for unknown addresses, `noindex` (`apps/index/public/`)
+- `sitemap.xml` — written by `scripts/assemble-site.mjs`: the index and every creator, with the date of the newest
+  version in its changelog
 
-Visible H1s and lead paragraphs on each app match the same wording so crawlers that execute JS see the same
-story as the static head.
+## Prerendering
+
+Most AI crawlers don't run JavaScript, so an empty `<div id="root">` tells them nothing. The `prerender()` plugin in
+`packages/stl-kit/vite` puts the app's first render in the built `index.html`: headings, settings, print tips, FAQ and
+license. `main.tsx` then renders the app over it with `createRoot`, not `hydrateRoot`: a visitor's saved settings or
+shared link differ from the prerendered defaults.
+
+What this asks of an app: its first render also runs in Node, so read `window`, `location` or `localStorage` only in an
+effect or event handler, or behind a check. The build stops when the render fails.
+
+## Left out on purpose
+
+- `llms.txt`: Google Search [does not use it](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- `FAQPage` structured data: Google no longer shows FAQ rich results; the FAQ itself is in the HTML
 
 ## URLs
 
 | Path | Title |
 | --- | --- |
-| `/` | Create STLs in your browser \| stl-creator.app |
+| `/` | Make custom STLs for 3D printing \| stl-creator.app |
 | `/vase/` | Custom vase STL generator \| stl-creator.app |
-| `/onigiri/` | Onigiri rice mold STL \| stl-creator.app |
-| `/storage-box/` | Storage box with lid STL \| stl-creator.app |
-| `/ice-cube-tray/` | Ice cube tray STL \| stl-creator.app |
-| `/honeycomb-tray/` | Honeycomb wall tray STL \| stl-creator.app |
-| `/marker-holder/` | Angled marker holder STL \| stl-creator.app |
+| `/onigiri/` | Onigiri rice mold STL generator \| stl-creator.app |
+| `/storage-box/` | Custom storage box with lid STL generator \| stl-creator.app |
+| `/ice-cube-tray/` | Custom ice cube tray STL generator \| stl-creator.app |
+| `/honeycomb-tray/` | Honeycomb storage wall tray STL generator \| stl-creator.app |
+| `/marker-holder/` | Angled marker holder STL generator \| stl-creator.app |
 | `/keychain/` | Name keychain STL generator \| stl-creator.app |
 | `/keycaps/` | Sofle keycap set STL generator \| stl-creator.app |
 | `/single-keycap/` | Single keycap STL generator \| stl-creator.app |
@@ -41,5 +56,6 @@ story as the static head.
 ## Editing
 
 Change copy in each app’s `index.html` (head) and the matching H1/lead in `src/App.tsx`. Catalog card names and
-taglines live in `packages/stl-kit/src/catalog/catalog.ts`. When you add a creator, add a row to
-`apps/index/public/sitemap.xml` and an `og.png` under that app’s `public/`.
+taglines live in `packages/stl-kit/src/catalog/catalog.ts`. When you add a creator, add an
+`og.png` (its catalog thumbnail) under that app’s `public/` and a row to the table above. The sitemap follows from
+`scripts/assemble-site.mjs`.
