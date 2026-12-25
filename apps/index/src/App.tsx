@@ -17,7 +17,7 @@ export default function App() {
         </p>
 
         <div className="search">
-          <label htmlFor="search">Search creators</label>
+          <label htmlFor="search">Search a model</label>
           <input
             id="search"
             type="search"
