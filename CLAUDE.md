@@ -32,6 +32,9 @@ app has its own `CLAUDE.md` and `PLAN.md`.
   three.js into the worker).
 - OpenSCAD's WebAssembly is one file for all creators, `/shared/openscad-<hash>.wasm`:
   the Vite plugin in `packages/stl-kit/vite` takes it out of the npm package.
+- The build prerenders every page (`packages/stl-kit/vite/prerender.ts`), so an
+  app's first render also runs in Node: no bare `window` or `location` there.
+  Titles, canonicals and the rest are in `docs/seo.md`.
 - Visitors don't use CAD: plain words and mm in the UI, no OpenSCAD jargon.
 - Every creator has an info sheet (`InfoSheet` from the kit, opened by the
   "Print tips, FAQ & license" link): its own print tips and FAQ, plus the

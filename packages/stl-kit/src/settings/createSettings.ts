@@ -104,7 +104,8 @@ export function hashUrl(hash: string, payload: SharePayload<object>): string {
 
 export function readHash<P>(hash: string): SharePayload<P> | null {
   const prefix = `#${hash}=`
-  if (!location.hash.startsWith(prefix)) return null
+  // no location while the page is prerendered
+  if (typeof location === 'undefined' || !location.hash.startsWith(prefix)) return null
   try {
     const payload = JSON.parse(fromBase64Url(location.hash.slice(prefix.length)))
     return payload.v === 1 ? payload : null
