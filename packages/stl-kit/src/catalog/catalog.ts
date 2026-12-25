@@ -4,6 +4,7 @@ import keychainImage from './images/keychain.png'
 import markerHolderImage from './images/marker-holder.png'
 import onigiriImage from './images/onigiri.png'
 import singleKeycapImage from './images/single-keycap.png'
+import storageBoxImage from './images/storage-box.png'
 import vaseImage from './images/vase.png'
 
 // Every creator in this repo, for the index page and the "more creators"
@@ -43,6 +44,15 @@ export const CREATORS: Creator[] = [
     devPort: 5174,
     path: '/onigiri/',
     image: onigiriImage,
+  },
+  {
+    id: 'storage-box',
+    name: 'Storage box with lid',
+    tagline: 'A box for your drawer in your own size, with its contents written on the lid.',
+    keywords: ['storage', 'box', 'lid', 'drawer', 'container', 'organizer', 'kitchen', 'pantry', 'label', 'text', 'stl', '3d print'],
+    devPort: 5177,
+    path: '/storage-box/',
+    image: storageBoxImage,
   },
   {
     id: 'honeycomb-tray',

@@ -56,6 +56,17 @@ PIECES=2 $s models/marker-holder/marker-holder.scad -D columns=10 -D rows=8 -D m
 $s models/marker-holder/marker-holder.scad -D 'part="holder"'
 $s models/marker-holder/marker-holder.scad -D 'part="wall"'
 
+# box and lid side by side, one of them, or the closed box
+f=models/storage-box/storage-box.scad
+PIECES=2 $s $f
+PIECES=2 $s $f -D 'label_text=""'
+PIECES=2 $s $f -D length=20 -D width=20 -D height=10 -D wall=4 -D lid_play=0.6 -D corner_radius=20
+PIECES=2 $s $f -D length=420 -D width=420 -D height=500
+PIECES=2 $s $f -D corner_radius=1 -D lid_play=0.1 -D label_depth=1.2
+$s $f -D 'part="box"'
+$s $f -D 'part="lid"'
+PIECES=2 $s $f -D 'part="closed"'
+
 $s models/keycaps/key.scad
 $s models/keycaps/key.scad -D 'legend_text=""' -D 'bump="on"'
 $s models/keycaps/key.scad -D row=0 -D 'legend_text="ESC"'
