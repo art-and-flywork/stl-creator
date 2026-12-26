@@ -8,7 +8,7 @@
 leg_width = 45.5; // the leg, measured straight across its wide side
 leg_thickness = 21.5; // the leg, measured straight across its narrow side
 corner_radius = 8; // rounding of the leg; half the thickness makes round sides
-angle = 25; // how far the leg leans from straight up, in degrees
+angle = 28; // how far the leg leans from straight up, in degrees
 height = 25; // how far the cap reaches up the leg
 sole = 5; // material between the leg and the floor
 rib_depth = 0.4; // grooves in the sole, 0 for a smooth one

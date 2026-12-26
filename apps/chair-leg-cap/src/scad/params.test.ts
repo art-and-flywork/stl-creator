@@ -7,7 +7,7 @@ describe('DEFAULTS', () => {
       leg_width: 45.5,
       leg_thickness: 21.5,
       corner_radius: 8,
-      angle: 25,
+      angle: 28,
       height: 25,
       sole: 5,
       rib_depth: 0.4,
@@ -47,7 +47,7 @@ describe('capSize', () => {
   })
 
   it('is longer on the floor when the leg leans', () => {
-    expect(capSize(DEFAULTS).length).toBeCloseTo(54.2, 1)
+    expect(capSize(DEFAULTS).length).toBeCloseTo(55.6, 1)
   })
 })
 
@@ -57,7 +57,7 @@ describe('toDefines', () => {
       'leg_width=45.5',
       'leg_thickness=21.5',
       'corner_radius=8',
-      'angle=25',
+      'angle=28',
       'height=25',
       'sole=5',
       'rib_depth=0.4',

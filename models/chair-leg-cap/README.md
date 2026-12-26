@@ -10,7 +10,7 @@ floor. One part, made for TPU, printed as exported.
   floor. The cap follows the leg and its sole lies flat. All legs of a chair use the
   same cap: turn it to face the other way.
 - **Sizes** are measured square to the leg. On the floor a leaning leg is longer:
-  45.5 mm wide at 25° becomes 50 mm.
+  45.5 mm wide at 28° becomes 52 mm.
 - **Grip**: the opening is `squeeze` smaller than the leg; TPU stretches over it.
 - **Sole**: rounded edges and shallow grooves across the leg.
 - **Printing**: on its sole, no supports. The walls lean as far as the leg does. The
