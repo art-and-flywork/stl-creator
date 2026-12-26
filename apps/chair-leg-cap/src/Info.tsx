@@ -44,7 +44,8 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
           body: (
             <ul>
               <li>
-                <strong>As exported.</strong> The cap stands on its sole. No supports needed.
+                <strong>As exported.</strong> The cap stands on its sole. The rounded edge and the ribs need no supports
+                either.
               </li>
               <li>
                 <strong>Material.</strong> Use TPU, 95A or softer. Hard plastic such as PLA does not stretch over the leg
@@ -53,6 +54,10 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
               <li>
                 <strong>Strong walls.</strong> Print the walls solid and give the sole 100% infill, so it does not wear
                 through.
+              </li>
+              <li>
+                <strong>Layers.</strong> Use layers of 0.2 mm or thinner, also for the first one, so the ribs come out
+                clean.
               </li>
               <li>
                 <strong>Less stringing.</strong> Dry the TPU, print slowly, and print the caps one by one if your

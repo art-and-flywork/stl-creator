@@ -8,6 +8,7 @@ export interface Params {
   angle: number
   height: number
   sole: number
+  rib_depth: number
   wall: number
   squeeze: number
 }
@@ -19,6 +20,7 @@ const SETTINGS = [
   'angle',
   'height',
   'sole',
+  'rib_depth',
   'wall',
   'squeeze',
 ] as const
@@ -32,7 +34,9 @@ export const RANGES = {
   corner_radius: { min: 0, max: 40, step: 0.5, unit: 'mm' },
   angle: { min: 0, max: 40, step: 1, unit: '°' },
   height: { min: 10, max: 60, step: 1, unit: 'mm' },
-  sole: { min: 1, max: 10, step: 0.5, unit: 'mm' },
+  sole: { min: 2, max: 10, step: 0.5, unit: 'mm' },
+  // whole layers of 0.2 mm
+  rib_depth: { min: 0, max: 0.8, step: 0.2, unit: 'mm' },
   wall: { min: 1.2, max: 5, step: 0.2, unit: 'mm' },
   squeeze: { min: 0, max: 1.5, step: 0.1, unit: 'mm' },
 } satisfies Record<string, Range>
@@ -53,12 +57,13 @@ export function clampParams(params: Params): Params {
     angle: clampRange(params.angle, RANGES.angle),
     height: clampRange(params.height, RANGES.height),
     sole: clampRange(params.sole, RANGES.sole),
+    rib_depth: clampRange(params.rib_depth, RANGES.rib_depth),
     wall: clampRange(params.wall, RANGES.wall),
     squeeze: clampRange(params.squeeze, RANGES.squeeze),
   }
 }
 
-/** What the cap covers on the floor, and how high it is, in mm. */
+/** Outside of the cap, measured level with the floor, and its height, in mm. */
 export function capSize(params: Params): { length: number; width: number; height: number } {
   const p = clampParams(params)
   const around = 2 * p.wall - p.squeeze

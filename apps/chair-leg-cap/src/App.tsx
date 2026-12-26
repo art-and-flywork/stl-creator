@@ -90,6 +90,13 @@ export default function App() {
           hint="between the leg and the floor"
           onChange={(v) => set('sole', v)}
         />
+        <Slider
+          label="Ribs"
+          value={params.rib_depth}
+          range={RANGES.rib_depth}
+          hint="grooves under the sole; 0 is smooth"
+          onChange={(v) => set('rib_depth', v)}
+        />
         <Slider label="Wall" value={params.wall} range={RANGES.wall} onChange={(v) => set('wall', v)} />
         <Slider
           label="Grip"
@@ -99,7 +106,7 @@ export default function App() {
           onChange={(v) => set('squeeze', v)}
         />
         <p className="size-note">
-          On the floor the cap is {size.length.toFixed(0)} × {size.width.toFixed(0)} mm. It is {size.height.toFixed(0)} mm
+          From above the cap is {size.length.toFixed(0)} × {size.width.toFixed(0)} mm. It is {size.height.toFixed(0)} mm
           high.
         </p>
       </Section>

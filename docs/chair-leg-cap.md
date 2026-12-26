@@ -12,7 +12,8 @@ passed as `-D` overrides; the `.scad` file is not patched by the app.
 | Corner rounding | `corner_radius` | 0 to half the smallest side |
 | Lean | `angle` | 0–40° from straight up, along the width |
 | Height | `height` | 10–60 mm above the sole |
-| Sole | `sole` | 1–10 mm |
+| Sole | `sole` | 2–10 mm, with a rounded edge |
+| Ribs | `rib_depth` | grooves of 0–0.8 mm under the sole, 0 is smooth |
 | Wall | `wall` | 1.2–5 mm |
 | Grip | `squeeze` | 0–1.5 mm smaller than the leg |
 

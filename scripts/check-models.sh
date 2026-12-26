@@ -97,8 +97,11 @@ $s $f -D angle=0
 $s $f -D angle=40 -D height=60
 $s $f -D leg_width=25 -D leg_thickness=25 -D corner_radius=12.5 -D angle=10
 $s $f -D leg_width=30 -D leg_thickness=30 -D corner_radius=0 -D angle=0
+# smooth sole, deepest ribs in the thinnest one
+$s $f -D rib_depth=0
+$s $f -D sole=2 -D rib_depth=0.8
 # smallest and biggest leg, thinnest and thickest cap
-$s $f -D leg_width=10 -D leg_thickness=10 -D corner_radius=5 -D height=10 -D sole=1 -D wall=1.2 -D squeeze=1.5
+$s $f -D leg_width=10 -D leg_thickness=10 -D corner_radius=5 -D height=10 -D sole=2 -D wall=1.2 -D squeeze=1.5
 $s $f -D leg_width=80 -D leg_thickness=80 -D corner_radius=40 -D height=60 -D sole=10 -D wall=5 -D squeeze=0
 
 $s models/keycaps/key.scad

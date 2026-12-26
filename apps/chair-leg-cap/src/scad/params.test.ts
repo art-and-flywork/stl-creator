@@ -9,7 +9,8 @@ describe('DEFAULTS', () => {
       corner_radius: 8,
       angle: 25,
       height: 25,
-      sole: 3,
+      sole: 5,
+      rib_depth: 0.4,
       wall: 2,
       squeeze: 0.4,
     })
@@ -42,7 +43,7 @@ describe('capSize', () => {
     const size = capSize({ ...DEFAULTS, angle: 0 })
     expect(size.length).toBeCloseTo(49.1)
     expect(size.width).toBeCloseTo(25.1)
-    expect(size.height).toBe(28)
+    expect(size.height).toBe(30)
   })
 
   it('is longer on the floor when the leg leans', () => {
@@ -58,7 +59,8 @@ describe('toDefines', () => {
       'corner_radius=8',
       'angle=25',
       'height=25',
-      'sole=3',
+      'sole=5',
+      'rib_depth=0.4',
       'wall=2',
       'squeeze=0.4',
     ])
