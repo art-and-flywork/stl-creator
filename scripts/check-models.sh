@@ -88,6 +88,13 @@ PIECES=2 $s $f -D paper_width=90 -D paper_height=10
 # thinnest and thickest paper
 PIECES=2 $s $f -D slot_thickness=0.2
 PIECES=2 $s $f -D slot_thickness=2
+# the paper cutter, alone and with the label
+$s $f -D 'part="cutter"'
+$s $f -D 'part="cutter"' -D paper_width=20 -D paper_height=10 -D hole_size=5
+$s $f -D 'part="cutter"' -D paper_width=90 -D paper_height=50
+$s $f -D 'part="cutter"' -D paper_width=37 -D paper_height=13
+PIECES=3 $s $f -D 'part="all"'
+PIECES=3 $s $f -D 'part="all"' -D paper_width=90 -D paper_height=50
 PIECES=2 $s $f -D 'part="closed"'
 
 f=models/chair-leg-cap/chair-leg-cap.scad

@@ -6,11 +6,12 @@ fields, shared CSS).
 
 - Model changes go in `models/key-label/` as their own change; the app never
   patches or copies the `.scad` files.
-- Keep the settings to the paper size and thickness, the back and the
-  key ring hole. The back and the edges that hold the paper are fixed in the model.
+- Keep the settings to the paper size and thickness, the back, the key ring
+  hole and which parts to print. The back and the edges that hold the paper are fixed in the model.
 - The model must print without supports: no overhang beyond 45°, no bridges.
-- Two parts in one STL: the label and the cap that closes the groove. The key
-  ring goes through both and locks the cap.
+- Label and cap come in one STL. The key ring goes through both and locks the
+  cap. The paper cutter is a separate choice (`part`), because one cutter does
+  for many labels.
 - Not the same as `apps/keychain`, which prints a name in plastic.
 - Pass all settings to OpenSCAD as `-D` overrides.
 - Native reference render: `../../scripts/smoke-render.sh ../../models/key-label/key-label.scad`

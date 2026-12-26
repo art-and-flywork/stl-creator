@@ -1,6 +1,7 @@
 // Key label: a tag for a paper name card, with a hole for a key ring. The paper
 // slides in from the key ring side; a small cap slides in after it and the key
-// ring locks it. Both parts print flat without supports. Check edge cases with
+// ring locks it. A separate paper cutter, a frame with teeth, perforates paper to
+// the exact size. All parts print flat without supports. Check edge cases with
 // scripts/check-models.sh. All sizes in mm. The stl-creator app overrides
 // these with -D.
 
@@ -10,7 +11,9 @@ slot_thickness = 0.4; // room for the thickness of the paper
 open_back = false; // window in the back, to read or push out the paper
 hole_size = 5; // hole for the key ring, across
 
-part = "both"; // "both": label and cap as printed; "closed": put together
+// "both": label and cap as printed; "cutter": the paper cutter; "all": all three
+// as printed; "closed": label and cap put together
+part = "both";
 
 back_t = 1; // the back, behind the paper
 lip = 1.2; // how far the edges lean over the paper and the cap, at 45 degrees
@@ -22,7 +25,15 @@ frame = 3; // material around the paper and around the key ring hole
 ledge = 2; // what is left of the back around an open window
 corner_r = 5; // corners of the label
 bevel = 0.4; // slanted outer edges
-part_gap = 5; // between the two parts on the print bed
+part_gap = 5; // between the parts on the print bed
+
+cutter_rim = 9; // frame of the paper cutter around the paper: room for fingers
+cutter_t = 3; // thickness of that frame, without the teeth
+tooth_h = 1.4; // goes through the paper and into the cardboard under it
+tooth_tip = 0.45; // as sharp as a 0.4 mm nozzle prints: one line wide
+tooth_base = 1.6; // along the paper; less than the smallest tooth pitch
+tooth_depth = 1.4; // away from the paper, at the foot of the tooth
+tooth_pitch = 2; // about: rounded so there is a tooth in every corner
 
 $fn = 96;
 
@@ -111,7 +122,45 @@ module cap() {
   }
 }
 
-label();
+// One tooth on the edge of the paper, which runs along x. The side that faces the
+// paper (y = 0) is straight up, so the holes follow the edge exactly.
+module tooth() {
+  hull() {
+    translate([-tooth_base / 2, 0, cutter_t - eps]) cube([tooth_base, tooth_depth, eps]);
+    translate([-tooth_tip / 2, 0, cutter_t]) cube([tooth_tip, tooth_tip, tooth_h]);
+  }
+}
+
+module tooth_row(length) {
+  count = round(length / tooth_pitch);
+  for (i = [0:count]) translate([(i / count - 0.5) * length, 0, 0]) tooth();
+}
+
+// Frame around a window as big as the paper, with teeth along the window. Printed
+// teeth up, used teeth down: the text shows through the window. The sides of the
+// window also guide a knife.
+module cutter() {
+  difference() {
+    linear_extrude(cutter_t) offset(corner_r) square([
+      paper_width + 2 * (cutter_rim - corner_r), paper_height + 2 * (cutter_rim - corner_r),
+    ], center = true);
+    translate([0, 0, cutter_t / 2]) cube([paper_width, paper_height, cutter_t + 2], center = true);
+    // slanted edge on the print bed, so a squashed first layer stays out of the window
+    hull() {
+      translate([0, 0, -eps]) linear_extrude(eps) square([paper_width + 2 * bevel, paper_height + 2 * bevel], center = true);
+      linear_extrude(bevel) square([paper_width, paper_height], center = true);
+    }
+  }
+  for (side = [0, 180]) rotate(side) {
+    translate([0, paper_height / 2, 0]) tooth_row(paper_width);
+    translate([paper_width / 2, 0, 0]) rotate(-90) tooth_row(paper_height);
+  }
+}
+
+if (part != "cutter") label();
 if (part == "closed") cap();
 // upside down next to the label, so nothing hangs in the air
-else translate([0, -label_h - part_gap, thickness]) rotate([180, 0, 0]) cap();
+if (part == "both" || part == "all") translate([0, -label_h - part_gap, thickness]) rotate([180, 0, 0]) cap();
+if (part == "cutter") cutter();
+if (part == "all")
+  translate([(key_end + far_end) / 2, label_h / 2 + part_gap + paper_height / 2 + cutter_rim, 0]) cutter();

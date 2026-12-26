@@ -3,8 +3,12 @@ import { CHANGELOG } from './changelog'
 
 const FAQ = [
   {
+    q: 'How do I get the paper to the right size?',
+    a: 'Print the paper cutter: choose it under Parts. Write or print your text first. Lay the paper on a piece of corrugated cardboard and put the cutter on it, teeth down, with your text in the middle of the window. Press firmly all around, one bit at a time, and tear the paper along the holes. For a cleaner edge, hold the cutter down and run a craft knife along the inside of the window, with your fingers out of its way.',
+  },
+  {
     q: 'How do I put the paper in?',
-    a: 'Cut it to the size you set. Slide it in from the key ring side, under the edges. Slide the cap in after it, narrow end first and flat side up, until its wide end meets the label. Put the key ring through both holes.',
+    a: 'Cut it to the size you set, for example with the paper cutter. Slide it in from the key ring side, under the edges. Slide the cap in after it, narrow end first and flat side up, until its wide end meets the label. Put the key ring through both holes.',
   },
   {
     q: 'How do I take the paper out?',
@@ -42,6 +46,11 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
                 <strong>Layers.</strong> Use layers of 0.2 mm or thinner, so the edges come out clean and the cap
                 slides in. It fits closely: if it is tight, scrape the edges of its first layer with a
                 knife.
+              </li>
+              <li>
+                <strong>Paper cutter.</strong> Print it as exported, teeth up, with layers of 0.2 mm or thinner and a
+                nozzle of 0.4 mm or smaller. PLA is best here: it is stiff and keeps the teeth sharp. Remove any strings
+                between the teeth.
               </li>
               <li>
                 <strong>Material.</strong> PLA works. PETG is tougher on a busy key ring and in a hot car.
