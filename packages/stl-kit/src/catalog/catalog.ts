@@ -1,3 +1,4 @@
+import chairLegCapImage from './images/chair-leg-cap.png'
 import honeycombTrayImage from './images/honeycomb-tray.png'
 import iceCubeTrayImage from './images/ice-cube-tray.png'
 import keyLabelImage from './images/key-label.png'
@@ -82,6 +83,15 @@ export const CREATORS: Creator[] = [
     devPort: 5176,
     path: '/marker-holder/',
     image: markerHolderImage,
+  },
+  {
+    id: 'chair-leg-cap',
+    name: 'Chair leg cap',
+    tagline: 'A soft TPU cap that saves your floor, for straight and leaning chair legs.',
+    keywords: ['chair', 'leg', 'foot', 'feet', 'cap', 'floor', 'protector', 'scratch', 'furniture', 'table', 'stool', 'home', 'tpu', 'stl', '3d print'],
+    devPort: 5182,
+    path: '/chair-leg-cap/',
+    image: chairLegCapImage,
   },
   {
     id: 'keychain',

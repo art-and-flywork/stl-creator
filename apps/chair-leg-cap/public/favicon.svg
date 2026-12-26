@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- leaning chair leg in a cap on the green cutting mat -->
+  <rect width="32" height="32" rx="7" fill="#2f5b4c"/>
+  <path d="M18.5 5h6l-4.2 11h-6z" fill="#f1ece1" opacity=".55"/>
+  <path d="M11.5 16h11.5l-4 10.5H7.5z" fill="#f1ece1"/>
+</svg>

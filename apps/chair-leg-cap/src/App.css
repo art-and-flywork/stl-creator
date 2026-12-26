@@ -1,0 +1,7 @@
+/* Chair leg cap styles; the shared layout comes from @stl-creator/stl-kit. */
+
+.size-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
