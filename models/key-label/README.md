@@ -1,7 +1,8 @@
 # Key label
 
 A tag for a paper name card, with a hole for a key ring. Two parts, the
-label and a small cap, print flat next to each other, as exported.
+label and a small cap, print flat next to each other, as exported. A third,
+optional part cuts the paper to size.
 
 - **Paper sizes** are those of the paper you cut; the pocket is 0.5 mm bigger.
 - **Holding the paper**: it slides in from the key ring side, under edges that
@@ -12,6 +13,13 @@ label and a small cap, print flat next to each other, as exported.
   side; 0.25 mm was loose in a test print. The key ring goes through both parts and locks it.
 - **Back**: closed, or with a window that leaves a 2 mm ledge for the paper.
   With an open back either side can be the front.
+- **Paper cutter**: a frame around a window of exactly the paper size, with
+  1.4 mm teeth about every 2 mm along the window and one in every corner. Lay the
+  paper on corrugated cardboard, put the frame on it teeth down with the text in
+  the window, press all around and tear along the holes. The sides of the teeth
+  and the window that face the paper are straight up, so a knife can follow the
+  window too. The tips are 0.45 mm wide, one line of a 0.4 mm nozzle. Not test
+  printed yet.
 - **Printing**: no supports; nothing overhangs beyond 45° and there are no
   bridges.
 
@@ -21,7 +29,7 @@ label and a small cap, print flat next to each other, as exported.
 | `slot_thickness` | room for the thickness of the paper (mm); the label gets as much thicker |
 | `open_back` | window in the back |
 | `hole_size` | hole for the key ring, across (mm) |
-| `part` | `"both"` as printed, `"closed"` put together |
+| `part` | `"both"` label and cap as printed, `"cutter"` the paper cutter, `"all"` all three, `"closed"` label and cap put together |
 
 Do not use `minkowski()`: it is too slow for in-browser OpenSCAD.
 

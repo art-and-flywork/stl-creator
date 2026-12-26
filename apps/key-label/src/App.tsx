@@ -1,4 +1,5 @@
 import {
+  Choice,
   CreatorPage,
   Section,
   Slider,
@@ -11,7 +12,7 @@ import {
 import { useMemo } from 'react'
 import { Info } from './Info'
 import { MODEL_FILE } from './scad/files'
-import { holeRange, labelSize, RANGES, toDefines } from './scad/params'
+import { cutterSize, fileName, holeRange, labelSize, PART_OPTIONS, RANGES, toDefines } from './scad/params'
 import { settingsStore } from './settings'
 import './App.css'
 
@@ -21,16 +22,18 @@ export default function App() {
   const settings = useSettings(settingsStore)
   const { params, set } = settings
 
+  const size = labelSize(params)
+  const cutter = cutterSize(params)
+  const frameKey = [params.part, ...[size.width, size.height].map((mm) => Math.round(mm / 10))].join('-')
+
   const defines = useMemo(() => toDefines(params), [params])
-  const { stl, status, busy } = useLiveRender({
+  const { stl, shownFrameKey, status, busy } = useLiveRender({
     spawnWorker,
     file: MODEL_FILE,
     defines,
-    label: 'Shaping the label',
+    label: params.part === 'cutter' ? 'Shaping the paper cutter' : 'Shaping the label',
+    frameKey,
   })
-
-  const size = labelSize(params)
-  const frameKey = [size.width, size.height].map((mm) => Math.round(mm / 10)).join('-')
 
   return (
     <CreatorPage
@@ -44,11 +47,11 @@ export default function App() {
       onReset={settings.reset}
       Info={Info}
       stl={stl}
-      fileName="key-label.stl"
+      fileName={fileName(params.part)}
       busy={busy}
       stage={
         <>
-          <Viewer stl={stl} frameKey={frameKey} />
+          <Viewer stl={stl} frameKey={shownFrameKey} />
           <StatusLine status={status} hasModel={stl !== null} />
         </>
       }
@@ -58,14 +61,14 @@ export default function App() {
           label="Width"
           value={params.paper_width}
           range={RANGES.paper_width}
-          hint="cut the paper to this size"
+          hint="the paper card itself"
           onChange={(v) => set('paper_width', v)}
         />
         <Slider
           label="Height"
           value={params.paper_height}
           range={RANGES.paper_height}
-          hint="cut the paper to this size"
+          hint="the paper card itself"
           onChange={(v) => set('paper_height', v)}
         />
         <Slider
@@ -88,6 +91,14 @@ export default function App() {
         />
         <p className="size-note">
           Two parts: the label and a small cap. Together they are {size.width.toFixed(0)} × {size.height.toFixed(0)} × {size.thickness.toFixed(1)} mm.
+        </p>
+      </Section>
+
+      <Section title="Print">
+        <Choice label="Parts" value={params.part} options={PART_OPTIONS} onChange={(v) => set('part', v)} />
+        <p className="size-note">
+          The paper cutter is a frame of {cutter.width.toFixed(0)} × {cutter.height.toFixed(0)} × {cutter.thickness.toFixed(1)} mm with small teeth. Press it on your
+          paper to perforate it to the right size, then tear it out. You print it once for each paper size.
         </p>
       </Section>
     </CreatorPage>
