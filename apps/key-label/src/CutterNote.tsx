@@ -3,17 +3,19 @@ import { useThree } from '@react-three/fiber'
 import { useEffect, useMemo } from 'react'
 import { CanvasTexture, SRGBColorSpace, type BufferGeometry } from 'three'
 
-const LINES = ['optional', 'paper cutter']
+const LINES = ['optional', 'paper', 'cutter']
 const INK = '#f1ece1'
 const FONT = '150px "Permanent Marker"'
 
 // the drawing, in pixels, and how big it lies on the mat, in mm: stretched away
 // from the viewer, because the camera looks at the mat from a low angle
-const PIXELS = { width: 1024, height: 600 }
-const WIDTH = 56
-const HEIGHT = 44
-/** From the cutter to the tip of the arrow (mm), so the cutter does not hide it. */
-const GAP = 5
+const PIXELS = { width: 860, height: 800 }
+const WIDTH = 40
+const HEIGHT = 49
+/** The tip of the arrow in the drawing. */
+const TIP = { x: 24, y: 130 }
+/** From the side of the cutter to the tip of the arrow (mm). */
+const GAP = 2
 
 function draw(canvas: HTMLCanvasElement) {
   const pen = canvas.getContext('2d')
@@ -25,26 +27,33 @@ function draw(canvas: HTMLCanvasElement) {
   pen.font = FONT
 
   pen.save()
-  pen.translate(0, 150)
+  pen.translate(190, 420)
   pen.rotate(-0.03)
-  LINES.forEach((line, i) => pen.fillText(line, 20 + i * 70, i * 165, PIXELS.width - 110))
+  LINES.forEach((line, i) => pen.fillText(line, i * 25, i * 165))
   pen.restore()
 
-  // a loose, curved arrow from under the text down to the cutter
+  // a loose, curved arrow from above the text to the side of the cutter
   pen.beginPath()
-  pen.moveTo(800, 365)
-  pen.bezierCurveTo(770, 490, 580, 540, 400, 575)
-  pen.moveTo(462, 482)
-  pen.lineTo(398, 576)
-  pen.lineTo(500, 590)
+  pen.moveTo(400, 270)
+  pen.bezierCurveTo(370, 160, 220, 125, TIP.x, TIP.y)
+  pen.moveTo(TIP.x + 90, TIP.y - 62)
+  pen.lineTo(TIP.x, TIP.y)
+  pen.lineTo(TIP.x + 98, TIP.y + 58)
   pen.stroke()
 }
 
+interface Props {
+  geometry: BufferGeometry
+  /** Size of the cutter, front to back (mm). */
+  cutterHeight: number
+}
+
 /**
- * A note in marker pen on the cutting mat, behind the paper cutter: the part at
- * the back of the model. Only in the 3D view, never in the STL.
+ * A note in marker pen on the cutting mat, with an arrow to the right side of the
+ * paper cutter: the widest part, at the back of the model. Only in the 3D view,
+ * never in the STL.
  */
-export function CutterNote({ geometry }: { geometry: BufferGeometry }) {
+export function CutterNote({ geometry, cutterHeight }: Props) {
   const invalidate = useThree((state) => state.invalidate)
   const texture = useMemo(() => {
     const canvas = document.createElement('canvas')
@@ -72,9 +81,12 @@ export function CutterNote({ geometry }: { geometry: BufferGeometry }) {
     }
   }, [texture, invalidate])
 
-  const back = geometry.boundingBox?.max.y ?? 0
+  const box = geometry.boundingBox
+  if (!box) return null
+  const x = box.max.x + GAP + (0.5 - TIP.x / PIXELS.width) * WIDTH
+  const y = box.max.y - cutterHeight / 2 + (TIP.y / PIXELS.height - 0.5) * HEIGHT
   return (
-    <mesh position={[0, back + GAP + HEIGHT / 2, 0.05]}>
+    <mesh position={[x, y, 0.05]}>
       <planeGeometry args={[WIDTH, HEIGHT]} />
       <meshBasicMaterial map={texture} transparent depthWrite={false} toneMapped={false} />
     </mesh>

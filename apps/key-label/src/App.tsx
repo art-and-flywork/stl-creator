@@ -22,6 +22,9 @@ const spawnWorker = () => new Worker(new URL('./render.worker.ts', import.meta.u
 /** Starts the frame key of models with the paper cutter, which get a note in the 3D view. */
 const WITH_CUTTER = 'cutter'
 
+/** Nearly from the front, so the cap on the left and the note on the right both fit. */
+const CAMERA: [number, number, number] = [14, -72, 66]
+
 export default function App() {
   const settings = useSettings(settingsStore)
   const { params, set } = settings
@@ -55,11 +58,11 @@ export default function App() {
       busy={busy}
       stage={
         <>
-          <Viewer stl={stl} frameKey={shownFrameKey}>
+          <Viewer stl={stl} frameKey={shownFrameKey} cameraPosition={CAMERA}>
             {({ geometry }) => (
               <>
                 <PlasticMesh geometry={geometry} />
-                {shownFrameKey.startsWith(WITH_CUTTER) && <CutterNote geometry={geometry} />}
+                {shownFrameKey.startsWith(WITH_CUTTER) && <CutterNote geometry={geometry} cutterHeight={cutter.height} />}
               </>
             )}
           </Viewer>
