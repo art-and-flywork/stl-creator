@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { clampParams, cutterSize, DEFAULTS, holeRange, labelSize, thicknessRange, toDefines, visiblePaper } from './params'
+import { capSize, clampParams, cutterSize, DEFAULTS, holeRange, labelSize, thicknessRange, toDefines, visiblePaper } from './params'
 
 describe('DEFAULTS', () => {
   it('come from key-label.scad', () => {
@@ -85,6 +85,12 @@ describe('labelSize', () => {
 
   it('grows with the border', () => {
     expect(labelSize({ ...DEFAULTS, frame: 5 })).toMatchObject({ width: 58.5, height: 28.5 })
+  })
+})
+
+describe('capSize', () => {
+  it('counts the hole with its borders and the part over the paper', () => {
+    expect(capSize(DEFAULTS)).toEqual({ width: 14, height: 24.5 })
   })
 })
 

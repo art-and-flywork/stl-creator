@@ -1,4 +1,4 @@
-// Key label: a tag for a paper name card, with a hole for a key ring. The paper
+// Key tag: a tag for a paper name card, with a hole for a key ring. The paper
 // slides in from the key ring side; a small cap slides in after it and the key
 // ring locks it. An optional paper cutter, a frame with teeth, perforates paper to
 // the exact size. All parts print flat without supports. Check edge cases with

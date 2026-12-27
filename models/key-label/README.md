@@ -1,4 +1,4 @@
-# Key label
+# Key tag
 
 A tag for a paper name card, with a hole for a key ring. Two parts, the
 label and a small cap, print flat next to each other, as exported. A third,
@@ -9,7 +9,7 @@ optional part cuts the paper to size.
   reach 3 mm over it on the other three sides, less on paper lower than 18 mm
   (a sixth of its height). Their underside slopes at 30° from flat.
 - **Cap**: slides into the same groove after the paper, reaches as far over it and
-  ends flush with the label. Its wide end stops it there and does not fit into
+  ends flush with the tag. Its wide end stops it there and does not fit into
   the groove, so the cap cannot go in backwards. It is slightly tapered:
   `slide_tolerance` on each side at the end that goes in first, 0.05 mm less at
   the key ring end. In test prints with the same room all along, 0.25 mm was loose and 0.1 mm still a bit. The key ring goes through both parts and locks it.
@@ -31,10 +31,10 @@ optional part cuts the paper to size.
 | `slot_thickness` | room for the thickness of the paper (mm) |
 | `frame` | border around the paper and the key ring hole (mm) |
 | `tag_thickness` | the whole tag (mm); the back is never thinner than 1 mm, so it can get thicker |
-| `slide_tolerance` | room between the cap and the label on each side (mm) |
+| `slide_tolerance` | room between the cap and the tag on each side (mm) |
 | `open_back` | window in the back |
 | `hole_size` | hole for the key ring, across (mm) |
-| `paper_cutter` | print the paper cutter next to the label |
+| `paper_cutter` | print the paper cutter next to the tag |
 | `part` | `"both"` as printed, `"cutter"` only the paper cutter, `"closed"` label and cap put together |
 
 Do not use `minkowski()`: it is too slow for in-browser OpenSCAD.

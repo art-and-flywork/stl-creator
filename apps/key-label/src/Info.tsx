@@ -4,19 +4,19 @@ import { CHANGELOG } from './changelog'
 const FAQ = [
   {
     q: 'How do I get the paper to the right size?',
-    a: 'Tick “Add a paper cutter” and print it with the label. You need only one for each paper size, so untick it for your next labels. Write or print your text first. Lay the paper on a piece of corrugated cardboard and put the cutter on it, teeth down, with your text in the middle of the window. Press firmly all around, one bit at a time, and tear the paper along the holes. For a cleaner edge, hold the cutter down and run a craft knife along the inside of the window, with your fingers out of its way.',
+    a: 'Tick “Add a paper cutter” and print it with the tag. You need only one for each paper size, so untick it for your next tags. Write or print your text first. Lay the paper on a piece of corrugated cardboard and put the cutter on it, teeth down, with your text in the middle of the window. Press firmly all around, one bit at a time, and tear the paper along the holes. For a cleaner edge, hold the cutter down and run a craft knife along the inside of the window, with your fingers out of its way.',
   },
   {
     q: 'How do I put the paper in?',
-    a: 'Cut it to the size you set, for example with the paper cutter. Slide it in from the key ring side, under the edges. Slide the cap in after it, narrow end first and flat side up, until its wide end meets the label. Put the key ring through both holes.',
+    a: 'Cut it to the size you set, for example with the paper cutter. Slide it in from the key ring side, under the edges. Slide the cap in after it, narrow end first and flat side up, until its wide end meets the tag. Put the key ring through both holes.',
   },
   {
     q: 'How do I take the paper out?',
-    a: 'Take the label off the key ring, slide the cap out and then the paper. The key ring keeps the cap in place, so it cannot open by itself.',
+    a: 'Take the tag off the key ring, slide the cap out and then the paper. The key ring keeps the cap in place, so it cannot open by itself.',
   },
   {
     q: 'Closed or open back?',
-    a: 'A closed back protects the paper. With an open back you can write on both sides of the paper and use either side of the label as the front.',
+    a: 'A closed back protects the paper. With an open back you can write on both sides of the paper and use either side of the tag as the front.',
   },
   {
     q: 'Can I protect the paper?',
@@ -25,13 +25,13 @@ const FAQ = [
   ...COMMON_FAQ,
 ]
 
-/** About the key label creator, as a drawing sheet over it. */
+/** About the key tag creator, as a drawing sheet over it. */
 export function Info({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
     <InfoSheet
       open={open}
       onClose={onClose}
-      title="About the key label"
+      title="About the key tag"
       lead="Set the size of your paper, choose a closed or open back, and pick the hole for your key ring. Download one STL, ready to print."
       sections={[
         {
@@ -40,7 +40,7 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
           body: (
             <ul>
               <li>
-                <strong>As exported.</strong> The label and its cap lie flat next to each other. No supports needed.
+                <strong>As exported.</strong> The tag and its cap lie flat next to each other. No supports needed.
               </li>
               <li>
                 <strong>Layers.</strong> Use layers of 0.12 mm and good cooling, so the sloping edges over the paper come out clean and the cap
@@ -69,7 +69,7 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
           title: 'Credits',
           body: (
             <p>
-              The handwritten note in the 3D view is set in{' '}
+              The handwritten notes in the 3D view are set in{' '}
               <a href="https://fonts.google.com/specimen/Nothing+You+Could+Do">Nothing You Could Do</a> by Kimberly
               Geswein (SIL Open Font License 1.1).
             </p>
@@ -78,7 +78,7 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
       ]}
       changelog={CHANGELOG}
       titleBlock={[
-        { label: 'Title', value: 'Key label for paper' },
+        { label: 'Title', value: 'Key tag for paper' },
         { label: 'Units', value: 'mm' },
         { label: 'License', value: 'AGPL-3.0' },
       ]}

@@ -31,7 +31,7 @@ models/
   marker-holder/   Marker holder OpenSCAD model (uses the tray clip)
   storage-box/ Storage box OpenSCAD model
   ice-cube-tray/   Ice cube tray OpenSCAD model
-  key-label/   Key label OpenSCAD model
+  key-label/   Key tag OpenSCAD model
   chair-leg-cap/   Chair leg cap OpenSCAD model
 scripts/       Model checks, thumbnails, site assembly
 ```

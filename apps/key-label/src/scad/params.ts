@@ -100,6 +100,12 @@ export function labelSize(params: Params): { width: number; height: number; thic
   }
 }
 
+/** The cap as it lies on the print bed in mm, left to right and front to back. */
+export function capSize(params: Params): { width: number; height: number } {
+  const p = clampParams(params)
+  return { width: 2 * p.frame + p.hole_size + lipReach(p.paper_height), height: labelSize(p).height }
+}
+
 /** Outside of the paper cutter in mm, teeth included. */
 export function cutterSize(params: Params): { width: number; height: number; thickness: number } {
   const p = clampParams(params)

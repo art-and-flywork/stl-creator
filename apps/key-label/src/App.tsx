@@ -1,4 +1,5 @@
 import {
+  CREATORS,
   CreatorPage,
   PlasticMesh,
   Section,
@@ -10,20 +11,23 @@ import {
   Viewer,
 } from '@stl-creator/stl-kit'
 import { useMemo } from 'react'
-import { CutterNote } from './CutterNote'
 import { Info } from './Info'
+import { CAP_NOTE, CUTTER_NOTE, MatNote } from './MatNote'
 import { MODEL_FILE } from './scad/files'
-import { cutterSize, holeRange, labelSize, RANGES, thicknessRange, toDefines, visiblePaper } from './scad/params'
+import { capSize, cutterSize, holeRange, labelSize, RANGES, thicknessRange, toDefines, visiblePaper } from './scad/params'
 import { settingsStore } from './settings'
 import './App.css'
 
 const spawnWorker = () => new Worker(new URL('./render.worker.ts', import.meta.url), { type: 'module' })
 
-/** Starts the frame key of models with the paper cutter, which get a note in the 3D view. */
+/** Starts the frame key of models with the paper cutter, which get an extra note in the 3D view. */
 const WITH_CUTTER = 'cutter'
 
 /** Nearly from the front, so the cap on the left and the note on the right both fit. */
 const CAMERA: [number, number, number] = [14, -72, 66]
+
+/** The tag put together, with a paper card in it: the same picture as in the overview. */
+const PICTURE = CREATORS.find((c) => c.id === 'key-label')?.image
 
 export default function App() {
   const settings = useSettings(settingsStore)
@@ -31,46 +35,73 @@ export default function App() {
 
   const size = labelSize(params)
   const cutter = cutterSize(params)
+  const cap = capSize(params)
   const visible = visiblePaper(params)
-  const frameKey = [params.paper_cutter ? WITH_CUTTER : 'label', ...[size.width, size.height].map((mm) => Math.round(mm / 10))].join('-')
+  const frameKey = [params.paper_cutter ? WITH_CUTTER : 'tag', ...[size.width, size.height].map((mm) => Math.round(mm / 10))].join('-')
 
   const defines = useMemo(() => toDefines(params), [params])
   const { stl, shownFrameKey, status, busy } = useLiveRender({
     spawnWorker,
     file: MODEL_FILE,
     defines,
-    label: 'Shaping the label',
+    label: 'Shaping the tag',
     frameKey,
   })
 
   return (
     <CreatorPage
       creator="key-label"
-      title="Key label for paper"
+      title="Key tag for paper"
       intro="A key tag with a paper name card that slides in, and a small cap that closes it. Change the text whenever you like. Prints without supports."
-      noun="label"
-      shareTitle="My key label"
+      noun="tag"
+      shareTitle="My key tag"
       shareUrl={() => settingsStore.shareUrl(settings.current)}
       settings={settings}
       onReset={settings.reset}
       Info={Info}
       stl={stl}
-      fileName="key-label.stl"
+      fileName="key-tag.stl"
       busy={busy}
       stage={
         <>
           <Viewer stl={stl} frameKey={shownFrameKey} cameraPosition={CAMERA}>
-            {({ geometry }) => (
-              <>
-                <PlasticMesh geometry={geometry} />
-                {shownFrameKey.startsWith(WITH_CUTTER) && <CutterNote geometry={geometry} cutterHeight={cutter.height} />}
-              </>
-            )}
+            {({ geometry }) => {
+              // seen from above, everything is centred; the cutter lies at the back, the cap front left
+              const box = geometry.boundingBox
+              return (
+                <>
+                  <PlasticMesh geometry={geometry} />
+                  {/* everything is one colour: outlines show where the edges lie over the paper */}
+                  <lineSegments>
+                    <edgesGeometry args={[geometry, 20]} />
+                    <lineBasicMaterial color="#8d8778" />
+                  </lineSegments>
+                  {box && (
+                    <MatNote note={CAP_NOTE} x={cap.width - size.width / 2} y={box.min.y + cap.height / 2} />
+                  )}
+                  {box && shownFrameKey.startsWith(WITH_CUTTER) && (
+                    <MatNote note={CUTTER_NOTE} x={box.max.x} y={box.max.y - cutter.height / 2} />
+                  )}
+                </>
+              )
+            }}
           </Viewer>
           <StatusLine status={status} hasModel={stl !== null} />
         </>
       }
     >
+      {PICTURE && (
+        <figure className="example">
+          <img
+            src={PICTURE}
+            width={800}
+            height={600}
+            alt="A key tag on a key ring. The paper card in it says Bike shed in handwriting."
+          />
+          <figcaption>Put together: the paper slides in, the cap closes it.</figcaption>
+        </figure>
+      )}
+
       <Section title="Paper">
         <Slider
           label="Length"
@@ -142,7 +173,7 @@ export default function App() {
         </p>
         {params.paper_cutter && (
           <p className="size-note">
-            It prints next to the label, {cutter.width.toFixed(0)} × {cutter.height.toFixed(0)} × {cutter.thickness.toFixed(1)} mm.
+            It prints next to the tag, {cutter.width.toFixed(0)} × {cutter.height.toFixed(0)} × {cutter.thickness.toFixed(1)} mm.
           </p>
         )}
       </Section>

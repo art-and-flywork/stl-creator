@@ -1,4 +1,4 @@
-# Key label creator
+# Key tag creator
 
 Browser app for the OpenSCAD model in `models/key-label/`. Settings are
 passed as `-D` overrides; the `.scad` file is not patched by the app.
@@ -17,14 +17,14 @@ passed as `-D` overrides; the `.scad` file is not patched by the app.
 | Key ring hole | `hole_size` | 3–8 mm across, smaller when the paper is lower than 13 mm |
 | Add a paper cutter | `paper_cutter` | on by default; one cutter does for many labels |
 
-The label comes with a cap that closes it after the paper is in. The key ring
+The tag comes with a cap that closes it after the paper is in. The key ring
 goes through both.
 
 The paper cutter is a frame with teeth around a window of exactly the paper
 size. Pressed on paper on corrugated cardboard, it perforates the outline; the
 text shows through the window, so it is easy to centre. The window also guides a
-craft knife. A handwritten note in the 3D view marks it as optional; it is not in
-the STL.
+craft knife. Handwritten notes in the 3D view mark it as optional and say what the
+cap is for; they are not in the STL.
 
 The edges and the cap reach 3 mm over the paper, less on paper lower than 18 mm.
 The edges that hold the paper are fixed in the model on
