@@ -11,6 +11,12 @@ describe('MadeBy', () => {
     expect(html).toContain('Buy me a coffee')
     expect(html).toContain('support-link')
   })
+
+  it('leaves out the tip control when the page offers it elsewhere', () => {
+    const html = renderToStaticMarkup(<MadeBy support={false} />)
+    expect(html).toContain('https://artandflywork.com')
+    expect(html).not.toContain('support-link')
+  })
 })
 
 describe('Ko-fi URLs', () => {

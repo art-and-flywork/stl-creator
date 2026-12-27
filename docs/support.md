@@ -11,12 +11,14 @@ monthly — not the full profile page.
 
 Used in:
 
-- Footer credit (`MadeBy`)
+- Start page, below the search field (`apps/index`); its footer credit has no
+  tip control (`<MadeBy support={false} />`)
+- Footer credit (`MadeBy`) on every creator
 - Info sheet “Use & license” copy
 - Post-download thank-you notice (`StageActions`)
 
-Clicks still count as Umami `support` events with `from` (`footer`, `info`,
-`download`) and optional `creator`.
+Clicks still count as Umami `support` events with `from` (`index`, `footer`,
+`info`, `download`) and optional `creator`.
 
 ## URLs
 
@@ -33,3 +35,5 @@ so it works above the info sheet dialog.
 - Default: inline text-link look (`.support-link`)
 - `className="support"`: muted footer control
 - `className="secondary"`: square action button (thank-you notice)
+- `className="coffee"`: larger green button on the start page (styled in
+  `apps/index/src/App.css`)

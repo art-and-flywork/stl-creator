@@ -1,4 +1,4 @@
-import { CREATORS, creatorUrl, Logo, MadeBy, searchCreators, type Creator } from '@stl-creator/stl-kit/catalog'
+import { CREATORS, creatorUrl, Logo, MadeBy, searchCreators, SupportLink, type Creator } from '@stl-creator/stl-kit/catalog'
 import { useMemo, useState } from 'react'
 import './App.css'
 
@@ -33,7 +33,14 @@ export default function App() {
           </p>
         </div>
 
-        <MadeBy />
+        <div className="support-invite">
+          <p>All models are free to use. Did one come in handy? A coffee helps me make more of them.</p>
+          <SupportLink from="index" className="coffee">
+            <span aria-hidden="true">☕</span> Buy me a coffee
+          </SupportLink>
+        </div>
+
+        <MadeBy support={false} />
       </header>
 
       <main className="mat">
