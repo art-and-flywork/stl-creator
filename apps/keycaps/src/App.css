@@ -117,7 +117,7 @@
   background: var(--plastic);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
   color: var(--ink);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .legend-callout input {

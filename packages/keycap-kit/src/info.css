@@ -11,7 +11,7 @@
   margin-top: 10px;
   padding-top: 8px;
   border-top: 1px solid var(--line);
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -31,7 +31,7 @@
 .profile-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 15px;
   margin-bottom: 16px;
   background: var(--paper);
   border: 1px solid var(--ink);
@@ -52,5 +52,5 @@
 .profile-table thead th {
   border-bottom: 1px solid var(--ink);
   font-weight: 600;
-  font-size: 13px;
+  font-size: 14px;
 }

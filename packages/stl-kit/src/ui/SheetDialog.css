@@ -69,9 +69,12 @@
 
 .sheet-head h1 {
   margin: 0;
-  font-size: 26px;
-  font-weight: 650;
-  letter-spacing: -0.015em;
+  color: var(--heading);
+  font-family: var(--serif);
+  font-variant-numeric: lining-nums;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
 }
 
 .close {
@@ -127,7 +130,7 @@
   }
 
   .sheet-head h1 {
-    font-size: 20px;
+    font-size: 23px;
   }
 }
 

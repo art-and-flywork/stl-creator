@@ -1,6 +1,8 @@
 :root {
   --paper: #f6f7f4;
   --ink: #1d2421;
+  /* headings: the logo's dark green, just off the ink */
+  --heading: #17332a;
   --muted: #5f6b66;
   --line: #d9ddd8;
   --mat: #2f5b4c;
@@ -9,8 +11,9 @@
   --danger: #a3341f;
   --focus: #e0a526;
 
-  --sans: 'Instrument Sans', system-ui, sans-serif;
-  font: 15px/1.45 var(--sans);
+  --serif: 'Zilla Slab', Rockwell, Georgia, serif;
+  --sans: Barlow, system-ui, sans-serif;
+  font: 16px/1.45 var(--sans);
   font-variant-numeric: tabular-nums;
   color: var(--ink);
   background: var(--paper);
