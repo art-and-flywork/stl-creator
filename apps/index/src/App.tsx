@@ -1,6 +1,7 @@
 import { CREATORS, creatorUrl, MadeBy, searchCreators, type Creator } from '@stl-creator/stl-kit/catalog'
 import { useMemo, useState } from 'react'
 import './App.css'
+import logo from './logo.svg'
 
 export default function App() {
   const [query, setQuery] = useState('')
@@ -10,6 +11,7 @@ export default function App() {
   return (
     <div className="index">
       <header className="intro">
+        <img className="logo" src={logo} alt="STL Creator" width={824} height={341} />
         <h1>Create 3D-printable STLs on the fly</h1>
         <p>
           Free tools for a vase, a storage box, an ice cube tray, keycaps, a name tag and more. Move a few sliders, download an STL for your

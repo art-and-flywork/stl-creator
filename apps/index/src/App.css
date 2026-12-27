@@ -19,6 +19,13 @@
   border-right: 1px solid var(--line);
 }
 
+.logo {
+  align-self: flex-start;
+  width: 188px;
+  height: auto;
+  margin-bottom: 32px;
+}
+
 .intro h1 {
   margin: 0 0 10px;
   font-size: 34px;
@@ -192,6 +199,11 @@
     padding: 24px 16px;
     border-right: 0;
     border-bottom: 1px solid var(--line);
+  }
+
+  .logo {
+    width: 176px;
+    margin-bottom: 24px;
   }
 
   .intro h1 {
