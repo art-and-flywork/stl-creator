@@ -12,7 +12,7 @@ const FAQ = [
   },
   {
     q: 'How far do I fill it?',
-    a: 'Up to the top of the walls between the ice cubes. The outer edge is 3 mm higher, because water grows about 9% when it freezes.',
+    a: 'Up to the top of the walls between the ice cubes. The rim is 3 mm higher, because water grows about 9% when it freezes.',
   },
   ...COMMON_FAQ,
 ]

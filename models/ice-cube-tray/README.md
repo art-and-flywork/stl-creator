@@ -7,7 +7,8 @@ A grid of ice cube cups under one raised rim, printed with the open side up.
 - **Separate cups**: each cup stands on its own bottom and meets its
   neighbours near the top. The tray can twist, and the bottoms can be pushed.
 - **Rim**: 3 mm above the dividers, so water spreads to every cup and has room
-  to grow when it freezes.
+  to grow when it freezes. It sticks out 5 mm around the tray, so the tray
+  bends less. The underside slopes back to the cups at 45°.
 - **Printing**: no supports; nothing overhangs beyond 45°. One size of wall
   (1.2 mm) suits both PETG and TPU.
 

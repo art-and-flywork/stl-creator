@@ -11,6 +11,7 @@ rows = 3; // ice cubes from front to back
 wall = 1.2; // cup walls: 3 lines of a 0.4 mm nozzle
 floor_t = 1.2; // bottom of each cup, thin enough to push in
 rim_h = 3; // outer edge above the dividers: room for ice, which grows 9%
+rim_w = 5; // how far the rim sticks out around the tray, against bending
 taper = 8; // cup walls lean out this many degrees, so the ice lets go
 
 $fn = 48;
@@ -33,6 +34,11 @@ eps = 0.01;
 // Rectangle around the origin with round corners.
 module rounded(w, l, r) {
   offset(r = r) square([w - 2 * r, l - 2 * r], center = true);
+}
+
+// The whole tray from above, made bigger (or smaller) by d on every side.
+module outline(d = 0) {
+  rounded(tray_width + 2 * d, tray_length + 2 * d, corner_r + wall + d);
 }
 
 // The ice cube itself.
@@ -62,6 +68,20 @@ module cup() {
   }
 }
 
+// Ledge around the outside of the tray: a straight edge as high as the rim,
+// then a 45 degree slope back to the cups, so it prints without supports.
+// Hollow inside the tray walls, to keep the space between the cups open.
+module ledge() {
+  in = 2 * wall; // start the slope inside the walls, so it always meets the cups
+  difference() {
+    hull() {
+      translate([0, 0, top - rim_w - in]) linear_extrude(eps) outline(-in);
+      translate([0, 0, top]) linear_extrude(rim_h) outline(rim_w);
+    }
+    translate([0, 0, top - rim_w - in - 1]) linear_extrude(rim_w + in + rim_h + 2) outline(-wall);
+  }
+}
+
 module each_cube() {
   for (x = [0 : columns - 1], y = [0 : rows - 1])
     translate([(x - (columns - 1) / 2) * pitch_x, (y - (rows - 1) / 2) * pitch_y, 0])
@@ -69,17 +89,19 @@ module each_cube() {
 }
 
 difference() {
-  // cups and rim, with the corners of the whole tray rounded off
-  intersection() {
-    union() {
-      each_cube() cup();
-      translate([0, 0, top - eps]) linear_extrude(rim_h + eps)
-        square([tray_width, tray_length], center = true);
+  union() {
+    // cups and rim, with the corners of the whole tray rounded off
+    intersection() {
+      union() {
+        each_cube() cup();
+        translate([0, 0, top - eps]) linear_extrude(rim_h + eps)
+          square([tray_width, tray_length], center = true);
+      }
+      linear_extrude(top + rim_h) outline();
     }
-    linear_extrude(top + rim_h) rounded(tray_width, tray_length, corner_r + wall);
+    ledge();
   }
   each_cube() ice();
   // one shallow basin above the dividers, so the water spreads to every cup
-  translate([0, 0, top]) linear_extrude(rim_h + 1)
-    rounded(tray_width - 2 * wall, tray_length - 2 * wall, corner_r);
+  translate([0, 0, top]) linear_extrude(rim_h + 1) outline(-wall);
 }

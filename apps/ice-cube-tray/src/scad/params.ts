@@ -20,6 +20,8 @@ export const DEFAULTS = pickSettings<Params>(scad, SETTINGS)
 const WALL = scad.wall as number
 const FLOOR = scad.floor_t as number
 const RIM = scad.rim_h as number
+/** Added to the ice cubes: the last wall, and the rim that sticks out on both sides. */
+const OUTSIDE = WALL + 2 * (scad.rim_w as number)
 
 /** Longest side of a tray that still fits a big printer (mm). */
 export const MAX_TRAY = 420
@@ -33,7 +35,7 @@ export const RANGES = {
 
 /** How many ice cubes of this size fit next to each other. */
 export function countRange(cubeSize: number): Range {
-  return { min: 1, max: Math.min(MAX_COUNT, Math.floor((MAX_TRAY - WALL) / (cubeSize + WALL))), step: 1 }
+  return { min: 1, max: Math.min(MAX_COUNT, Math.floor((MAX_TRAY - OUTSIDE) / (cubeSize + WALL))), step: 1 }
 }
 
 /** Keep every setting in a valid range, and the tray on the printer. */
@@ -53,8 +55,8 @@ export function clampParams(params: Params): Params {
 export function traySize(params: Params): { width: number; length: number; height: number } {
   const p = clampParams(params)
   return {
-    width: p.columns * (p.cube_width + WALL) + WALL,
-    length: p.rows * (p.cube_length + WALL) + WALL,
+    width: p.columns * (p.cube_width + WALL) + OUTSIDE,
+    length: p.rows * (p.cube_length + WALL) + OUTSIDE,
     height: FLOOR + p.cube_height + RIM,
   }
 }
