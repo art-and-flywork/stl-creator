@@ -14,7 +14,9 @@ Each URL has its own:
 - `canonical` — `https://www.stl-creator.app/…`. The address without www redirects there, so every absolute link in
   the pages, `robots.txt` and the sitemap uses www
 - Open Graph + Twitter cards + `og.png` (catalog thumbnail, 800×600)
-- JSON-LD (`WebSite` on the index, `WebApplication` on each creator)
+- JSON-LD (`WebSite` on the index, `WebApplication` and `BreadcrumbList` on each creator)
+- One `<h1>`: on the index the logo, with what the site is in its `alt`; on a creator its name. The info sheets start at
+  `<h2>`. The build stops when a page has no `<h1>` or more than one
 
 Also at the site root:
 
@@ -42,7 +44,7 @@ effect or event handler, or behind a check. The build stops when the render fail
 
 | Path | Title |
 | --- | --- |
-| `/` | Make custom STLs for 3D printing \| stl-creator.app |
+| `/` | Create custom STL files for 3D printing \| stl-creator.app |
 | `/vase/` | Custom vase STL generator \| stl-creator.app |
 | `/onigiri/` | Onigiri rice mold STL generator \| stl-creator.app |
 | `/storage-box/` | Custom storage box with lid STL generator \| stl-creator.app |
@@ -57,7 +59,8 @@ effect or event handler, or behind a check. The build stops when the render fail
 
 ## Editing
 
-Change copy in each app’s `index.html` (head) and the matching H1/lead in `src/App.tsx`. Catalog card names and
+Change copy in each app’s `index.html` (head) and the matching H1/lead in `src/App.tsx`. A creator's intro
+names the STL download. The breadcrumb in the head carries the creator's H1. Catalog card names and
 taglines live in `packages/stl-kit/src/catalog/catalog.ts`. When you add a creator, add an
 `og.png` (its catalog thumbnail) under that app’s `public/` and a row to the table above. The sitemap follows from
 `scripts/assemble-site.mjs`.

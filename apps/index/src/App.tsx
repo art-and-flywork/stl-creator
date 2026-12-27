@@ -1,7 +1,6 @@
-import { CREATORS, creatorUrl, MadeBy, searchCreators, type Creator } from '@stl-creator/stl-kit/catalog'
+import { CREATORS, creatorUrl, Logo, MadeBy, searchCreators, type Creator } from '@stl-creator/stl-kit/catalog'
 import { useMemo, useState } from 'react'
 import './App.css'
-import logo from './logo.svg'
 
 export default function App() {
   const [query, setQuery] = useState('')
@@ -11,10 +10,11 @@ export default function App() {
   return (
     <div className="index">
       <header className="intro">
-        <img className="logo" src={logo} alt="STL Creator" width={824} height={341} />
-        <h1>Create 3D-printable STLs on the fly</h1>
+        <h1>
+          <Logo alt="STL Creator: free custom STL files for 3D printing" />
+        </h1>
         <p>
-          Free tools for a vase, a storage box, an ice cube tray, keycaps, a name tag and more. Move a few sliders, download an STL for your
+          Free tool to create custom STLs of a variety of useful models. Move a few sliders, download an STL for your 3D
           printer. No CAD, no account — everything runs in your browser, nothing is uploaded.
         </p>
 
@@ -61,7 +61,7 @@ function CreatorTile({ creator }: { creator: Creator }) {
     <li>
       <a className="tile" href={creatorUrl(creator)}>
         <img src={creator.image} alt="" width={800} height={600} />
-        <span className="name">{creator.name}</span>
+        <h2 className="name">{creator.name}</h2>
         <span className="tagline">{creator.tagline}</span>
       </a>
     </li>

@@ -88,7 +88,7 @@ export default function App() {
     <CreatorPage
       creator="storage-box"
       title="Storage box with lid"
-      intro="A box for your drawer in your own size, with its contents written on the lid. Set it up, then download and print."
+      intro="A box for your drawer in your own size, with its contents written on the lid. Set it up, then download the STL."
       noun="box"
       shareTitle="My storage box"
       shareUrl={() => settingsStore.shareUrl(settings.current)}

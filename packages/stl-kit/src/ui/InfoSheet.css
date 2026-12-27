@@ -87,7 +87,7 @@
   scroll-margin-top: 16px;
 }
 
-.info-article h2 {
+.info-article h3 {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -101,7 +101,7 @@
 }
 
 /* a leader line after each heading, like a callout on a drawing */
-.info-article h2::after {
+.info-article h3::after {
   content: '';
   flex: 1;
   border-top: 1px solid var(--ink);
@@ -277,7 +277,7 @@
   gap: 20px;
 }
 
-.changelog h3 {
+.changelog h4 {
   display: flex;
   align-items: baseline;
   gap: 10px;

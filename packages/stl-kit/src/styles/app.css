@@ -21,6 +21,26 @@
   border-bottom: 1px solid var(--line);
 }
 
+/* the logo and the way back to the index */
+.site-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.site-links .home {
+  flex: none;
+}
+
+.site-links .logo {
+  display: block;
+  width: 120px;
+  height: auto;
+}
+
 .panel-head h1 {
   margin: 0;
   color: var(--heading);
@@ -584,7 +604,6 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 16px;
   padding: 7px 12px;
   border: 1px solid var(--ink);
   border-radius: 0;

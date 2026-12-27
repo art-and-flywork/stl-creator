@@ -27,7 +27,7 @@ export default function App() {
     <CreatorPage
       creator="ice-cube-tray"
       title="Ice cube tray"
-      intro="An ice cube tray with your own ice cube size and number of cubes. Prints without supports, in PETG or flexible TPU."
+      intro="An ice cube tray with your own ice cube size and number of cubes. Download the STL and print it without supports, in PETG or flexible TPU."
       noun="tray"
       shareTitle="My ice cube tray"
       shareUrl={() => settingsStore.shareUrl(settings.current)}

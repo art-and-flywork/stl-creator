@@ -72,7 +72,7 @@ export default function App() {
     <CreatorPage
       creator="honeycomb-tray"
       title="Honeycomb wall tray"
-      intro="A tray with a honeycomb front that clips onto the honeycomb storage wall. Set its size, add dividers or a label, then download and print."
+      intro="A tray with a honeycomb front that clips onto the honeycomb storage wall. Set its size, add dividers or a label, then download the STL."
       noun="tray"
       shareTitle="My honeycomb wall tray"
       shareUrl={() => settingsStore.shareUrl(settings.current)}
