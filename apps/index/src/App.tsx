@@ -34,7 +34,9 @@ export default function App() {
         </div>
 
         <div className="support-invite">
-          <p>All models are free to use. Did one come in handy? A coffee helps me make more of them.</p>
+          <p>
+            All models are free to use. Did one come in handy? Support my work so I can keep this site running.
+          </p>
           <SupportLink from="index" className="coffee">
             <span aria-hidden="true">☕</span> Buy me a coffee
           </SupportLink>
