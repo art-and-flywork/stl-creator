@@ -7,7 +7,7 @@
 
 paper_width = 38; // the paper, left to right
 paper_height = 18; // the paper, bottom to top
-slot_thickness = 0.6; // room for the thickness of the paper, and for some sagging of the edges above it
+slot_thickness = 0.4; // room for the thickness of the paper
 open_back = false; // window in the back, to read or push out the paper
 hole_size = 5; // hole for the key ring, across
 

@@ -9,7 +9,7 @@ passed as `-D` overrides; the `.scad` file is not patched by the app.
 | --- | --- | --- |
 | Width | `paper_width` | 20–90 mm, the paper itself |
 | Height | `paper_height` | 10–50 mm, the paper itself |
-| Slot thickness | `slot_thickness` | 0.4–2 mm, 0.6 by default; well over the thickness of the paper, so it slides in easily |
+| Slot thickness | `slot_thickness` | 0.2–2 mm, 0.4 by default; a bit more than the paper |
 | Open back | `open_back` | window in the back, off by default |
 | Key ring hole | `hole_size` | 3–8 mm across, smaller when the paper is lower than 13 mm |
 | Add a paper cutter | `paper_cutter` | on by default; one cutter does for many labels |

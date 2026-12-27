@@ -30,7 +30,7 @@ export const RANGES = {
   paper_width: { min: 20, max: 90, step: 1, unit: 'mm' },
   paper_height: { min: 10, max: 50, step: 1, unit: 'mm' },
   // whole layers of 0.2 mm
-  slot_thickness: { min: 0.4, max: 2, step: 0.2, unit: 'mm' },
+  slot_thickness: { min: 0.2, max: 2, step: 0.2, unit: 'mm' },
   hole_size: { min: 3, max: 8, step: 0.5, unit: 'mm' },
 } satisfies Record<string, Range>
 

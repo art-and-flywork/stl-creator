@@ -28,7 +28,7 @@ optional part cuts the paper to size.
 | Variable | Meaning |
 | --- | --- |
 | `paper_width`, `paper_height` | the paper (mm) |
-| `slot_thickness` | room for the thickness of the paper (mm), 0.6 by default; the label gets as much thicker |
+| `slot_thickness` | room for the thickness of the paper (mm); the label gets as much thicker |
 | `open_back` | window in the back |
 | `hole_size` | hole for the key ring, across (mm) |
 | `paper_cutter` | print the paper cutter next to the label |
