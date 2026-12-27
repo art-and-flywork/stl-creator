@@ -76,18 +76,27 @@ $s $f -D cube_width=60 -D cube_length=60 -D cube_height=50 -D columns=6 -D rows=
 $s $f -D cube_width=15 -D cube_length=60 -D cube_height=30 -D columns=8 -D rows=1
 $s $f -D cube_width=60 -D cube_length=60 -D cube_height=10 -D columns=2 -D rows=2
 
-# label and cap side by side, or put together
+# label, cap and paper cutter side by side; without the cutter; put together
 f=models/key-label/key-label.scad
-PIECES=2 $s $f
-PIECES=2 $s $f -D open_back=true
+PIECES=3 $s $f
+PIECES=2 $s $f -D paper_cutter=false
+PIECES=3 $s $f -D open_back=true
 # smallest and biggest paper, with the biggest and smallest hole
-PIECES=2 $s $f -D paper_width=20 -D paper_height=10 -D hole_size=5 -D open_back=true
-PIECES=2 $s $f -D paper_width=90 -D paper_height=50 -D hole_size=3 -D open_back=true
-PIECES=2 $s $f -D paper_width=20 -D paper_height=50
-PIECES=2 $s $f -D paper_width=90 -D paper_height=10
+PIECES=3 $s $f -D paper_width=20 -D paper_height=10 -D hole_size=5 -D open_back=true
+PIECES=3 $s $f -D paper_width=90 -D paper_height=50 -D hole_size=3 -D open_back=true
+PIECES=3 $s $f -D paper_width=20 -D paper_height=50
+PIECES=3 $s $f -D paper_width=90 -D paper_height=10
 # thinnest and thickest paper
-PIECES=2 $s $f -D slot_thickness=0.2
-PIECES=2 $s $f -D slot_thickness=2
+PIECES=3 $s $f -D slot_thickness=0.2
+PIECES=3 $s $f -D slot_thickness=2
+# thinnest and widest border, thickest tag, tightest and loosest cap
+PIECES=3 $s $f -D frame=2 -D slide_tolerance=0
+PIECES=3 $s $f -D frame=8 -D tag_thickness=8 -D slide_tolerance=0.6
+# the paper cutter alone
+$s $f -D 'part="cutter"'
+$s $f -D 'part="cutter"' -D paper_width=20 -D paper_height=10 -D hole_size=5
+$s $f -D 'part="cutter"' -D paper_width=90 -D paper_height=50
+$s $f -D 'part="cutter"' -D paper_width=37 -D paper_height=13
 PIECES=2 $s $f -D 'part="closed"'
 
 f=models/chair-leg-cap/chair-leg-cap.scad

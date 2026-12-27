@@ -1,6 +1,6 @@
-# Key label creator
+# Key tag creator
 
-Configure a key label for a paper name card and download one STL. The
+Configure a key tag for a paper name card and download one STL. The
 OpenSCAD model lives in `../../models/key-label`.
 
 ```bash

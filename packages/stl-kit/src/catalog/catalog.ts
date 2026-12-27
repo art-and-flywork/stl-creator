@@ -104,7 +104,7 @@ export const CREATORS: Creator[] = [
   },
   {
     id: 'key-label',
-    name: 'Key label for paper',
+    name: 'Key tag for paper',
     tagline: 'A key tag that holds a paper name card, in your own size, with a closed or open back.',
     keywords: ['key', 'label', 'tag', 'ring', 'fob', 'keychain', 'paper', 'insert', 'window', 'name', 'stl', '3d print'],
     devPort: 5181,

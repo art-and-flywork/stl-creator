@@ -1,7 +1,26 @@
-/* Key label styles; the shared layout comes from @stl-creator/stl-kit. */
+/* Key tag styles; the shared layout comes from @stl-creator/stl-kit. */
 
 .size-note {
   margin: 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.example {
+  margin: 0;
+  padding: 1rem 0;
+}
+
+.example img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
+
+.example figcaption {
+  margin-top: 0.5rem;
   font-size: 0.8125rem;
   color: var(--muted);
 }

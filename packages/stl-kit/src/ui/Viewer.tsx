@@ -82,7 +82,9 @@ export function Viewer({ stl, frameKey, cameraPosition = [40, -60, 55], children
       <Grid
         rotation={[Math.PI / 2, 0, 0]}
         position={[0, 0, -0.01]}
-        args={[400, 400]}
+        // infiniteGrid makes this fadeDistance times as big; much bigger than the fade
+        // costs so much depth precision that the grid shows through thin models
+        args={[2, 2]}
         cellSize={1}
         sectionSize={10}
         cellColor="#4a7a68"
