@@ -86,15 +86,40 @@
 .coffee {
   padding: 11px 20px;
   border: 1px solid var(--ink);
+  border-radius: 6px;
   background: var(--paper);
   font-size: 18px;
   font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    transform 150ms ease;
 }
 
-.coffee:hover {
+/* only with a real pointer: on a touch screen the hover look would stick after a tap */
+@media (hover: hover) {
+  .coffee:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+.coffee:active {
   background: var(--ink);
   color: var(--paper);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .coffee:hover {
+      transform: scale(1.02);
+    }
+  }
+
+  .coffee:active {
+    transform: scale(0.98);
+  }
 }
 
 /* the kit's maker credit, pushed to the bottom of the panel */

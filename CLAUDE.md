@@ -52,7 +52,7 @@ app has its own `CLAUDE.md` and `PLAN.md`.
   them in the creator's info sheet.
 - Button shapes: choices (segmented controls like Both / Left / Right)
   are rounded; action buttons (Add bulge, Back to all models) have square
-  corners.
+  corners, except the coffee button on the start page (slightly rounded).
 - Analytics (Umami, cookie-free): count actions with `track(event, { creator })`
   from the kit. Never send what visitors type (names, legends).
 - Docs and comments in English.
