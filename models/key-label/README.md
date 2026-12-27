@@ -29,7 +29,8 @@ optional part cuts the paper to size.
 | `slot_thickness` | room for the thickness of the paper (mm); the label gets as much thicker |
 | `open_back` | window in the back |
 | `hole_size` | hole for the key ring, across (mm) |
-| `part` | `"both"` label and cap as printed, `"cutter"` the paper cutter, `"all"` all three, `"closed"` label and cap put together |
+| `paper_cutter` | print the paper cutter next to the label |
+| `part` | `"both"` as printed, `"cutter"` only the paper cutter, `"closed"` label and cap put together |
 
 Do not use `minkowski()`: it is too slow for in-browser OpenSCAD.
 

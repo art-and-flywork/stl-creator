@@ -4,7 +4,7 @@ import { CHANGELOG } from './changelog'
 const FAQ = [
   {
     q: 'How do I get the paper to the right size?',
-    a: 'Print the paper cutter: choose it under Parts. Write or print your text first. Lay the paper on a piece of corrugated cardboard and put the cutter on it, teeth down, with your text in the middle of the window. Press firmly all around, one bit at a time, and tear the paper along the holes. For a cleaner edge, hold the cutter down and run a craft knife along the inside of the window, with your fingers out of its way.',
+    a: 'Tick “Add a paper cutter” and print it with the label. You need only one for each paper size, so untick it for your next labels. Write or print your text first. Lay the paper on a piece of corrugated cardboard and put the cutter on it, teeth down, with your text in the middle of the window. Press firmly all around, one bit at a time, and tear the paper along the holes. For a cleaner edge, hold the cutter down and run a craft knife along the inside of the window, with your fingers out of its way.',
   },
   {
     q: 'How do I put the paper in?',
@@ -64,6 +64,17 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
         },
         { id: 'faq', title: 'FAQ', body: <Faq items={FAQ} /> },
         usageSection(),
+        {
+          id: 'credits',
+          title: 'Credits',
+          body: (
+            <p>
+              The handwritten note in the 3D view is set in{' '}
+              <a href="https://fonts.google.com/specimen/Permanent+Marker">Permanent Marker</a> by Font Diner (Apache
+              License 2.0).
+            </p>
+          ),
+        },
       ]}
       changelog={CHANGELOG}
       titleBlock={[

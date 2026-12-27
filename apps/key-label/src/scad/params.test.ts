@@ -1,40 +1,27 @@
 import { describe, expect, it } from 'vitest'
-import { clampParams, cutterSize, DEFAULTS, fileName, holeRange, labelSize, toDefines } from './params'
+import { clampParams, cutterSize, DEFAULTS, holeRange, labelSize, toDefines } from './params'
 
 describe('DEFAULTS', () => {
   it('come from key-label.scad', () => {
-    expect(DEFAULTS).toEqual({ part: 'both', paper_width: 38, paper_height: 18, slot_thickness: 0.4, open_back: false, hole_size: 5 })
+    expect(DEFAULTS).toEqual({ paper_width: 38, paper_height: 18, slot_thickness: 0.4, open_back: false, hole_size: 5, paper_cutter: true })
   })
 })
 
 describe('clampParams', () => {
   it('keeps valid settings as they are', () => {
-    const params = { ...DEFAULTS, open_back: true }
+    const params = { ...DEFAULTS, open_back: true, paper_cutter: false }
     expect(clampParams(params)).toEqual(params)
   })
 
   it('keeps sizes within what prints and holds paper', () => {
     expect(clampParams({ ...DEFAULTS, paper_width: 500, paper_height: 1, slot_thickness: 5, hole_size: 20 })).toEqual({
-      part: 'both',
       paper_width: 90,
       paper_height: 10,
       slot_thickness: 2,
       open_back: false,
       hole_size: 5,
+      paper_cutter: true,
     })
-  })
-})
-
-describe('part', () => {
-  it('falls back to the label for older saved settings and unknown parts', () => {
-    expect(clampParams({ ...DEFAULTS, part: undefined as never }).part).toBe('both')
-    expect(clampParams({ ...DEFAULTS, part: 'closed' as never }).part).toBe('both')
-    expect(clampParams({ ...DEFAULTS, part: 'cutter' }).part).toBe('cutter')
-  })
-
-  it('names the download', () => {
-    expect(fileName('both')).toBe('key-label.stl')
-    expect(fileName('cutter')).toBe('key-label-paper-cutter.stl')
   })
 })
 
@@ -70,12 +57,12 @@ describe('labelSize', () => {
 describe('toDefines', () => {
   it('passes every setting', () => {
     expect(toDefines({ ...DEFAULTS, open_back: true })).toEqual([
-      'part="both"',
       'paper_width=38',
       'paper_height=18',
       'slot_thickness=0.4',
       'open_back=true',
       'hole_size=5',
+      'paper_cutter=true',
     ])
   })
 })

@@ -1,6 +1,6 @@
 import {
-  Choice,
   CreatorPage,
+  PlasticMesh,
   Section,
   Slider,
   StatusLine,
@@ -10,13 +10,17 @@ import {
   Viewer,
 } from '@stl-creator/stl-kit'
 import { useMemo } from 'react'
+import { CutterNote } from './CutterNote'
 import { Info } from './Info'
 import { MODEL_FILE } from './scad/files'
-import { cutterSize, fileName, holeRange, labelSize, PART_OPTIONS, RANGES, toDefines } from './scad/params'
+import { cutterSize, holeRange, labelSize, RANGES, toDefines } from './scad/params'
 import { settingsStore } from './settings'
 import './App.css'
 
 const spawnWorker = () => new Worker(new URL('./render.worker.ts', import.meta.url), { type: 'module' })
+
+/** Starts the frame key of models with the paper cutter, which get a note in the 3D view. */
+const WITH_CUTTER = 'cutter'
 
 export default function App() {
   const settings = useSettings(settingsStore)
@@ -24,14 +28,14 @@ export default function App() {
 
   const size = labelSize(params)
   const cutter = cutterSize(params)
-  const frameKey = [params.part, ...[size.width, size.height].map((mm) => Math.round(mm / 10))].join('-')
+  const frameKey = [params.paper_cutter ? WITH_CUTTER : 'label', ...[size.width, size.height].map((mm) => Math.round(mm / 10))].join('-')
 
   const defines = useMemo(() => toDefines(params), [params])
   const { stl, shownFrameKey, status, busy } = useLiveRender({
     spawnWorker,
     file: MODEL_FILE,
     defines,
-    label: params.part === 'cutter' ? 'Shaping the paper cutter' : 'Shaping the label',
+    label: 'Shaping the label',
     frameKey,
   })
 
@@ -47,11 +51,18 @@ export default function App() {
       onReset={settings.reset}
       Info={Info}
       stl={stl}
-      fileName={fileName(params.part)}
+      fileName="key-label.stl"
       busy={busy}
       stage={
         <>
-          <Viewer stl={stl} frameKey={shownFrameKey} />
+          <Viewer stl={stl} frameKey={shownFrameKey}>
+            {({ geometry }) => (
+              <>
+                <PlasticMesh geometry={geometry} />
+                {shownFrameKey.startsWith(WITH_CUTTER) && <CutterNote geometry={geometry} />}
+              </>
+            )}
+          </Viewer>
           <StatusLine status={status} hasModel={stl !== null} />
         </>
       }
@@ -80,6 +91,20 @@ export default function App() {
         />
       </Section>
 
+      <Section title="Paper cutter">
+        <Toggle label="Add a paper cutter" checked={params.paper_cutter} onChange={(v) => set('paper_cutter', v)} />
+        <p className="size-note">
+          Optional: a frame with small teeth that gets your paper to exactly the right size. Lay the paper on corrugated
+          cardboard, press the frame on it with the teeth down and your text in the window, and tear the paper out along
+          the holes. You need only one for each paper size.
+        </p>
+        {params.paper_cutter && (
+          <p className="size-note">
+            It prints next to the label, {cutter.width.toFixed(0)} × {cutter.height.toFixed(0)} × {cutter.thickness.toFixed(1)} mm.
+          </p>
+        )}
+      </Section>
+
       <Section title="Label">
         <Toggle label="Open back" checked={params.open_back} onChange={(v) => set('open_back', v)} />
         <Slider
@@ -91,14 +116,6 @@ export default function App() {
         />
         <p className="size-note">
           Two parts: the label and a small cap. Together they are {size.width.toFixed(0)} × {size.height.toFixed(0)} × {size.thickness.toFixed(1)} mm.
-        </p>
-      </Section>
-
-      <Section title="Print">
-        <Choice label="Parts" value={params.part} options={PART_OPTIONS} onChange={(v) => set('part', v)} />
-        <p className="size-note">
-          The paper cutter is a frame of {cutter.width.toFixed(0)} × {cutter.height.toFixed(0)} × {cutter.thickness.toFixed(1)} mm with small teeth. Press it on your
-          paper to perforate it to the right size, then tear it out. You print it once for each paper size.
         </p>
       </Section>
     </CreatorPage>

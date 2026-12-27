@@ -6,8 +6,8 @@ import type { Changelog } from '@stl-creator/stl-kit'
 export const CHANGELOG: Changelog = [
   {
     version: '1.1.0',
-    date: '2026-12-26',
-    changes: ['New: a paper cutter. A frame with small teeth that perforates your paper to exactly the right size. Choose it under Parts.'],
+    date: '2026-12-27',
+    changes: ['New: an optional paper cutter next to the label. A frame with small teeth that perforates your paper to exactly the right size.'],
   },
   {
     version: '1.0.0',

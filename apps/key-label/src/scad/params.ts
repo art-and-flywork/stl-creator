@@ -1,24 +1,16 @@
 import { clampRange, pickSettings, toScad, type Range } from '@stl-creator/stl-kit'
 import { scadDefaults } from './files'
 
-export type Part = 'both' | 'cutter' | 'all'
-
-export const PART_OPTIONS: { value: Part; label: string }[] = [
-  { value: 'both', label: 'Label' },
-  { value: 'cutter', label: 'Paper cutter' },
-  { value: 'all', label: 'All' },
-]
-
 export interface Params {
-  part: Part
   paper_width: number
   paper_height: number
   slot_thickness: number
   open_back: boolean
   hole_size: number
+  paper_cutter: boolean
 }
 
-const SETTINGS = ['part', 'paper_width', 'paper_height', 'slot_thickness', 'open_back', 'hole_size'] as const
+const SETTINGS = ['paper_width', 'paper_height', 'slot_thickness', 'open_back', 'hole_size', 'paper_cutter'] as const
 
 const scad = scadDefaults()
 
@@ -50,12 +42,12 @@ export function holeRange(paperHeight: number): Range {
 export function clampParams(params: Params): Params {
   const paper_height = clampRange(params.paper_height, RANGES.paper_height)
   return {
-    part: PART_OPTIONS.some((o) => o.value === params.part) ? params.part : DEFAULTS.part,
     paper_width: clampRange(params.paper_width, RANGES.paper_width),
     paper_height,
     slot_thickness: clampRange(params.slot_thickness, RANGES.slot_thickness),
     open_back: params.open_back === true,
     hole_size: clampRange(params.hole_size, holeRange(paper_height)),
+    paper_cutter: params.paper_cutter === true,
   }
 }
 
@@ -78,11 +70,6 @@ export function cutterSize(params: Params): { width: number; height: number; thi
     height: p.paper_height + 2 * CUTTER_RIM,
     thickness: CUTTER_THICKNESS,
   }
-}
-
-/** Download name for the chosen parts. */
-export function fileName(part: Part): string {
-  return { both: 'key-label.stl', cutter: 'key-label-paper-cutter.stl', all: 'key-label-with-paper-cutter.stl' }[part]
 }
 
 /** `-D name=value` overrides for every setting. */

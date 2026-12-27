@@ -1,6 +1,6 @@
 // Key label: a tag for a paper name card, with a hole for a key ring. The paper
 // slides in from the key ring side; a small cap slides in after it and the key
-// ring locks it. A separate paper cutter, a frame with teeth, perforates paper to
+// ring locks it. An optional paper cutter, a frame with teeth, perforates paper to
 // the exact size. All parts print flat without supports. Check edge cases with
 // scripts/check-models.sh. All sizes in mm. The stl-creator app overrides
 // these with -D.
@@ -11,8 +11,10 @@ slot_thickness = 0.4; // room for the thickness of the paper
 open_back = false; // window in the back, to read or push out the paper
 hole_size = 5; // hole for the key ring, across
 
-// "both": label and cap as printed; "cutter": the paper cutter; "all": all three
-// as printed; "closed": label and cap put together
+paper_cutter = true; // print the paper cutter next to the label
+
+// "both": label and cap as printed, with the cutter if wanted; "cutter": only the
+// cutter; "closed": label and cap put together
 part = "both";
 
 back_t = 1; // the back, behind the paper
@@ -160,7 +162,7 @@ module cutter() {
 if (part != "cutter") label();
 if (part == "closed") cap();
 // upside down next to the label, so nothing hangs in the air
-if (part == "both" || part == "all") translate([0, -label_h - part_gap, thickness]) rotate([180, 0, 0]) cap();
+if (part == "both") translate([0, -label_h - part_gap, thickness]) rotate([180, 0, 0]) cap();
 if (part == "cutter") cutter();
-if (part == "all")
+if (part == "both" && paper_cutter)
   translate([(key_end + far_end) / 2, label_h / 2 + part_gap + paper_height / 2 + cutter_rim, 0]) cutter();
