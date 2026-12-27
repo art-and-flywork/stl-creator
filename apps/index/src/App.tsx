@@ -11,7 +11,7 @@ export default function App() {
   return (
     <div className="index">
       <header className="intro">
-        <img className="logo" src={logo} alt="STL Creator" width={742} height={367} />
+        <img className="logo" src={logo} alt="STL Creator" width={784} height={262} />
         <h1>Create 3D-printable STLs on the fly</h1>
         <p>
           Free tools for a vase, a storage box, an ice cube tray, keycaps, a name tag and more. Move a few sliders, download an STL for your
