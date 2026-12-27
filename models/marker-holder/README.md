@@ -12,7 +12,7 @@ A marker holder in two parts:
   least 40% of the depth, and then runs up to the front parallel to the
   lowest row.
 - **Wall plate**: hangs on the [Honeycomb storage wall](https://www.printables.com/model/152592-honeycomb-storage-wall)
-  by RostaP with the four clips of the honeycomb tray
+  by RostaP with the clips of the honeycomb tray
   (`../honeycomb-tray/clip.scad`), and has two tapered dovetail grooves in
   the front, open at the top.
 
@@ -34,10 +34,12 @@ with the clips up. With `part = "both"` they stand side by side, holder on the l
   have room.
 - **Rails**: two, `dt_margin` in from the sides, `dt_depth` out from the
   back; on a narrow holder they merge into one. The grooves have 0.3 mm of
-  play all round and run straight up out of the plate above the rails.
-- **Wall plate**: as wide and tall as the holder, but never smaller than four
-  clips need (72 × 80 mm); `plate_t` (8 mm) thick, for the grooves in front
-  and the clips behind.
+  play all round and are open at the top of the plate.
+- **Wall plate**: exactly as tall as the back of the holder, and as wide as the
+  holder but at least 71 mm, for two clips side by side; `plate_t` (8 mm)
+  thick, for the grooves in front and the clips behind. It has four clips as
+  far apart as fit. Under about 56 mm tall only one row fits, with a clip in
+  every hole across.
 
 | Variable | Meaning |
 | --- | --- |

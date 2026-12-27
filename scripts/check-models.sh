@@ -55,6 +55,8 @@ PIECES=2 $s models/marker-holder/marker-holder.scad -D columns=1 -D rows=1 -D ma
 PIECES=2 $s models/marker-holder/marker-holder.scad -D columns=10 -D rows=8 -D marker_size=30 -D divider=6
 $s models/marker-holder/marker-holder.scad -D 'part="holder"'
 $s models/marker-holder/marker-holder.scad -D 'part="wall"'
+$s models/marker-holder/marker-holder.scad -D 'part="wall"' -D rows=2 -D columns=8
+$s models/marker-holder/marker-holder.scad -D 'part="wall"' -D rows=3
 
 # box and lid side by side, one of them, or the closed box
 f=models/storage-box/storage-box.scad

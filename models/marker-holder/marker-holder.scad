@@ -26,7 +26,7 @@ play = 1; // a cell is this much wider than the marker
 rim = 2.4; // outer walls around the cells, and the top
 floor_t = 2.4; // closed end of the cells
 base = 3; // under the lowest cell
-back_min = 35; // the back is at least this tall (room for the rails)
+back_min = 35; // the back is at least this tall (room for the rails and one row of clips)
 foot_min = 0.4; // flat part of the bottom, at the back: at least this share of the depth
 
 // Diamond lattice in the outer walls, one window per cell, to save filament:
@@ -39,8 +39,7 @@ lattice = 6;
 
 // Tapered dovetail rails on the back of the block, grooves in the plate:
 // narrow at the bottom, wide at the top, so the block wedges itself tight as
-// it slides down. Above the rails the grooves run straight up and out of the
-// top of the plate.
+// it slides down. The grooves are open at the top of the plate.
 dt_neck_bottom = 6; // width at the back of the block, at the bottom
 dt_neck = 12; // width at the back of the block, at the top
 dt_depth = 4; // how far a rail sticks out
@@ -49,12 +48,14 @@ dt_play = 0.3; // gap all round in the groove
 dt_stop = 6; // closed bottom of the groove
 dt_margin = 12; // rail centre to the side of the block, at least
 
-// Wall plate with the honeycomb wall's clip grid: holes 41 mm apart side to
-// side, 47.2 mm up and down. Four clips sit as far apart as the plate allows.
+// Wall plate, exactly as tall as the back of the block. The honeycomb wall
+// has holes at the same height every 41 mm side to side, and every 23.6 mm up
+// and down. Four clips sit as far apart as the plate allows; a plate too low
+// for two rows gets one row, with a clip in every hole across.
 plate_t = 8; // room for the grooves in front and the clips behind
 plate_corner_r = 6;
 clip_pitch_x = 41;
-clip_pitch_z = 47.2;
+clip_pitch_z = 23.6;
 clip_margin_x = 3.5; // clip outline to the side of the plate
 clip_margin_z = 6; // clip outline to the top or bottom of the plate
 part_gap = 10; // between the two parts on the print bed
@@ -97,17 +98,17 @@ foot = max(block_d - lower_front / tan(a), foot_min * block_d);
 bottom_front = (block_d - foot) * tan(a);
 
 back_h = top_back;
-block_h = top_front;
 
 rail_len = back_h - dt_stop;
 rail_x = max(grid_w / 2 - dt_margin - dt_neck / 2, 0);
 
 min_plate_w = clip_width + clip_pitch_x + 2 * clip_margin_x;
-min_plate_h = clip_height + clip_pitch_z + 2 * clip_margin_z;
 plate_w = max(grid_w, min_plate_w);
-plate_h = max(block_h, min_plate_h);
+plate_h = back_h;
 clips_x = clip_pitch_x * floor((plate_w - 2 * clip_margin_x - clip_width) / clip_pitch_x);
 clips_z = clip_pitch_z * floor((plate_h - 2 * clip_margin_z - clip_height) / clip_pitch_z);
+clip_xs = clips_z > 0 ? [-clips_x / 2, clips_x / 2] : [-clips_x / 2:clip_pitch_x:clips_x / 2 + eps];
+clip_zs = clips_z > 0 ? [-clips_z / 2, clips_z / 2] : [0];
 
 if (part == "holder") {
   holder();
@@ -191,7 +192,7 @@ module cells() {
         translate([-cell / 2, -cell, -cell / 2]) cube([cell, cell_depth + cell, cell]);
 }
 
-// Wall plate with four clips on the back and the grooves in the front.
+// Wall plate with the clips on the back and the grooves in the front.
 module wall_plate() {
   difference() {
     rotate([90, 0, 0]) translate([0, 0, -eps])
@@ -202,8 +203,8 @@ module wall_plate() {
         }
     translate([0, -plate_t, 0]) grooves();
   }
-  for (sx = [-1, 1], sz = [-1, 1])
-    translate([sx * clips_x / 2, 0, plate_h / 2 + sz * clips_z / 2]) wall_clip();
+  for (x = clip_xs, z = clip_zs)
+    translate([x, 0, plate_h / 2 + z]) wall_clip();
 }
 
 // Two tapered dovetails from y = 0 toward +y, from dt_stop up to the top of
@@ -218,12 +219,12 @@ module rails(grow, into) {
       }
 }
 
-// The grooves: the rails with play, then straight up out of the plate.
+// The grooves: the rails with play, then on through the top of the plate.
 module grooves() {
   rails(dt_play, 1);
   for (sx = rail_x > 0 ? [-1, 1] : [0])
     translate([sx * rail_x, 0, back_h - eps])
-      linear_extrude(plate_h - back_h + 1) dovetail_section(dt_neck, dt_play, 1);
+      linear_extrude(1) dovetail_section(dt_neck, dt_play, 1);
 }
 
 module dovetail_section(neck, grow, into) {
