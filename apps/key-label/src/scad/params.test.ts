@@ -3,7 +3,7 @@ import { clampParams, cutterSize, DEFAULTS, holeRange, labelSize, toDefines } fr
 
 describe('DEFAULTS', () => {
   it('come from key-label.scad', () => {
-    expect(DEFAULTS).toEqual({ paper_width: 38, paper_height: 18, slot_thickness: 0.4, open_back: false, hole_size: 5, paper_cutter: true })
+    expect(DEFAULTS).toEqual({ paper_width: 38, paper_height: 18, slot_thickness: 0.8, open_back: false, hole_size: 5, paper_cutter: true })
   })
 })
 
@@ -46,11 +46,11 @@ describe('labelSize', () => {
     const size = labelSize(DEFAULTS)
     expect(size.width).toBeCloseTo(52.5)
     expect(size.height).toBeCloseTo(24.5)
-    expect(size.thickness).toBeCloseTo(2.6)
+    expect(size.thickness).toBeCloseTo(3)
   })
 
   it('gets thicker with a thicker slot', () => {
-    expect(labelSize({ ...DEFAULTS, slot_thickness: 1 }).thickness).toBeCloseTo(3.2)
+    expect(labelSize({ ...DEFAULTS, slot_thickness: 1.2 }).thickness).toBeCloseTo(3.4)
   })
 })
 
@@ -59,7 +59,7 @@ describe('toDefines', () => {
     expect(toDefines({ ...DEFAULTS, open_back: true })).toEqual([
       'paper_width=38',
       'paper_height=18',
-      'slot_thickness=0.4',
+      'slot_thickness=0.8',
       'open_back=true',
       'hole_size=5',
       'paper_cutter=true',

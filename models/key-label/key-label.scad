@@ -7,7 +7,7 @@
 
 paper_width = 38; // the paper, left to right
 paper_height = 18; // the paper, bottom to top
-slot_thickness = 0.4; // room for the thickness of the paper
+slot_thickness = 0.8; // room for the thickness of the paper; test printed: 0.4 is hard to slide paper into
 open_back = false; // window in the back, to read or push out the paper
 hole_size = 5; // hole for the key ring, across
 
@@ -20,7 +20,11 @@ part = "both";
 back_t = 1; // the back, behind the paper
 lip = 1.2; // how far the edges lean over the paper and the cap, at 45 degrees
 play = 0.5; // the pocket is this much bigger than the paper
-cap_play = 0.1; // room between the cap and the label, on each side; test printed: 0.25 is loose
+// room between the cap and the label, on each side: from the end that goes in first
+// to the key ring end, so it slides in easily and ends snug. Test printed: 0.25 is
+// loose, 0.1 still a bit
+cap_play = [0.05, 0];
+stop_play = 0.1; // room at the wide end of the cap and around the key ring
 head = 3; // wide end of the cap: stops it flush and keeps it from going in backwards
 overlap = 2; // how far the cap reaches over the paper
 frame = 3; // material around the paper and around the key ring hole
@@ -101,26 +105,33 @@ module label() {
   }
 }
 
+// Thin slice of the cap: the shape of the groove, with `room` on each side.
+module cap_profile(room) {
+  half = pocket_h / 2 - room;
+  rotate([90, 0, 90]) linear_extrude(eps) polygon([
+    [-half, 0], [half, 0], [half, slot_thickness], [half - lip, slot_thickness + lip],
+    [lip - half, slot_thickness + lip], [-half, slot_thickness],
+  ]);
+}
+
 // Closes the groove from the key ring side up to just over the paper, in its
 // place in the label. The key ring goes through both parts and locks it.
 module cap() {
-  half = pocket_h / 2 - cap_play;
   length = overlap - pocket_w / 2 - key_end;
   difference() {
     intersection() {
       body();
       union() {
-        front_end(head - cap_play);
-        translate([key_end, 0, back_t]) rotate([90, 0, 90]) linear_extrude(length)
-          polygon([
-            [-half, 0], [half, 0], [half, slot_thickness], [half - lip, slot_thickness + lip],
-            [lip - half, slot_thickness + lip], [-half, slot_thickness],
-          ]);
+        front_end(head - stop_play);
+        hull() {
+          translate([key_end, 0, back_t]) cap_profile(cap_play[1]);
+          translate([key_end + length - eps, 0, back_t]) cap_profile(cap_play[0]);
+        }
       }
     }
     // room for the end of the paper
     translate([-pocket_w / 2, -pocket_h, 0]) cube([pocket_w, 2 * pocket_h, back_t + slot_thickness]);
-    key_ring_hole(hole_size + 2 * cap_play);
+    key_ring_hole(hole_size + 2 * stop_play);
   }
 }
 

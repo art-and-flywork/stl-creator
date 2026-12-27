@@ -86,7 +86,7 @@ export default function App() {
           label="Slot thickness"
           value={params.slot_thickness}
           range={RANGES.slot_thickness}
-          hint="a bit more than the paper"
+          hint="room to slide the paper in"
           onChange={(v) => set('slot_thickness', v)}
         />
       </Section>

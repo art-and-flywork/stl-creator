@@ -9,8 +9,9 @@ optional part cuts the paper to size.
   lean 1.2 mm over it at 45° on the other three sides.
 - **Cap**: slides into the same groove after the paper, reaches 2 mm over it and
   ends flush with the label. Its wide end stops it there and does not fit into
-  the groove, so the cap cannot go in backwards. It has 0.1 mm of room on each
-  side; 0.25 mm was loose in a test print. The key ring goes through both parts and locks it.
+  the groove, so the cap cannot go in backwards. It is slightly tapered:
+  0.05 mm of room on each side at the end that goes in first, none at the key
+  ring end. In test prints 0.25 mm was loose and 0.1 mm still a bit. The key ring goes through both parts and locks it.
 - **Back**: closed, or with a window that leaves a 2 mm ledge for the paper.
   With an open back either side can be the front.
 - **Paper cutter**: a frame around a window of exactly the paper size, with
@@ -26,7 +27,7 @@ optional part cuts the paper to size.
 | Variable | Meaning |
 | --- | --- |
 | `paper_width`, `paper_height` | the paper (mm) |
-| `slot_thickness` | room for the thickness of the paper (mm); the label gets as much thicker |
+| `slot_thickness` | room for the thickness of the paper (mm), 0.8 by default: 0.4 was too tight to slide paper in; the label gets as much thicker |
 | `open_back` | window in the back |
 | `hole_size` | hole for the key ring, across (mm) |
 | `paper_cutter` | print the paper cutter next to the label |

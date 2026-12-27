@@ -30,15 +30,13 @@ function draw(canvas: HTMLCanvasElement) {
   LINES.forEach((line, i) => pen.fillText(line, 20 + i * 70, i * 165, PIXELS.width - 110))
   pen.restore()
 
-  // a loose arrow with a curl, from under the text down to the cutter
+  // a loose, curved arrow from under the text down to the cutter
   pen.beginPath()
   pen.moveTo(800, 365)
-  pen.bezierCurveTo(790, 480, 620, 510, 605, 430)
-  pen.bezierCurveTo(595, 365, 690, 375, 660, 450)
-  pen.bezierCurveTo(630, 520, 500, 480, 400, 582)
-  pen.moveTo(412, 478)
-  pen.lineTo(398, 584)
-  pen.lineTo(505, 572)
+  pen.bezierCurveTo(770, 490, 580, 540, 400, 575)
+  pen.moveTo(462, 482)
+  pen.lineTo(398, 576)
+  pen.lineTo(500, 590)
   pen.stroke()
 }
 

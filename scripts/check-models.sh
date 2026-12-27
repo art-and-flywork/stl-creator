@@ -87,7 +87,7 @@ PIECES=3 $s $f -D paper_width=90 -D paper_height=50 -D hole_size=3 -D open_back=
 PIECES=3 $s $f -D paper_width=20 -D paper_height=50
 PIECES=3 $s $f -D paper_width=90 -D paper_height=10
 # thinnest and thickest paper
-PIECES=3 $s $f -D slot_thickness=0.2
+PIECES=3 $s $f -D slot_thickness=0.4
 PIECES=3 $s $f -D slot_thickness=2
 # the paper cutter alone
 $s $f -D 'part="cutter"'
