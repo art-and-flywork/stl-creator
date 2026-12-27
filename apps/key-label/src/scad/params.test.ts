@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { clampParams, cutterSize, DEFAULTS, holeRange, labelSize, toDefines } from './params'
+import { clampParams, cutterSize, DEFAULTS, holeRange, labelSize, toDefines, visiblePaper } from './params'
 
 describe('DEFAULTS', () => {
   it('come from key-label.scad', () => {
-    expect(DEFAULTS).toEqual({ paper_width: 38, paper_height: 18, slot_thickness: 0.8, open_back: false, hole_size: 5, paper_cutter: true })
+    expect(DEFAULTS).toEqual({ paper_width: 38, paper_height: 18, slot_thickness: 0.6, open_back: false, hole_size: 5, paper_cutter: true })
   })
 })
 
@@ -46,11 +46,21 @@ describe('labelSize', () => {
     const size = labelSize(DEFAULTS)
     expect(size.width).toBeCloseTo(52.5)
     expect(size.height).toBeCloseTo(24.5)
-    expect(size.thickness).toBeCloseTo(3)
+    expect(size.thickness).toBeCloseTo(3.33)
   })
 
   it('gets thicker with a thicker slot', () => {
-    expect(labelSize({ ...DEFAULTS, slot_thickness: 1.2 }).thickness).toBeCloseTo(3.4)
+    expect(labelSize({ ...DEFAULTS, slot_thickness: 1.2 }).thickness).toBeCloseTo(3.93)
+  })
+})
+
+describe('visiblePaper', () => {
+  it('leaves out what is under the edges and the cap', () => {
+    expect(visiblePaper(DEFAULTS)).toEqual({ width: 32.5, height: 12.5 })
+  })
+
+  it('keeps more of low paper visible', () => {
+    expect(visiblePaper({ ...DEFAULTS, paper_height: 12 }).height).toBeCloseTo(8.5)
   })
 })
 
@@ -59,7 +69,7 @@ describe('toDefines', () => {
     expect(toDefines({ ...DEFAULTS, open_back: true })).toEqual([
       'paper_width=38',
       'paper_height=18',
-      'slot_thickness=0.8',
+      'slot_thickness=0.6',
       'open_back=true',
       'hole_size=5',
       'paper_cutter=true',

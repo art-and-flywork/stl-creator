@@ -13,7 +13,7 @@ import { useMemo } from 'react'
 import { CutterNote } from './CutterNote'
 import { Info } from './Info'
 import { MODEL_FILE } from './scad/files'
-import { cutterSize, holeRange, labelSize, RANGES, toDefines } from './scad/params'
+import { cutterSize, holeRange, labelSize, RANGES, toDefines, visiblePaper } from './scad/params'
 import { settingsStore } from './settings'
 import './App.css'
 
@@ -31,6 +31,7 @@ export default function App() {
 
   const size = labelSize(params)
   const cutter = cutterSize(params)
+  const visible = visiblePaper(params)
   const frameKey = [params.paper_cutter ? WITH_CUTTER : 'label', ...[size.width, size.height].map((mm) => Math.round(mm / 10))].join('-')
 
   const defines = useMemo(() => toDefines(params), [params])
@@ -92,6 +93,9 @@ export default function App() {
           hint="room to slide the paper in"
           onChange={(v) => set('slot_thickness', v)}
         />
+        <p className="size-note">
+          The edges hold the paper on all sides. {visible.width.toFixed(1)} × {visible.height.toFixed(1)} mm stays visible, so keep your text within that.
+        </p>
       </Section>
 
       <Section title="Paper cutter">

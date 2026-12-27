@@ -86,7 +86,7 @@ export function CutterNote({ geometry, cutterHeight }: Props) {
   const x = box.max.x + GAP + (0.5 - TIP.x / PIXELS.width) * WIDTH
   const y = box.max.y - cutterHeight / 2 + (TIP.y / PIXELS.height - 0.5) * HEIGHT
   return (
-    <mesh position={[x, y, 0.05]}>
+    <mesh position={[x, y, 0.05]} renderOrder={1}>
       <planeGeometry args={[WIDTH, HEIGHT]} />
       <meshBasicMaterial map={texture} transparent depthWrite={false} toneMapped={false} />
     </mesh>

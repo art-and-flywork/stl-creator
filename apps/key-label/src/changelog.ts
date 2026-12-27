@@ -9,7 +9,7 @@ export const CHANGELOG: Changelog = [
     date: '2026-12-27',
     changes: [
       'New: an optional paper cutter next to the label. A frame with small teeth that perforates your paper to exactly the right size.',
-      'Twice as much room for the paper, so it slides in more easily.',
+      'The edges reach much further over the paper, so it stays in place better.',
       'The cap fits more tightly.',
     ],
   },

@@ -8,7 +8,8 @@ fields, shared CSS).
   patches or copies the `.scad` files.
 - Keep the settings to the paper size and thickness, the back, the key ring
   hole and the paper cutter. The back and the edges that hold the paper are fixed in the model.
-- The model must print without supports: no overhang beyond 45°, no bridges.
+- The model must print without supports: no bridges, and no
+  overhang flatter than 30° from the bed (the edges over the paper).
 - Label and cap come in one STL. The key ring goes through both and locks the
   cap. The paper cutter (`paper_cutter`) is an optional third part.
 - The handwritten note next to the cutter (`src/CutterNote.tsx`) is only drawn in

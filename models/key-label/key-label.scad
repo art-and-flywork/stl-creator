@@ -7,7 +7,7 @@
 
 paper_width = 38; // the paper, left to right
 paper_height = 18; // the paper, bottom to top
-slot_thickness = 0.8; // room for the thickness of the paper; test printed: 0.4 is hard to slide paper into
+slot_thickness = 0.6; // room for the thickness of the paper, and for some sagging of the edges above it
 open_back = false; // window in the back, to read or push out the paper
 hole_size = 5; // hole for the key ring, across
 
@@ -18,17 +18,20 @@ paper_cutter = true; // print the paper cutter next to the label
 part = "both";
 
 back_t = 1; // the back, behind the paper
-lip = 1.2; // how far the edges lean over the paper and the cap, at 45 degrees
+lip_max = 3; // how far the edges and the cap reach over the paper; test printed: 1.2 is too little
+lip = min(lip_max, paper_height / 6); // less on low paper, so enough of it stays visible
+lip_angle = 30; // of the underside of the edges, from flat; the flattest that prints without supports
+lip_t = lip * tan(lip_angle); // thickness of the edges
 play = 0.5; // the pocket is this much bigger than the paper
 // room between the cap and the label, on each side: from the end that goes in first
 // to the key ring end, so it slides in easily and ends snug. Test printed: 0.25 is
 // loose, 0.1 still a bit
 cap_play = [0.05, 0];
+lip_play = 0.1; // extra room under the edges, sideways: their underside prints a bit rough
 stop_play = 0.1; // room at the wide end of the cap and around the key ring
 head = 3; // wide end of the cap: stops it flush and keeps it from going in backwards
-overlap = 2; // how far the cap reaches over the paper
 frame = 3; // material around the paper and around the key ring hole
-ledge = 2; // what is left of the back around an open window
+ledge = lip; // what is left of the back around an open window
 corner_r = 5; // corners of the label
 bevel = 0.4; // slanted outer edges
 part_gap = 5; // between the parts on the print bed
@@ -49,7 +52,7 @@ assert(hole_size <= paper_height - 5, "the hole leaves too little of the cap");
 pocket_w = paper_width + play;
 pocket_h = paper_height + play;
 label_h = pocket_h + 2 * frame;
-thickness = back_t + slot_thickness + lip;
+thickness = back_t + slot_thickness + lip_t;
 key_end = -(pocket_w / 2 + 2 * frame + hole_size); // outer edge on the key ring side
 far_end = pocket_w / 2 + frame;
 hole_x = key_end + frame + hole_size / 2;
@@ -109,15 +112,15 @@ module label() {
 module cap_profile(room) {
   half = pocket_h / 2 - room;
   rotate([90, 0, 90]) linear_extrude(eps) polygon([
-    [-half, 0], [half, 0], [half, slot_thickness], [half - lip, slot_thickness + lip],
-    [lip - half, slot_thickness + lip], [-half, slot_thickness],
+    [-half, 0], [half, 0], [half, slot_thickness], [half - lip_play, slot_thickness], [half - lip - lip_play, slot_thickness + lip_t],
+    [lip + lip_play - half, slot_thickness + lip_t], [lip_play - half, slot_thickness], [-half, slot_thickness],
   ]);
 }
 
 // Closes the groove from the key ring side up to just over the paper, in its
 // place in the label. The key ring goes through both parts and locks it.
 module cap() {
-  length = overlap - pocket_w / 2 - key_end;
+  length = lip - pocket_w / 2 - key_end;
   difference() {
     intersection() {
       body();

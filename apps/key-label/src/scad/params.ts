@@ -21,7 +21,8 @@ export const DEFAULTS = pickSettings<Params>(scad, SETTINGS)
 const FRAME = scad.frame as number
 const PLAY = scad.play as number
 const BACK = scad.back_t as number
-const LIP = scad.lip as number
+const LIP_MAX = scad.lip_max as number
+const LIP_ANGLE = scad.lip_angle as number
 const CUTTER_RIM = scad.cutter_rim as number
 const CUTTER_THICKNESS = (scad.cutter_t as number) + (scad.tooth_h as number)
 
@@ -51,6 +52,18 @@ export function clampParams(params: Params): Params {
   }
 }
 
+/** How far the edges reach over the paper in mm, as in the model. */
+function lipReach(paperHeight: number): number {
+  return Math.min(LIP_MAX, paperHeight / 6)
+}
+
+/** The part of the paper that stays visible in mm. */
+export function visiblePaper(params: Params): { width: number; height: number } {
+  const p = clampParams(params)
+  const covered = 2 * lipReach(p.paper_height) - PLAY
+  return { width: p.paper_width - covered, height: p.paper_height - covered }
+}
+
 /** Outside of the label with its cap in mm. */
 export function labelSize(params: Params): { width: number; height: number; thickness: number } {
   const p = clampParams(params)
@@ -58,7 +71,7 @@ export function labelSize(params: Params): { width: number; height: number; thic
     // frame at both ends and between the paper and the key ring hole
     width: p.paper_width + PLAY + p.hole_size + 3 * FRAME,
     height: p.paper_height + PLAY + 2 * FRAME,
-    thickness: BACK + p.slot_thickness + LIP,
+    thickness: BACK + p.slot_thickness + lipReach(p.paper_height) * Math.tan((LIP_ANGLE * Math.PI) / 180),
   }
 }
 

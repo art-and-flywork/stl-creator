@@ -6,13 +6,14 @@ optional part cuts the paper to size.
 
 - **Paper sizes** are those of the paper you cut; the pocket is 0.5 mm bigger.
 - **Holding the paper**: it slides in from the key ring side, under edges that
-  lean 1.2 mm over it at 45° on the other three sides.
-- **Cap**: slides into the same groove after the paper, reaches 2 mm over it and
+  reach 3 mm over it on the other three sides, less on paper lower than 18 mm
+  (a sixth of its height). Their underside slopes at 30° from flat.
+- **Cap**: slides into the same groove after the paper, reaches as far over it and
   ends flush with the label. Its wide end stops it there and does not fit into
   the groove, so the cap cannot go in backwards. It is slightly tapered:
   0.05 mm of room on each side at the end that goes in first, none at the key
   ring end. In test prints 0.25 mm was loose and 0.1 mm still a bit. The key ring goes through both parts and locks it.
-- **Back**: closed, or with a window that leaves a 2 mm ledge for the paper.
+- **Back**: closed, or with a window that leaves a ledge as wide as the edges in front for the paper.
   With an open back either side can be the front.
 - **Paper cutter**: a frame around a window of exactly the paper size, with
   1.4 mm teeth about every 2 mm along the window and one in every corner. Lay the
@@ -21,13 +22,13 @@ optional part cuts the paper to size.
   and the window that face the paper are straight up, so a knife can follow the
   window too. The tips are 0.45 mm wide, one line of a 0.4 mm nozzle. Not test
   printed yet.
-- **Printing**: no supports; nothing overhangs beyond 45° and there are no
-  bridges.
+- **Printing**: no supports; nothing overhangs flatter than 30° from the bed
+  and there are no bridges. The 30° edges are not test printed yet.
 
 | Variable | Meaning |
 | --- | --- |
 | `paper_width`, `paper_height` | the paper (mm) |
-| `slot_thickness` | room for the thickness of the paper (mm), 0.8 by default: 0.4 was too tight to slide paper in; the label gets as much thicker |
+| `slot_thickness` | room for the thickness of the paper (mm), 0.6 by default; the label gets as much thicker |
 | `open_back` | window in the back |
 | `hole_size` | hole for the key ring, across (mm) |
 | `paper_cutter` | print the paper cutter next to the label |
