@@ -27,7 +27,7 @@ export default function App() {
     <CreatorPage
       creator="chair-leg-cap"
       title="Chair leg cap"
-      intro="A soft cap that slides over a chair leg and saves your floor from scratches. For straight and leaning legs. Print it in TPU, without supports."
+      intro="A soft cap that slides over a chair leg and saves your floor from scratches. For straight and leaning legs. Download the STL and print it in TPU, without supports."
       noun="cap"
       shareTitle="My chair leg cap"
       shareUrl={() => settingsStore.shareUrl(settings.current)}

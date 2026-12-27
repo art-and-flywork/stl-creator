@@ -95,7 +95,7 @@ export function InfoSheet({ open, onClose, title, lead, sections, titleBlock, ch
               <p className="lead">{lead}</p>
               {sections.map((s) => (
                 <section key={s.id} id={s.id}>
-                  <h2>{s.title}</h2>
+                  <h3>{s.title}</h3>
                   {s.body}
                 </section>
               ))}
@@ -109,7 +109,7 @@ export function InfoSheet({ open, onClose, title, lead, sections, titleBlock, ch
               <button type="button" className="link back-to-about" onClick={() => show('about')}>
                 <span aria-hidden="true">← </span>Back to about
               </button>
-              <h2>Version history</h2>
+              <h3>Version history</h3>
               <History changelog={changelog} />
             </article>
           )}
@@ -153,9 +153,9 @@ function History({ changelog }: { changelog: Changelog }) {
     <ol className="changelog">
       {changelog.map((release) => (
         <li key={release.version}>
-          <h3>
+          <h4>
             {release.version} <time dateTime={release.date}>{formatReleaseDate(release.date)}</time>
-          </h3>
+          </h4>
           <ul>
             {release.changes.map((change) => (
               <li key={change}>{change}</li>

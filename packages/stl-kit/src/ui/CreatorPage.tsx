@@ -1,4 +1,6 @@
 import { useState, type ComponentType, type ReactNode } from 'react'
+import { indexUrl } from '../catalog/catalog'
+import { Logo } from '../catalog/Logo'
 import { MadeBy } from '../catalog/MadeBy'
 import { MoreCreators } from '../catalog/MoreCreators'
 import { SharedNotice, StageActions, type StageActionsProps } from './StageParts'
@@ -42,7 +44,12 @@ export function CreatorPage({
     <div className="app">
       <aside className="panel">
         <header className="panel-head">
-          <MoreCreators />
+          <div className="site-links">
+            <a className="home" href={indexUrl()}>
+              <Logo alt="STL Creator home" />
+            </a>
+            <MoreCreators />
+          </div>
           <h1>{title}</h1>
           <p>
             {intro}{' '}

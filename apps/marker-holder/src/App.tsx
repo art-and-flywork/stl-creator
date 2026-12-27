@@ -38,7 +38,7 @@ export default function App() {
     <CreatorPage
       creator="marker-holder"
       title="Angled marker holder"
-      intro="A block that holds your markers at an angle, on the table or on the honeycomb storage wall. Set how many markers and the angle, then download and print."
+      intro="A block that holds your markers at an angle, on the table or on the honeycomb storage wall. Set how many markers and the angle, then download the STL."
       noun="marker holder"
       shareNoun="holder"
       shareTitle="My marker holder"

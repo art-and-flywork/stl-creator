@@ -52,7 +52,7 @@ export default function App() {
     <CreatorPage
       creator="key-label"
       title="Key tag for paper"
-      intro="A key tag with a paper name card that slides in, and a small cap that closes it. Change the text whenever you like. Prints without supports."
+      intro="A key tag with a paper name card that slides in, and a small cap that closes it. Change the text whenever you like. Download the STL and print it without supports."
       noun="tag"
       shareTitle="My key tag"
       shareUrl={() => settingsStore.shareUrl(settings.current)}

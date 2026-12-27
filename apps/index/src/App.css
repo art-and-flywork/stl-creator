@@ -19,28 +19,24 @@
   border-right: 1px solid var(--line);
 }
 
-.logo {
-  align-self: flex-start;
-  width: 188px;
-  height: auto;
-  margin-bottom: 32px;
+/* the logo is the page's heading; its alt text says what the site is */
+.intro h1 {
+  margin: 0 0 28px;
+  line-height: 0;
 }
 
-.intro h1 {
-  margin: 0 0 10px;
+.intro .logo {
+  width: 188px;
+  height: auto;
   color: var(--heading);
-  font-family: var(--serif);
-  font-variant-numeric: lining-nums;
-  font-size: 38px;
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  font: 700 21px/1.2 var(--serif); /* the alt text, when the logo doesn't load */
 }
 
 .intro > p {
   margin: 0 0 28px;
   max-width: 34ch;
   color: var(--muted);
+  font-size: 18px; /* the same step as the lead in the info sheets */
 }
 
 .search label {
@@ -158,6 +154,7 @@
 }
 
 .tile .name {
+  margin: 0;
   padding: 0 6px;
   color: var(--heading);
   font-family: var(--serif);
@@ -208,13 +205,12 @@
     border-bottom: 1px solid var(--line);
   }
 
-  .logo {
-    width: 176px;
-    margin-bottom: 24px;
+  .intro h1 {
+    margin-bottom: 20px;
   }
 
-  .intro h1 {
-    font-size: 32px;
+  .intro .logo {
+    width: 176px;
   }
 
   .made-by {

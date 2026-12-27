@@ -38,7 +38,7 @@ export function SheetDialog({ open, onClose, title, size = 'large', onOpen, chil
     >
       <div className="sheet">
         <header className="sheet-head">
-          <h1 id={titleId}>{title}</h1>
+          <h2 id={titleId}>{title}</h2>
           <button type="button" className="close" onClick={onClose} aria-label="Close">
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M3 3l10 10M13 3L3 13" />

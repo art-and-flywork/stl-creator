@@ -27,7 +27,9 @@ const entry: Plugin = {
 /** Fills the empty root element of a page with the app's markup. */
 export function fillRoot(html: string, markup: string): string {
   if (!html.includes(ROOT)) throw new Error(`index.html has no ${ROOT} to prerender into`)
-  if (!markup.includes('<h1')) throw new Error('The prerendered page has no h1; did the app fail to render?')
+  const headings = markup.match(/<h1[\s>]/g)?.length ?? 0
+  if (headings === 0) throw new Error('The prerendered page has no h1; did the app fail to render?')
+  if (headings > 1) throw new Error(`The prerendered page has ${headings} h1s; keep one per page`)
   // a function, so that $ in the texts is left alone
   return html.replace(ROOT, () => `<div id="root">${markup}</div>`)
 }
