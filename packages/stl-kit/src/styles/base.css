@@ -39,6 +39,15 @@ select {
   color: inherit;
 }
 
+/* Drop the browser's own button look, on iOS most of all: rounded, tinted and
+   with its own padding. Each button's class adds back what it needs. */
+button {
+  margin: 0;
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;

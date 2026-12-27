@@ -15,13 +15,14 @@
   display: flex;
   flex-direction: column;
   height: 100vh;
-  padding: 32px 24px 24px;
+  padding: 40px 24px 24px; /* the top matches .mat, so the logo lines up with the tiles */
+  overflow-y: auto; /* on a low screen the panel scrolls by itself */
   border-right: 1px solid var(--line);
 }
 
 /* the logo is the page's heading; its alt text says what the site is */
 .intro h1 {
-  margin: 0 0 28px;
+  margin: -1px 0 28px; /* the drawing starts 1px below the top of the svg */
   line-height: 0;
 }
 
@@ -34,7 +35,6 @@
 
 .intro > p {
   margin: 0 0 28px;
-  max-width: 34ch;
   color: var(--muted);
   font-size: 18px; /* the same step as the lead in the info sheets */
 }
@@ -67,6 +67,57 @@
   font-size: 14px;
 }
 
+/* the invitation to tip, right after the search */
+.support-invite {
+  margin: 28px 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.support-invite p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 18px; /* the same size as the intro */
+}
+
+.coffee {
+  padding: 11px 20px;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  background: var(--paper);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    transform 150ms ease;
+}
+
+/* only with a real pointer: on a touch screen the hover look would stick after a tap */
+@media (hover: hover) {
+  .coffee:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+.coffee:active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .coffee:hover {
+      transform: scale(1.02);
+    }
+  }
+
+  .coffee:active {
+    transform: scale(0.98);
+  }
+}
 
 /* the kit's maker credit, pushed to the bottom of the panel */
 .made-by {
@@ -81,13 +132,6 @@
   color: var(--ink);
   font-weight: 600;
   text-underline-offset: 3px;
-}
-
-.made-by .support {
-  display: inline-block;
-  margin-left: 12px;
-  color: var(--muted);
-  font-weight: 400;
 }
 
 /* ---------- cutting mat ---------- */
@@ -121,7 +165,9 @@
 /* A creator as a printed plastic tile, pressed down like the keycap buttons. */
 .tile {
   display: grid;
+  align-content: start;
   gap: 4px;
+  height: 100%; /* as tall as the tallest tile in its row */
   padding: 10px 10px 16px;
   border: 1px solid #d8d0bf;
   border-bottom-width: 6px;
@@ -200,6 +246,7 @@
   .intro {
     position: static;
     height: auto;
+    overflow-y: visible;
     padding: 24px 16px;
     border-right: 0;
     border-bottom: 1px solid var(--line);
@@ -213,8 +260,9 @@
     width: 176px;
   }
 
-  .made-by {
-    margin-top: 20px;
+  .support-invite {
+    margin: 24px 0;
+    padding-top: 20px;
   }
 
   .mat {
