@@ -30,8 +30,8 @@ const FAQ = [
     a: 'Measure the thickest part of the end that goes in, without the cap: the diameter of a round marker, or the side of a square one. Each cell is 1 mm wider than that. If your caps are wider than the markers, make the dividers thicker so the caps don’t bump.',
   },
   {
-    q: 'Why does the wall plate stick out above a small holder?',
-    a: 'The four clips need a plate of at least 72 × 80 mm. A smaller holder still hangs on it; the plate is just a bit bigger.',
+    q: 'Why is the wall plate wider than my holder?',
+    a: 'Two clips side by side need a plate of at least 71 mm wide. A narrower holder still hangs on it. The plate is always as tall as the back of the holder.',
   },
   ...COMMON_FAQ,
 ]
