@@ -35,8 +35,8 @@ with the clips up. With `part = "both"` they stand side by side, holder on the l
 - **Rails**: two, `dt_margin` in from the sides, `dt_depth` out from the
   back; on a narrow holder they merge into one. The grooves have 0.3 mm of
   play all round and are open at the top of the plate.
-- **Wall plate**: exactly as tall as the back of the holder, and as wide as the
-  holder but at least 71 mm, for two clips side by side; `plate_t` (8 mm)
+- **Wall plate**: exactly as tall as the back of the holder, with the same
+  square corners, and as wide as the holder but at least 71 mm, for two clips side by side; `plate_t` (8 mm)
   thick, for the grooves in front and the clips behind. It has four clips as
   far apart as fit. Under about 56 mm tall only one row fits, with a clip in
   every hole across.

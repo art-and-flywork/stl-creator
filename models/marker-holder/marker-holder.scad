@@ -48,12 +48,12 @@ dt_play = 0.3; // gap all round in the groove
 dt_stop = 6; // closed bottom of the groove
 dt_margin = 12; // rail centre to the side of the block, at least
 
-// Wall plate, exactly as tall as the back of the block. The honeycomb wall
+// Wall plate, exactly as tall as the back of the block and with the same
+// square corners. The honeycomb wall
 // has holes at the same height every 41 mm side to side, and every 23.6 mm up
 // and down. Four clips sit as far apart as the plate allows; a plate too low
 // for two rows gets one row, with a clip in every hole across.
 plate_t = 8; // room for the grooves in front and the clips behind
-plate_corner_r = 6;
 clip_pitch_x = 41;
 clip_pitch_z = 23.6;
 clip_margin_x = 3.5; // clip outline to the side of the plate
@@ -197,10 +197,7 @@ module wall_plate() {
   difference() {
     rotate([90, 0, 0]) translate([0, 0, -eps])
       linear_extrude(plate_t + eps)
-        hull() {
-          translate([-plate_w / 2, 0]) square([plate_w, plate_h - plate_corner_r]);
-          for (sx = [-1, 1]) translate([sx * (plate_w / 2 - plate_corner_r), plate_h - plate_corner_r]) circle(plate_corner_r);
-        }
+        translate([-plate_w / 2, 0]) square([plate_w, plate_h]);
     translate([0, -plate_t, 0]) grooves();
   }
   for (x = clip_xs, z = clip_zs)

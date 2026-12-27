@@ -9,6 +9,7 @@ export const CHANGELOG: Changelog = [
     date: '2026-12-27',
     changes: [
       'The wall plate is now exactly as tall as the back of the holder, so it no longer sticks out above it. On a low holder the plate has one row of clips instead of two.',
+      'The top corners of the wall plate are now square, like the holder.',
     ],
   },
   {
