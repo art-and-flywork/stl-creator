@@ -5,6 +5,14 @@ import type { Changelog } from '@stl-creator/stl-kit'
 // version: patch for fixes, minor for new settings, major for a new design.
 export const CHANGELOG: Changelog = [
   {
+    version: '1.1.0',
+    date: '2026-12-27',
+    changes: [
+      'Stronger tray: the rim now sticks out 5 mm all around, with a sloped underside that prints without supports.',
+      'The whole tray is 10 mm wider and longer. The ice cubes stay the same size.',
+    ],
+  },
+  {
     version: '1.0.1',
     date: '2026-12-25',
     changes: ['The note after a download now names the license.'],

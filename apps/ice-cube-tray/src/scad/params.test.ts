@@ -14,6 +14,8 @@ describe('countRange', () => {
 
   it('allows fewer big ones, so the tray fits the printer', () => {
     expect(countRange(60).max).toBe(6)
+    // 10 of these are 413 mm without the rim, 423 mm with it
+    expect(countRange(40).max).toBe(9)
   })
 })
 
@@ -35,8 +37,8 @@ describe('clampParams', () => {
 describe('traySize', () => {
   it('counts the walls, the floor and the rim', () => {
     const size = traySize(DEFAULTS)
-    expect(size.width).toBeCloseTo(157.2)
-    expect(size.length).toBeCloseTo(94.8)
+    expect(size.width).toBeCloseTo(167.2)
+    expect(size.length).toBeCloseTo(104.8)
     expect(size.height).toBeCloseTo(29.2)
   })
 
