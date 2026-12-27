@@ -77,24 +77,24 @@
 
 .support-invite p {
   margin: 0 0 14px;
-  max-width: 38ch;
+  max-width: 34ch;
   color: var(--muted);
+  font-size: 18px; /* the same size as the intro */
+  text-wrap: balance; /* no single word on the last line */
 }
 
 .coffee {
   padding: 11px 20px;
-  border: 1px solid var(--mat);
-  border-radius: 0;
-  background: var(--mat);
-  color: var(--paper);
+  border: 1px solid var(--ink);
+  background: var(--paper);
   font-size: 18px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .coffee:hover {
-  border-color: var(--mat-deep);
-  background: var(--mat-deep);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 /* the kit's maker credit, pushed to the bottom of the panel */
