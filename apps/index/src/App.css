@@ -35,7 +35,6 @@
 
 .intro > p {
   margin: 0 0 28px;
-  max-width: 34ch;
   color: var(--muted);
   font-size: 18px; /* the same step as the lead in the info sheets */
 }
@@ -77,10 +76,8 @@
 
 .support-invite p {
   margin: 0 0 14px;
-  max-width: 34ch;
   color: var(--muted);
   font-size: 18px; /* the same size as the intro */
-  text-wrap: balance; /* no single word on the last line */
 }
 
 .coffee {
