@@ -1,17 +1,17 @@
-import '@fontsource/permanent-marker/latin-400.css'
+import '@fontsource/nothing-you-could-do/latin-400.css'
 import { useThree } from '@react-three/fiber'
 import { useEffect, useMemo } from 'react'
 import { CanvasTexture, SRGBColorSpace, type BufferGeometry } from 'three'
 
 const LINES = ['optional', 'paper', 'cutter']
 const INK = '#f1ece1'
-const FONT = '150px "Permanent Marker"'
+const FONT = '185px "Nothing You Could Do"'
 
 // the drawing, in pixels, and how big it lies on the mat, in mm: stretched away
 // from the viewer, because the camera looks at the mat from a low angle
-const PIXELS = { width: 860, height: 800 }
+const PIXELS = { width: 860, height: 850 }
 const WIDTH = 40
-const HEIGHT = 49
+const HEIGHT = 52
 /** The tip of the arrow in the drawing. */
 const TIP = { x: 24, y: 130 }
 /** From the side of the cutter to the tip of the arrow (mm). */
@@ -22,17 +22,22 @@ function draw(canvas: HTMLCanvasElement) {
   if (!pen) return
   pen.clearRect(0, 0, canvas.width, canvas.height)
   pen.fillStyle = pen.strokeStyle = INK
-  pen.lineWidth = 16
   pen.lineCap = pen.lineJoin = 'round'
   pen.font = FONT
 
   pen.save()
-  pen.translate(190, 420)
+  pen.translate(150, 430)
   pen.rotate(-0.03)
-  LINES.forEach((line, i) => pen.fillText(line, i * 25, i * 165))
+  LINES.forEach((line, i) => {
+    pen.fillText(line, i * 25, i * 175)
+    // the pen of the font is very fine; a thin outline keeps it readable from a distance
+    pen.lineWidth = 3
+    pen.strokeText(line, i * 25, i * 175)
+  })
   pen.restore()
 
   // a loose, curved arrow from above the text to the side of the cutter
+  pen.lineWidth = 8
   pen.beginPath()
   pen.moveTo(400, 270)
   pen.bezierCurveTo(370, 160, 220, 125, TIP.x, TIP.y)
@@ -49,7 +54,7 @@ interface Props {
 }
 
 /**
- * A note in marker pen on the cutting mat, with an arrow to the right side of the
+ * A note in pen on the cutting mat, with an arrow to the right side of the
  * paper cutter: the widest part, at the back of the model. Only in the 3D view,
  * never in the STL.
  */

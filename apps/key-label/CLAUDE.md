@@ -6,8 +6,11 @@ fields, shared CSS).
 
 - Model changes go in `models/key-label/` as their own change; the app never
   patches or copies the `.scad` files.
-- Keep the settings to the paper size and thickness, the back, the key ring
-  hole and the paper cutter. The back and the edges that hold the paper are fixed in the model.
+- Keep the settings to the paper, the tag (border, thickness, fit of the cap,
+  open back, key ring hole) and the paper cutter. The edges that hold the paper
+  are fixed in the model.
+- The panel says length and width; the model and share links keep `paper_width`
+  and `paper_height` for them, so old links still work.
 - The model must print without supports: no bridges, and no
   overhang flatter than 30° from the bed (the edges over the paper).
 - Label and cap come in one STL. The key ring goes through both and locks the

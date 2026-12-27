@@ -44,8 +44,8 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
               </li>
               <li>
                 <strong>Layers.</strong> Use layers of 0.12 mm and good cooling, so the sloping edges over the paper come out clean and the cap
-                slides in. It fits tightly on purpose, most of all at the end. If it does not go in, scrape the edges
-                of its first layer with a knife.
+                slides in. It fits tightly on purpose, most of all at the end. If it is too tight or too loose, change the slide
+                tolerance a little.
               </li>
               <li>
                 <strong>Paper cutter.</strong> Print it as exported, teeth up, with layers of 0.2 mm or thinner and a
@@ -56,7 +56,7 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
                 <strong>Material.</strong> PLA works. PETG is tougher on a busy key ring and in a hot car.
               </li>
               <li>
-                <strong>Paper.</strong> The standard slot of 0.4 mm fits printer paper and thin card. Make it thicker for
+                <strong>Paper.</strong> The standard paper thickness of 0.4 mm fits printer paper and thin card. Make it thicker for
                 thick card or laminated paper. Cut the paper straight, so it does not jam.
               </li>
             </ul>
@@ -70,8 +70,8 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
           body: (
             <p>
               The handwritten note in the 3D view is set in{' '}
-              <a href="https://fonts.google.com/specimen/Permanent+Marker">Permanent Marker</a> by Font Diner (Apache
-              License 2.0).
+              <a href="https://fonts.google.com/specimen/Nothing+You+Could+Do">Nothing You Could Do</a> by Kimberly
+              Geswein (SIL Open Font License 1.1).
             </p>
           ),
         },

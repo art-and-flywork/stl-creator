@@ -5,11 +5,16 @@
 // scripts/check-models.sh. All sizes in mm. The stl-creator app overrides
 // these with -D.
 
-paper_width = 38; // the paper, left to right
-paper_height = 18; // the paper, bottom to top
+paper_width = 38; // the paper, left to right: its length in the app
+paper_height = 18; // the paper, bottom to top: its width in the app
 slot_thickness = 0.4; // room for the thickness of the paper
 open_back = false; // window in the back, to read or push out the paper
 hole_size = 5; // hole for the key ring, across
+frame = 3; // border around the paper and around the key ring hole
+tag_thickness = 3.2; // the whole tag; what the paper and the edges do not need goes into the back
+// room between the cap and the label, on each side, at the end that goes in first.
+// Test printed with the same room all along: 0.25 is loose, 0.1 still a bit
+slide_tolerance = 0.05;
 
 paper_cutter = true; // print the paper cutter next to the label
 
@@ -17,20 +22,18 @@ paper_cutter = true; // print the paper cutter next to the label
 // cutter; "closed": label and cap put together
 part = "both";
 
-back_t = 1; // the back, behind the paper
+back_min = 1; // thinnest back, behind the paper
 lip_max = 3; // how far the edges and the cap reach over the paper; test printed: 1.2 is too little
 lip = min(lip_max, paper_height / 6); // less on low paper, so enough of it stays visible
 lip_angle = 30; // of the underside of the edges, from flat; the flattest that prints without supports
 lip_t = lip * tan(lip_angle); // thickness of the edges
+back_t = max(back_min, tag_thickness - slot_thickness - lip_t);
 play = 0.5; // the pocket is this much bigger than the paper
-// room between the cap and the label, on each side: from the end that goes in first
-// to the key ring end, so it slides in easily and ends snug. Test printed: 0.25 is
-// loose, 0.1 still a bit
-cap_play = [0.05, 0];
+cap_taper = 0.05; // the cap gets this much tighter towards the key ring end, so it ends snug
+cap_play = [slide_tolerance, max(0, slide_tolerance - cap_taper)];
 lip_play = 0.1; // extra room under the edges, sideways: their underside prints a bit rough
 stop_play = 0.1; // room at the wide end of the cap and around the key ring
 head = 3; // wide end of the cap: stops it flush and keeps it from going in backwards
-frame = 3; // material around the paper and around the key ring hole
 ledge = lip; // what is left of the back around an open window
 corner_r = 5; // corners of the label
 bevel = 0.4; // slanted outer edges

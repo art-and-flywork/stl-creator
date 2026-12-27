@@ -13,7 +13,7 @@ import { useMemo } from 'react'
 import { CutterNote } from './CutterNote'
 import { Info } from './Info'
 import { MODEL_FILE } from './scad/files'
-import { cutterSize, holeRange, labelSize, RANGES, toDefines, visiblePaper } from './scad/params'
+import { cutterSize, holeRange, labelSize, RANGES, thicknessRange, toDefines, visiblePaper } from './scad/params'
 import { settingsStore } from './settings'
 import './App.css'
 
@@ -73,28 +73,63 @@ export default function App() {
     >
       <Section title="Paper">
         <Slider
-          label="Width"
+          label="Length"
           value={params.paper_width}
           range={RANGES.paper_width}
           hint="the paper card itself"
           onChange={(v) => set('paper_width', v)}
         />
         <Slider
-          label="Height"
+          label="Width"
           value={params.paper_height}
           range={RANGES.paper_height}
           hint="the paper card itself"
           onChange={(v) => set('paper_height', v)}
         />
         <Slider
-          label="Slot thickness"
+          label="Paper thickness"
           value={params.slot_thickness}
           range={RANGES.slot_thickness}
-          hint="a bit more than the paper"
+          hint="with a bit of room"
           onChange={(v) => set('slot_thickness', v)}
         />
         <p className="size-note">
           The edges hold the paper on all sides. {visible.width.toFixed(1)} × {visible.height.toFixed(1)} mm stays visible, so keep your text within that.
+        </p>
+      </Section>
+
+      <Section title="Tag">
+        <Slider
+          label="Border width"
+          value={params.frame}
+          range={RANGES.frame}
+          hint="around the paper and the hole"
+          onChange={(v) => set('frame', v)}
+        />
+        <Slider
+          label="Tag thickness"
+          value={params.tag_thickness}
+          range={thicknessRange(params.paper_height, params.slot_thickness)}
+          hint="the whole tag"
+          onChange={(v) => set('tag_thickness', v)}
+        />
+        <Slider
+          label="Slide tolerance"
+          value={params.slide_tolerance}
+          range={RANGES.slide_tolerance}
+          hint="0 is tightest, higher is looser"
+          onChange={(v) => set('slide_tolerance', v)}
+        />
+        <Toggle label="Open back" checked={params.open_back} onChange={(v) => set('open_back', v)} />
+        <Slider
+          label="Key ring hole"
+          value={params.hole_size}
+          range={holeRange(params.paper_height)}
+          hint="across"
+          onChange={(v) => set('hole_size', v)}
+        />
+        <p className="size-note">
+          Two parts: the tag and a small cap that slides in. Together they are {size.width.toFixed(0)} × {size.height.toFixed(0)} × {size.thickness.toFixed(1)} mm.
         </p>
       </Section>
 
@@ -110,20 +145,6 @@ export default function App() {
             It prints next to the label, {cutter.width.toFixed(0)} × {cutter.height.toFixed(0)} × {cutter.thickness.toFixed(1)} mm.
           </p>
         )}
-      </Section>
-
-      <Section title="Label">
-        <Toggle label="Open back" checked={params.open_back} onChange={(v) => set('open_back', v)} />
-        <Slider
-          label="Key ring hole"
-          value={params.hole_size}
-          range={holeRange(params.paper_height)}
-          hint="across"
-          onChange={(v) => set('hole_size', v)}
-        />
-        <p className="size-note">
-          Two parts: the label and a small cap. Together they are {size.width.toFixed(0)} × {size.height.toFixed(0)} × {size.thickness.toFixed(1)} mm.
-        </p>
       </Section>
     </CreatorPage>
   )

@@ -362,7 +362,7 @@ importers:
 
   apps/key-label:
     dependencies:
-      '@fontsource/permanent-marker':
+      '@fontsource/nothing-you-could-do':
         specifier: ^6.0.0
         version: 6.0.0
       '@react-three/drei':
@@ -888,8 +888,8 @@ packages:
   '@dimforge/rapier3d-compat@0.12.0':
     resolution: {integrity: sha512-uekIGetywIgopfD97oDL5PfeezkFpNhwlzlaEYNOA0N6ghdsOvh/HYjSMek5Q2O1PYvRSDFcqFVJl4r4ZBwOow==}
 
-  '@fontsource/permanent-marker@6.0.0':
-    resolution: {integrity: sha512-2meK1nC2V1ibe1adZoaxQMtqJkQbJ/QdUjUEyq+l2vRwbm7jKfNUWmhqfjuiWgS0JPsiqZ7lZvdHG0aQPwQdFQ==}
+  '@fontsource/nothing-you-could-do@6.0.0':
+    resolution: {integrity: sha512-jhzHGUSiJJLAJETtSDG7VotI3DI8wZum22rqSxtZghjqYAH/pbNLamj4WKzbI2jsSPbqActNgwjvFLhSLjtK5w==}
 
   '@jridgewell/resolve-uri@3.1.2':
     resolution: {integrity: sha512-bRISgCIjP20/tbWSPWMEi54QVPRZExkuD9lJL+UIxUKtwVJA8wW1Trb1jMs1RFXo1CBTNZ/5hpC9QvmKWdopKw==}
@@ -2044,7 +2044,7 @@ snapshots:
 
   '@dimforge/rapier3d-compat@0.12.0': {}
 
-  '@fontsource/permanent-marker@6.0.0': {}
+  '@fontsource/nothing-you-could-do@6.0.0': {}
 
   '@jridgewell/resolve-uri@3.1.2': {}
 

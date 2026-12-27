@@ -10,7 +10,8 @@ export const CHANGELOG: Changelog = [
     changes: [
       'New: an optional paper cutter next to the label. A frame with small teeth that perforates your paper to exactly the right size.',
       'The edges reach much further over the paper, so it stays in place better.',
-      'The cap fits more tightly.',
+      'The cap fits more tightly, and you can set how tight.',
+      'New: border width and tag thickness.',
     ],
   },
   {

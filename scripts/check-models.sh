@@ -89,6 +89,9 @@ PIECES=3 $s $f -D paper_width=90 -D paper_height=10
 # thinnest and thickest paper
 PIECES=3 $s $f -D slot_thickness=0.2
 PIECES=3 $s $f -D slot_thickness=2
+# thinnest and widest border, thickest tag, tightest and loosest cap
+PIECES=3 $s $f -D frame=2 -D slide_tolerance=0
+PIECES=3 $s $f -D frame=8 -D tag_thickness=8 -D slide_tolerance=0.6
 # the paper cutter alone
 $s $f -D 'part="cutter"'
 $s $f -D 'part="cutter"' -D paper_width=20 -D paper_height=10 -D hole_size=5
