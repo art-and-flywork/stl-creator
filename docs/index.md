@@ -10,6 +10,7 @@
 - [Storage box with lid](storage-box.md) — drawer box with a lid and a text cut into it
 - [Ice cube tray](ice-cube-tray.md) — tray by ice cube size, columns and rows
 - [Key tag](key-label.md) — tag for a paper name card, with a closed or open back
+- [Key tag with text](key-tag.md) — printed tag with raised text and edge, for one filament change
 - [Chair leg cap](chair-leg-cap.md) — soft TPU cap for straight and leaning chair legs
 - [SEO](seo.md) — titles, descriptions, Open Graph, sitemap per URL
 

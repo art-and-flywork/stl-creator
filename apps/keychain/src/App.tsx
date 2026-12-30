@@ -45,7 +45,7 @@ export default function App() {
     <CreatorPage
       creator="keychain"
       title="Name keychain"
-      intro="Turn a name into a 3D-printable keychain tag. Pick a Google font, size and hole, then download the STL."
+      intro="Turn a name into a 3D-printable keychain tag. Pick a font, size and hole, then download the STL."
       noun="keychain"
       shareTitle="My keychain"
       shareUrl={() => settingsStore.shareUrl(settings.current)}

@@ -5,6 +5,11 @@ import type { Changelog } from '@stl-creator/stl-kit'
 // version: patch for fixes, minor for new settings, major for a new design.
 export const CHANGELOG: Changelog = [
   {
+    version: '1.1.0',
+    date: '2026-12-30',
+    changes: ['A new font list: 30 fonts that print well, each shown in its own letters. Fonts you chose before keep working.'],
+  },
+  {
     version: '1.0.5',
     date: '2026-12-27',
     changes: ['The logo is now at the top and takes you back to all models.'],
