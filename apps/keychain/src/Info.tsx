@@ -4,7 +4,7 @@ import { CHANGELOG } from './changelog'
 const FAQ = [
   {
     q: 'Which fonts can I use?',
-    a: 'Every Google Font. Bold, rounded fonts work best; thin or very curly script fonts can break at small sizes.',
+    a: 'There are 30 to choose from: sans serif, monospace, handwriting and serif. Bold, rounded fonts work best; thin or very curly ones can break at small sizes.',
   },
   {
     q: 'My name is long.',

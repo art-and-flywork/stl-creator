@@ -4,7 +4,7 @@ Web app to configure the sculpted Sofle keycaps in
 [models/keycaps](../../models/keycaps), preview them in 3D and download STLs. OpenSCAD runs in the browser via
 WebAssembly.
 
-Type the legends, drag the sliders, choose a legend font from Google Fonts,
+Type the legends, drag the sliders, choose a legend font,
 and download the STL of the whole set or one half. For one key, see
 [single-keycap](../single-keycap). See
 [PLAN.md](PLAN.md) for what is done and what is next.

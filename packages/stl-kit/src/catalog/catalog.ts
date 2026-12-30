@@ -97,7 +97,7 @@ export const CREATORS: Creator[] = [
   {
     id: 'keychain',
     name: 'Name keychain',
-    tagline: 'Your name as a printable tag, in any Google font, with a hole for a key ring.',
+    tagline: 'Your name as a printable tag, in a font of your choice, with a hole for a key ring.',
     keywords: ['keychain', 'name', 'tag', 'label', 'text', 'gift', 'stl', '3d print'],
     devPort: 5173,
     path: '/keychain/',

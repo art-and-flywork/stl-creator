@@ -1,9 +1,13 @@
 import { clampRange, pickSettings, toScad, type Range } from '@stl-creator/stl-kit'
 import { scadDefaults } from './files'
 
+/** Lines of text on the tag. */
+export type LineCount = 1 | 2
+
 export interface Params {
   text_1: string
   text_2: string
+  line_count: LineCount
   length: number
   width: number
   point_length: number
@@ -17,6 +21,7 @@ export interface Params {
 const SETTINGS = [
   'text_1',
   'text_2',
+  'line_count',
   'length',
   'width',
   'point_length',
@@ -33,7 +38,8 @@ const scad = scadDefaults()
 export const DEFAULTS = pickSettings<Params>(scad, SETTINGS)
 
 // fixed sizes of the model
-const HOLE_BORDER = scad.hole_border as number
+/** Around the hole up to the raised edge: the ring and the gap. */
+const HOLE_BORDER = (scad.ring_width as number) + (scad.ring_gap as number)
 const TEXT_MARGIN = scad.text_margin as number
 const LINE_GAP = scad.line_gap as number
 
@@ -53,14 +59,20 @@ export const RANGES = {
   // whole layers of 0.2 mm
   thickness: { min: 1, max: 5, step: 0.2, unit: 'mm' },
   raised: { min: 0.4, max: 2, step: 0.2, unit: 'mm' },
-  rim_width: { min: 1, max: 4, step: 0.5, unit: 'mm' },
+  rim_width: { min: 1, max: 3, step: 0.5, unit: 'mm' },
 } satisfies Record<string, Range>
 
-/** The triangle holds the hole with its border, and leaves room for the text. */
-export function pointRange({ length, hole_size }: Pick<Params, 'length' | 'hole_size'>): Range {
+/** The hole with its ring and the edge fits the width, and a triangle that leaves room for the text. */
+export function holeRange({ length, width, rim_width }: Pick<Params, 'length' | 'width' | 'rim_width'>): Range {
+  const room = Math.min(width, length - MIN_BODY) - 2 * (HOLE_BORDER + rim_width)
+  return { ...RANGES.hole_size, max: Math.min(RANGES.hole_size.max, room) }
+}
+
+/** The triangle holds the hole with its ring and the edge, and leaves room for the text. */
+export function pointRange({ length, hole_size, rim_width }: Pick<Params, 'length' | 'hole_size' | 'rim_width'>): Range {
   return {
     ...RANGES.point_length,
-    min: Math.ceil(hole_size + 2 * HOLE_BORDER),
+    min: Math.ceil(hole_size + 2 * (HOLE_BORDER + rim_width)),
     max: Math.min(RANGES.point_length.max, length - MIN_BODY),
   }
 }
@@ -81,11 +93,13 @@ const cleanText = (text: unknown) => String(text ?? '').slice(0, MAX_TEXT_LENGTH
 export function clampParams(params: Params): Params {
   const length = clampRange(params.length, RANGES.length)
   const width = clampRange(params.width, RANGES.width)
-  const hole_size = clampRange(params.hole_size, RANGES.hole_size)
-  const point_length = clampRange(params.point_length, pointRange({ length, hole_size }))
+  const rim_width = clampRange(params.rim_width, rimRange(width))
+  const hole_size = clampRange(params.hole_size, holeRange({ length, width, rim_width }))
+  const point_length = clampRange(params.point_length, pointRange({ length, hole_size, rim_width }))
   return {
     text_1: cleanText(params.text_1),
     text_2: cleanText(params.text_2),
+    line_count: params.line_count === 1 ? 1 : 2,
     length,
     width,
     point_length,
@@ -93,13 +107,15 @@ export function clampParams(params: Params): Params {
     hole_size,
     thickness: clampRange(params.thickness, RANGES.thickness),
     raised: clampRange(params.raised, RANGES.raised),
-    rim_width: clampRange(params.rim_width, rimRange(width)),
+    rim_width,
   }
 }
 
-/** The lines that have something in them. */
-export function textLines({ text_1, text_2 }: Pick<Params, 'text_1' | 'text_2'>): string[] {
-  return [text_1, text_2].filter((line) => line.trim() !== '')
+type Text = Pick<Params, 'text_1' | 'text_2' | 'line_count'>
+
+/** The lines on the tag that have something in them. */
+export function textLines({ text_1, text_2, line_count }: Text): string[] {
+  return [text_1, text_2].slice(0, line_count).filter((line) => line.trim() !== '')
 }
 
 /** Where the text goes on the rectangle (mm). */
@@ -159,7 +175,7 @@ export function swapLayer(thickness: number, layer = 0.2): number {
 }
 
 /** Download name: the text in plain letters, e.g. "Bike-shed-key-tag.stl". */
-export function fileName(params: Pick<Params, 'text_1' | 'text_2'>): string {
+export function fileName(params: Text): string {
   const safe = textLines(params)
     .join(' ')
     .normalize('NFD')

@@ -159,7 +159,7 @@ export function KeycapCredits({ mode }: { mode: Mode }) {
       <dt>
         <Ext href="https://fonts.google.com">Google Fonts</Ext> via <Ext href="https://fontsource.org">Fontsource</Ext>
       </dt>
-      <dd>All Google Fonts are available for legends, downloaded as TTF files that OpenSCAD can read.</dd>
+      <dd>The 30 fonts for the legends, downloaded as TTF files that OpenSCAD can read.</dd>
       <dt>
         <Ext href="https://threejs.org">three.js</Ext> and React Three Fiber
       </dt>

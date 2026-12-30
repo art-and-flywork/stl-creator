@@ -1,18 +1,8 @@
 import { loadStored, saveStored } from '../storage'
 
-// Google Fonts via Fontsource: a JSON list of every family, and static TTF
-// files on jsDelivr. Both send CORS headers, and OpenSCAD's FreeType reads
-// TTF directly (the Google Fonts CSS API serves WOFF2 to browsers).
-
-export interface FontFamily {
-  id: string
-  family: string
-  category: string
-  weights: number[]
-  styles: string[]
-  subsets: string[]
-  defSubset: string
-}
+// Google Fonts via Fontsource: static TTF files on jsDelivr, which sends CORS
+// headers. OpenSCAD's FreeType reads TTF directly (the Google Fonts CSS API
+// serves WOFF2 to browsers).
 
 export interface FontChoice {
   id: string
@@ -34,21 +24,6 @@ export const DEFAULT_FONT: FontChoice = {
   family: 'Noto Sans Mono',
   weight: 400,
   italic: false,
-}
-
-let listPromise: Promise<FontFamily[]> | null = null
-
-export function fetchFontList(): Promise<FontFamily[]> {
-  listPromise ??= fetch('https://api.fontsource.org/v1/fonts?type=google')
-    .then((response) => {
-      if (!response.ok) throw new Error(`Font list: HTTP ${response.status}`)
-      return response.json() as Promise<FontFamily[]>
-    })
-    .catch((error) => {
-      listPromise = null
-      throw error
-    })
-  return listPromise
 }
 
 const cache = new Map<string, Promise<LoadedFont>>()

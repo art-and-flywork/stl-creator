@@ -103,13 +103,14 @@ PIECES=2 $s $f -D 'part="closed"'
 
 f=models/key-tag/key-tag.scad
 $s $f
+$s $f -D line_count=1
 $s $f -D 'text_2=""'
 $s $f -D 'text_1=""' -D 'text_2=""'
 # smallest and biggest tag, with the biggest hole, edge and corners
-$s $f -D length=35 -D width=14 -D point_length=15 -D corner_radius=6 -D hole_size=8 -D rim_width=2
-$s $f -D length=120 -D width=50 -D point_length=40 -D corner_radius=20 -D hole_size=3 -D rim_width=4
+$s $f -D length=35 -D width=14 -D point_length=14 -D corner_radius=6 -D hole_size=5 -D rim_width=2
+$s $f -D length=120 -D width=50 -D point_length=40 -D corner_radius=20 -D hole_size=8 -D rim_width=3
 # the shortest triangle on a wide tag, thinnest and thickest
-$s $f -D width=50 -D point_length=11 -D corner_radius=1 -D rim_width=1 -D thickness=1 -D raised=0.4
+$s $f -D width=50 -D point_length=12 -D corner_radius=1 -D rim_width=1 -D thickness=1 -D raised=0.4
 $s $f -D thickness=5 -D raised=2
 # sizes measured by the app
 $s $f -D 'line_sizes=[[20,8,0],[21,8,0.1]]'

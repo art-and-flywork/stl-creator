@@ -18,6 +18,9 @@ app has its own `CLAUDE.md` and `PLAN.md`.
   `CreatorPage`. Saving, share links and undo come from `useSettings`, fonts
   from `useFont`, rendering from `useLiveRender`. Never change a creator's
   storage key or link name: visitors lose their settings and shared links.
+- Fonts: every creator with text uses the kit's `FontPicker`, with one short list
+  of 30 fonts (`packages/stl-kit/src/fonts/fontList.ts`). A creator's default font
+  must be in that list. Fonts from older links and saved settings must keep working.
 - `packages/keycap-kit` holds what `apps/keycaps` (the Sofle set) and
   `apps/single-keycap` share: settings, panel sections, info sections, share
   links. Both use the model in `models/keycaps`.

@@ -1,4 +1,14 @@
-import { CreatorPage, Section, Slider, StatusLine, TextField, useLiveRender, useSettings, Viewer } from '@stl-creator/stl-kit'
+import {
+  Choice,
+  CreatorPage,
+  Section,
+  Slider,
+  StatusLine,
+  TextField,
+  useLiveRender,
+  useSettings,
+  Viewer,
+} from '@stl-creator/stl-kit'
 import { FontPicker, measureInk, useFont } from '@stl-creator/stl-kit/fonts'
 import { useMemo } from 'react'
 import { Info } from './Info'
@@ -7,6 +17,7 @@ import {
   cornerRange,
   fileName,
   fitLines,
+  holeRange,
   MAX_TEXT_LENGTH,
   pointRange,
   RANGES,
@@ -14,12 +25,18 @@ import {
   swapLayer,
   textLines,
   toDefines,
+  type LineCount,
 } from './scad/params'
 import { settingsStore } from './settings'
 import { TwoColourMesh } from './TwoColourMesh'
 import './App.css'
 
 const spawnWorker = () => new Worker(new URL('./render.worker.ts', import.meta.url), { type: 'module' })
+
+const LINE_OPTIONS: { value: LineCount; label: string }[] = [
+  { value: 1, label: '1 line' },
+  { value: 2, label: '2 lines' },
+]
 
 const NO_FONT = 'The font could not be loaded, so the text is left out. Check your connection or pick another font.'
 /** From the front and high up, so the text is easy to read. */
@@ -81,8 +98,9 @@ export default function App() {
       }
     >
       <Section title="Text">
+        <Choice label="Lines of text" value={params.line_count} options={LINE_OPTIONS} onChange={(v) => set('line_count', v)} />
         <TextField
-          label="First line"
+          label={params.line_count === 1 ? 'Text' : 'First line'}
           className="tag-input"
           value={params.text_1}
           placeholder="No text"
@@ -90,15 +108,17 @@ export default function App() {
           fontFamily={fontFamily}
           onChange={(v) => set('text_1', v)}
         />
-        <TextField
-          label="Second line"
-          className="tag-input"
-          value={params.text_2}
-          placeholder="No second line"
-          maxLength={MAX_TEXT_LENGTH}
-          fontFamily={fontFamily}
-          onChange={(v) => set('text_2', v)}
-        />
+        {params.line_count === 2 && (
+          <TextField
+            label="Second line"
+            className="tag-input"
+            value={params.text_2}
+            placeholder="No second line"
+            maxLength={MAX_TEXT_LENGTH}
+            fontFamily={fontFamily}
+            onChange={(v) => set('text_2', v)}
+          />
+        )}
         <p className="size-note">The letters get as big as fits on the tag. For bigger letters, make the tag longer or wider.</p>
         {hasText && <FontPicker value={fontChoice} status={fontStatus} onChange={setFontChoice} />}
       </Section>
@@ -156,7 +176,7 @@ export default function App() {
         <Slider
           label="Key ring hole"
           value={params.hole_size}
-          range={RANGES.hole_size}
+          range={holeRange(params)}
           hint="across"
           onChange={(v) => set('hole_size', v)}
         />

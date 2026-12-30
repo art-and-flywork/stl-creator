@@ -5,7 +5,8 @@
 // stl-creator app overrides these with -D.
 
 text_1 = "Bike"; // first line
-text_2 = "shed"; // second line, below it; empty for one line
+text_2 = "shed"; // second line, below it
+line_count = 2; // 1 leaves the second line out
 length = 62; // the whole tag, triangle included
 width = 26;
 point_length = 15; // the triangle's share of the length
@@ -13,13 +14,14 @@ corner_radius = 4; // round corners of the rectangle
 hole_size = 5; // hole for the key ring, across
 thickness = 2; // the tag itself: change the filament at this height
 raised = 0.8; // how far the edge and the text stand out above it
-rim_width = 1.5; // the raised edge
+rim_width = 1; // the raised edge
 font = ""; // e.g. "Fredoka:style=SemiBold"; empty uses OpenSCAD's default font
 // per line that is not empty: [width, height, shift left] of the letters in mm.
 // The app measures them in the font; empty = a rough guess
 line_sizes = [];
 
-hole_border = 3; // around the hole, raised too
+ring_width = 1.5; // raised ring around the hole
+ring_gap = 1; // between that ring and the raised edge
 text_margin = 2; // free space between the edge and the text, at least
 line_gap = 0.3; // between two lines, as a share of the tallest line
 
@@ -28,7 +30,8 @@ $fs = 0.3;
 
 eps = 0.01;
 
-tip_r = hole_size / 2 + hole_border;
+ring_r = hole_size / 2 + ring_width;
+tip_r = ring_r + ring_gap + rim_width;
 body_x = point_length - length / 2; // where the triangle becomes the rectangle
 hole_x = tip_r - length / 2;
 
@@ -40,7 +43,7 @@ margin = rim_width + max(text_margin, 0.3 * corner_radius);
 text_x = (body_x + length / 2) / 2; // middle of the rectangle
 text_box = [length - point_length - 2 * margin, width - 2 * margin];
 
-lines = [for (t = [text_1, text_2]) if (t != "") t];
+lines = [for (t = line_count == 1 ? [text_1] : [text_1, text_2]) if (t != "") t];
 
 module outline() {
   hull() {
@@ -73,7 +76,7 @@ difference() {
         outline();
         offset(r = -rim_width) outline();
       }
-      translate([hole_x, 0]) circle(tip_r);
+      translate([hole_x, 0]) circle(ring_r);
       if (len(lines) > 0) letters();
     }
   }
