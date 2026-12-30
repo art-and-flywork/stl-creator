@@ -24,7 +24,8 @@ two colours with one filament change. The 3D view shows those two colours; the S
 has none.
 
 The app measures both lines in the chosen font and passes their size
-(`line_sizes`). They get the same letter size, as big as fits.
+(`line_sizes`). They get the same letter size, as big as fits,
+with 4 mm free behind the last letter and 2 mm on the other sides.
 
 The site has two other tags: `key-label` ("Key tag for paper") holds a paper card,
 `keychain` follows the shape of a name.

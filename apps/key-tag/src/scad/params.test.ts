@@ -76,8 +76,8 @@ describe('fitLines', () => {
   const ink = (width: number, height: number, offset = 0) => ({ width, height, offset })
 
   it('fits one line both ways', () => {
-    expect(textBox(DEFAULTS)).toEqual({ width: 41, height: 20 })
-    expect(fitLines(DEFAULTS, [ink(400, 50, 20)])).toEqual([[41, 5.13, 2.05]])
+    expect(textBox(DEFAULTS)).toEqual({ width: 39, height: 20 })
+    expect(fitLines(DEFAULTS, [ink(400, 50, 20)])).toEqual([[39, 4.88, 1.95]])
     expect(fitLines(DEFAULTS, [ink(100, 100)])).toEqual([[20, 20, 0]])
   })
 

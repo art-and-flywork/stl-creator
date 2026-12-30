@@ -41,6 +41,8 @@ export const DEFAULTS = pickSettings<Params>(scad, SETTINGS)
 /** Around the hole up to the raised edge: the ring and the gap. */
 const HOLE_BORDER = (scad.ring_width as number) + (scad.ring_gap as number)
 const TEXT_MARGIN = scad.text_margin as number
+/** Free space behind the last letter (mm). */
+const END_MARGIN = scad.end_margin as number
 const LINE_GAP = scad.line_gap as number
 
 /** The rectangle next to the triangle never gets shorter than this (mm). */
@@ -120,8 +122,9 @@ export function textLines({ text_1, text_2, line_count }: Text): string[] {
 
 /** Where the text goes on the rectangle (mm). */
 export function textBox({ length, width, point_length, corner_radius, rim_width }: Params): { width: number; height: number } {
-  const margin = rim_width + Math.max(TEXT_MARGIN, 0.3 * corner_radius)
-  return { width: length - point_length - 2 * margin, height: width - 2 * margin }
+  const free = (space: number) => rim_width + Math.max(space, 0.3 * corner_radius)
+  const margin = free(TEXT_MARGIN)
+  return { width: length - point_length - margin - free(END_MARGIN), height: width - 2 * margin }
 }
 
 /** A line of text as measured in its font, in any unit. */

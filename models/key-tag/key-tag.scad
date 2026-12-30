@@ -23,6 +23,7 @@ line_sizes = [];
 ring_width = 1.5; // raised ring around the hole
 ring_gap = 1; // between that ring and the raised edge
 text_margin = 2; // free space between the edge and the text, at least
+end_margin = 4; // the same behind the last letter: less looks cramped, as the triangle leaves the front open
 line_gap = 0.3; // between two lines, as a share of the tallest line
 
 $fa = 2;
@@ -40,8 +41,9 @@ assert(2 * tip_r <= width, "the tag is too narrow for the hole");
 
 // 0.3 × the radius keeps the corners of the text out of the round corners
 margin = rim_width + max(text_margin, 0.3 * corner_radius);
-text_x = (body_x + length / 2) / 2; // middle of the rectangle
-text_box = [length - point_length - 2 * margin, width - 2 * margin];
+end = rim_width + max(end_margin, 0.3 * corner_radius);
+text_x = (body_x + margin + length / 2 - end) / 2; // middle of the space for the text
+text_box = [length - point_length - margin - end, width - 2 * margin];
 
 lines = [for (t = line_count == 1 ? [text_1] : [text_1, text_2]) if (t != "") t];
 
