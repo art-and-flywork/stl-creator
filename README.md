@@ -18,6 +18,7 @@ apps/
   storage-box/ Drawer box with a lid + text          :5177
   ice-cube-tray/   Ice cube tray in your own size    :5179
   key-label/   Key tag for a paper name card         :5181
+  key-tag/     Key tag with raised text              :5183
   chair-leg-cap/   Soft cap for a chair leg          :5182
 packages/
   stl-kit/     Shared render worker, viewer, fields, catalog
@@ -32,6 +33,7 @@ models/
   storage-box/ Storage box OpenSCAD model
   ice-cube-tray/   Ice cube tray OpenSCAD model
   key-label/   Key tag OpenSCAD model
+  key-tag/     Key tag with text OpenSCAD model
   chair-leg-cap/   Chair leg cap OpenSCAD model
 scripts/       Model checks, thumbnails, site assembly
 ```

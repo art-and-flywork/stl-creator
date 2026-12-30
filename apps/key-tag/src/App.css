@@ -1,0 +1,15 @@
+/* Key tag styles; the shared layout comes from @stl-creator/stl-kit. */
+
+.tag-input {
+  height: 48px !important;
+  padding-block: 0;
+  font-size: 20px;
+  line-height: 46px;
+  text-align: center;
+}
+
+.size-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}

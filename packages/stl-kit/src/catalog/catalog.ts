@@ -2,6 +2,7 @@ import chairLegCapImage from './images/chair-leg-cap.png'
 import honeycombTrayImage from './images/honeycomb-tray.png'
 import iceCubeTrayImage from './images/ice-cube-tray.png'
 import keyLabelImage from './images/key-label.png'
+import keyTagImage from './images/key-tag.png'
 import keycapsImage from './images/keycaps.png'
 import keychainImage from './images/keychain.png'
 import markerHolderImage from './images/marker-holder.png'
@@ -101,6 +102,15 @@ export const CREATORS: Creator[] = [
     devPort: 5173,
     path: '/keychain/',
     image: keychainImage,
+  },
+  {
+    id: 'key-tag',
+    name: 'Key tag with text',
+    tagline: 'A printed key tag with raised text and edge, in two colours with one filament change.',
+    keywords: ['key', 'label', 'tag', 'ring', 'fob', 'keychain', 'text', 'two-colour', 'color', 'stl', '3d print'],
+    devPort: 5183,
+    path: '/key-tag/',
+    image: keyTagImage,
   },
   {
     id: 'key-label',
