@@ -8,6 +8,7 @@ import keychainImage from './images/keychain.png'
 import markerHolderImage from './images/marker-holder.png'
 import onigiriImage from './images/onigiri.png'
 import singleKeycapImage from './images/single-keycap.png'
+import stackableBoxImage from './images/stackable-box.png'
 import storageBoxImage from './images/storage-box.png'
 import vaseImage from './images/vase.png'
 
@@ -66,6 +67,15 @@ export const CREATORS: Creator[] = [
     devPort: 5177,
     path: '/storage-box/',
     image: storageBoxImage,
+  },
+  {
+    id: 'stackable-box',
+    name: 'Stackable box',
+    tagline: 'A light, strong box that stacks, in your own size, with an optional lid.',
+    keywords: ['stackable', 'stacking', 'storage', 'box', 'crate', 'bin', 'lid', 'container', 'organizer', 'pantry', 'kitchen', 'cans', 'hobby', 'label', 'hexagon', 'stl', '3d print'],
+    devPort: 5184,
+    path: '/stackable-box/',
+    image: stackableBoxImage,
   },
   {
     id: 'honeycomb-tray',

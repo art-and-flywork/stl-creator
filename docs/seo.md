@@ -48,6 +48,7 @@ effect or event handler, or behind a check. The build stops when the render fail
 | `/vase/` | Custom vase STL generator \| stl-creator.app |
 | `/onigiri/` | Onigiri rice mold STL generator \| stl-creator.app |
 | `/storage-box/` | Custom storage box with lid STL generator \| stl-creator.app |
+| `/stackable-box/` | Custom stackable box STL generator \| stl-creator.app |
 | `/ice-cube-tray/` | Custom ice cube tray STL generator \| stl-creator.app |
 | `/honeycomb-tray/` | Honeycomb storage wall tray STL generator \| stl-creator.app |
 | `/marker-holder/` | Angled marker holder STL generator \| stl-creator.app |

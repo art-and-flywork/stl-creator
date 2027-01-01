@@ -1,0 +1,188 @@
+// Stackable box with an optional lid. The bottom of a box drops into the rim
+// of the one below and stands on a flat ledge there, so the walls line up and
+// nothing sticks out above the rim. A lid has the same bottom and the same
+// rim, so boxes also stack on lids.
+// The ledge doubles as the stiff edge that keeps the long walls straight, and
+// closed corners carry the stack. Every overhang is 45 degrees: no supports.
+// See README.md for the calculations. All sizes in mm. The stl-creator app
+// overrides these with -D.
+
+part = "box"; // "box", "lid" or "both" to print; "stack" shows boxes on each other, with the lid on top
+width = 164; // outside, left to right along the front
+length = 240; // outside, front to back
+height = 122; // outside, one box on its own
+corner_radius = 8; // round corners, seen from above
+wall = 1.6; // side walls
+floor_t = 3; // bottom; thick with infill is stiffer than thin and solid
+holes = true; // holes in the walls, to save filament
+hole_size = 12; // width of the holes, adjusted a little to fill the wall
+front_opening = false; // a lower part in the front, to reach in
+label = true; // a closed field for a sticker in the front
+label_width = 70;
+label_height = 30;
+stack_play = 0.3; // gap between a box and the rim it stands in, on every side
+
+ledge = 2.4; // how far the ledge sticks in from the wall
+ledge_edge = 0.8; // height of its front edge, above the slope
+foot_straight = 3.1; // straight part of the foot, below the slope
+rim_land = 0.8; // flat top of the rim
+rim_gap = 0.4; // free space between the slope of the foot and the rim
+knee = 0.8; // extra thickness where the foot meets the wall
+lid_t = 1.6; // plate of the lid
+rib = 3; // between the holes
+corner_solid = 6; // closed strip next to the round corner
+band = 4; // closed strip above the foot and below the ledge
+label_depth = 0.4; // how deep the label field lies in the wall
+label_margin = 3; // closed strip around the label and the opening
+opening_share = 0.6; // width of the front opening, as a share of the front between its closed corners
+opening_depth = 0.3; // depth of the front opening, as a share of the height
+max_opening = 60; // and never deeper than this
+grip = 36; // notches in the middle of the front and back rim, to lift a lid or box
+min_corner_r = 0.5; // inner corners never get sharper than this
+part_gap = 10; // between the two parts on the print bed
+stack_boxes = 2; // in the "stack" view
+
+$fa = 4;
+$fs = 0.5;
+
+eps = 0.01;
+
+corner_r = min(max(corner_radius, min_corner_r), min(length, width) / 2 - 1);
+foot_inset = wall + stack_play;
+foot_h = foot_straight + foot_inset; // here the box reaches its full size
+rim_h = foot_h - rim_land - rim_gap; // from the ledge to the top of the rim
+ledge_in = wall + ledge;
+lid_seat = foot_h; // the next box stands at this height in the lid
+lid_h = lid_seat + rim_h;
+ledge_z = height - rim_h;
+side = max(corner_r, wall) + corner_solid; // closed corner columns
+field_z0 = foot_h + knee + band;
+field_z1 = ledge_z - ledge_edge - ledge - band;
+
+open_d = min(height * opening_depth, max_opening);
+open_w = (width - 2 * side) * opening_share;
+has_opening = front_opening && open_w >= 20;
+// the label sits in the middle of what is left of the front
+label_top = has_opening ? min(field_z1, height - open_d - label_margin) : field_z1;
+label_w = min(label_width, width - 2 * side);
+label_h = min(label_height, label_top - field_z0);
+label_z = (field_z0 + label_top) / 2;
+has_label = label && label_h >= 5 && label_w >= 10;
+
+if (part == "box") {
+  box();
+} else if (part == "lid") {
+  lid();
+} else if (part == "stack") {
+  for (i = [0:stack_boxes - 1]) translate([0, 0, i * ledge_z]) box();
+  translate([0, 0, stack_boxes * ledge_z]) lid();
+} else {
+  translate([0, -(width + part_gap) / 2, 0]) box();
+  translate([0, (width + part_gap) / 2, 0]) lid();
+}
+
+// The outline seen from above, `inset` smaller on every side. The corners
+// share their centres, so walls and gaps are equally thick all round.
+// The front is at +x.
+module outline(inset) {
+  r = max(corner_r - inset, min_corner_r);
+  hull()
+    for (sx = [-1, 1], sy = [-1, 1])
+      translate([sx * (length / 2 - inset - r), sy * (width / 2 - inset - r)]) circle(r);
+}
+
+// From outline `i0` at height z0 to outline `i1` at height z1.
+module slab(z0, i0, z1, i1) {
+  if (i0 == i1) translate([0, 0, z0]) linear_extrude(z1 - z0) outline(i0);
+  else
+    hull() {
+      translate([0, 0, z0]) linear_extrude(eps) outline(i0);
+      translate([0, 0, z1 - eps]) linear_extrude(eps) outline(i1);
+    }
+}
+
+// The full outside: the foot, its slope and the walls.
+module outside(h) {
+  slab(0, foot_inset, foot_straight + eps, foot_inset);
+  slab(foot_straight, foot_inset, foot_h, 0);
+  slab(foot_h - eps, 0, h, 0);
+}
+
+// The space above the ledge, where the next foot goes. Its top widens along
+// with the slope of that foot.
+module seat(z, h) {
+  bevel = z + rim_h - (wall - rim_land);
+  slab(z, wall, bevel + eps, wall);
+  slab(bevel, wall, h, rim_land);
+  slab(h - eps, rim_land, h + 1, rim_land);
+  translate([0, 0, z]) linear_extrude(h) square([length + 2, min(grip, width / 3)], center = true);
+}
+
+module box() {
+  slope_z = foot_h + knee; // up to here the inside follows the foot
+  difference() {
+    outside(height);
+    slab(floor_t, wall + max(slope_z - floor_t, 0), max(slope_z, floor_t + eps) + eps, wall);
+    slab(max(slope_z, floor_t), wall, ledge_z - ledge_edge - ledge + eps, wall);
+    slab(ledge_z - ledge_edge - ledge, wall, ledge_z - ledge_edge, ledge_in);
+    slab(ledge_z - ledge_edge - eps, ledge_in, ledge_z + 1, ledge_in);
+    seat(ledge_z, height);
+    if (holes) {
+      for (a = [0, 180]) rotate(a) through(length) hole_field(width, a == 0);
+      for (a = [90, 270]) rotate(a) through(width) hole_field(length, false);
+    }
+    if (has_opening) through(length, ledge_in + 1) opening();
+    if (has_label)
+      translate([length / 2 - label_depth, 0, label_z]) rotate([90, 0, 90])
+        linear_extrude(1) offset(1) square([label_w - 2, label_h - 2], center = true);
+  }
+}
+
+// Stands on the ledge like a box does, and holds the next one the same way.
+module lid() {
+  difference() {
+    outside(lid_h);
+    slab(lid_t, ledge_in, lid_seat + 1, ledge_in);
+    seat(lid_seat, lid_h);
+  }
+}
+
+// Cuts a drawing of the wall (across, up) through the wall at +x.
+module through(size, depth = wall + 1) {
+  translate([size / 2 - depth, 0, 0]) rotate([90, 0, 90]) linear_extrude(depth + 1) children();
+}
+
+// The front opening: sloped sides, so the closed edge runs on into the rim.
+module opening() {
+  slope = min(open_d / 2, open_w / 4);
+  polygon([
+    [-open_w / 2 + slope, height - open_d], [open_w / 2 - slope, height - open_d],
+    [open_w / 2, height + eps], [open_w / 2, height + 1], [-open_w / 2, height + 1], [-open_w / 2, height + eps],
+  ]);
+}
+
+// Rows of hexagons with 45 degree tops, which print cleanly at any size. Only
+// whole holes: their size and height are adjusted until they fill the wall.
+module hole_field(size, front) {
+  w = size - 2 * side;
+  h = field_z1 - field_z0;
+  columns = max(round((w + rib) / (hole_size + rib)), 1);
+  hw = (w + rib) / columns - rib; // width of a hole
+  step = hw / 2 + rib * (sqrt(2) - 0.5); // from row to row, without the straight sides
+  rows = max(round((h - hw / 2 + rib * (sqrt(2) - 0.5)) / (step + hw * 0.45)), 1);
+  straight = (h - hw - (rows - 1) * step) / rows;
+  if (w > 0 && hw >= 3 && straight >= 0)
+    for (r = [0:rows - 1], c = [0:columns - 1 - r % 2]) {
+      x = -w / 2 + hw / 2 + (c + (r % 2) / 2) * (hw + rib);
+      z = field_z0 + (hw + straight) / 2 + r * (step + straight);
+      if (!(front && blocked(x, z, hw / 2, (hw + straight) / 2)))
+        translate([x, z])
+          polygon([for (p = [[1, -1], [1, 1], [0, 2], [-1, 1], [-1, -1], [0, -2]])
+            [p.x * hw / 2, abs(p.y) == 2 ? sign(p.y) * (straight + hw) / 2 : p.y * straight / 2]]);
+    }
+}
+
+// Is this hole in the way of the label or the opening?
+function blocked(x, z, hw, hh) =
+  (has_label && abs(x) < hw + label_w / 2 + label_margin && abs(z - label_z) < hh + label_h / 2 + label_margin)
+  || (has_opening && abs(x) < hw + open_w / 2 + label_margin && z + hh > height - open_d - label_margin);
