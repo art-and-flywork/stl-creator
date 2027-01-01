@@ -69,23 +69,24 @@
 
 /* the invitation to tip, right after the search */
 .support-invite {
-  margin: 28px 0;
-  padding-top: 24px;
+  margin: 36px 0 32px;
+  padding-top: 32px;
   border-top: 1px solid var(--line);
 }
 
 .support-invite p {
-  margin: 0 0 14px;
+  margin: 0 0 24px;
   color: var(--muted);
   font-size: 18px; /* the same size as the intro */
 }
 
 .coffee {
-  padding: 11px 20px;
+  padding: 9px 16px;
   border: 1px solid var(--ink);
   border-radius: 6px;
-  background: var(--paper);
-  font-size: 18px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -97,14 +98,14 @@
 /* only with a real pointer: on a touch screen the hover look would stick after a tap */
 @media (hover: hover) {
   .coffee:hover {
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--paper);
+    color: var(--ink);
   }
 }
 
 .coffee:active {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -261,8 +262,8 @@
   }
 
   .support-invite {
-    margin: 24px 0;
-    padding-top: 20px;
+    margin: 32px 0;
+    padding-top: 28px;
   }
 
   .mat {
