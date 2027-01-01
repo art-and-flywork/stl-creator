@@ -38,7 +38,8 @@ label_margin = 3; // closed strip around the label and the opening
 opening_share = 0.6; // width of the front opening, as a share of the front between its closed corners
 opening_depth = 0.3; // depth of the front opening, as a share of the height
 max_opening = 60; // and never deeper than this
-grip = 36; // notches in the middle of the front and back rim, to lift a lid or box
+grip = 36; // notches in the middle of the front and back rim, to lift a lid or box; measured halfway up
+grip_slope = 8; // each side of a notch runs up over this width, in two round bends
 min_corner_r = 0.5; // inner corners never get sharper than this
 part_gap = 10; // between the two parts on the print bed
 stack_boxes = 2; // in the "stack" view
@@ -117,7 +118,22 @@ module seat(z, h) {
   slab(z, wall, bevel + eps, wall);
   slab(bevel, wall, h, rim_land);
   slab(h - eps, rim_land, h + 1, rim_land);
-  translate([0, 0, z]) linear_extrude(h) square([length + 2, min(grip, width / 3)], center = true);
+  translate([-length / 2 - 1, 0, z]) rotate([90, 0, 90]) linear_extrude(length + 2) notch();
+}
+
+// The notch seen from the front, from the ledge up. Each side is two arcs, so
+// both the bottom and the top corners are round.
+module notch() {
+  flat = min(grip, width / 3) / 2 - grip_slope / 2; // half the flat bottom
+  r = (pow(grip_slope, 2) + pow(rim_h, 2)) / (4 * rim_h);
+  bend = asin(grip_slope / 2 / r);
+  steps = 10;
+  side_line = concat(
+    [for (i = [0:steps]) let (a = bend * i / steps) [flat + r * sin(a), r - r * cos(a)]],
+    [for (i = [steps - 1:-1:0]) let (a = bend * i / steps) [flat + grip_slope - r * sin(a), rim_h - r + r * cos(a)]],
+    [[flat + grip_slope, rim_h + 2]]
+  );
+  polygon(concat(side_line, [for (i = [len(side_line) - 1:-1:0]) [-side_line[i].x, side_line[i].y]]));
 }
 
 module box() {

@@ -21,7 +21,7 @@ the one below and the outer walls line up.
   with 12 mm holes.
 - **Lid.** It has the foot and the rim of a box, so boxes stack on lids. It
   prints standing, like the box.
-- **Notches** in the front and back rim, to lift a lid or the next box.
+- **Round notches** in the front and back rim, to lift a lid or the next box.
 
 ## Calculations
 
