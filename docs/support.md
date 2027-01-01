@@ -35,5 +35,5 @@ so it works above the info sheet dialog.
 - Default: inline text-link look (`.support-link`)
 - `className="support"`: muted footer control
 - `className="secondary"`: square action button (thank-you notice)
-- `className="coffee"`: larger outlined button on the start page (styled in
-  `apps/index/src/App.css`)
+- `className="coffee"`: larger black button on the start page, outlined on
+  hover (styled in `apps/index/src/App.css`)
