@@ -117,7 +117,7 @@ export default function App() {
             label="Hole size"
             value={params.hole_size}
             range={RANGES.hole_size}
-            hint="bigger holes print faster; adjusted a little to fill the wall"
+            hint="small holes keep small things in, big ones print faster"
             onChange={(v) => set('hole_size', v)}
           />
         )}

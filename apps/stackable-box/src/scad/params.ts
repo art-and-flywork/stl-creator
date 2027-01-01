@@ -63,7 +63,7 @@ export const RANGES = {
   corner_radius: { min: 3, max: 20, step: 1, unit: 'mm' },
   wall: { min: 1.2, max: 4, step: 0.4, unit: 'mm' },
   floor_t: { min: 1.2, max: 6, step: 0.2, unit: 'mm' },
-  hole_size: { min: 8, max: 25, step: 1, unit: 'mm' },
+  hole_size: { min: 4, max: 16, step: 1, unit: 'mm' },
   label_width: { min: 20, max: 160, step: 1, unit: 'mm' },
   label_height: { min: 8, max: 100, step: 1, unit: 'mm' },
   stack_play: { min: 0.1, max: 0.6, step: 0.05, unit: 'mm' },

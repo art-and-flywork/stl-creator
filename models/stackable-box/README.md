@@ -16,6 +16,9 @@ the one below and the outer walls line up.
   1.6 mm solid bottom, for about 20 g more filament.
 - **45° everywhere.** The foot, the underside of the ledge and the tops of the
   holes. Only whole holes, sized to fill each wall.
+- **Thinner strips between small holes.** A quarter of the hole size, from
+  1.6 to 3 mm. So a box with 4 mm holes takes only 14 g more plastic than one
+  with 12 mm holes.
 - **Lid.** It has the foot and the rim of a box, so boxes stack on lids. It
   prints standing, like the box.
 - **Notches** in the front and back rim, to lift a lid or the next box.

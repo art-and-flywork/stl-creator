@@ -29,7 +29,8 @@ rim_land = 0.8; // flat top of the rim
 rim_gap = 0.4; // free space between the slope of the foot and the rim
 knee = 0.8; // extra thickness where the foot meets the wall
 lid_t = 1.6; // plate of the lid
-rib = 3; // between the holes
+rib_max = 3; // between the holes
+rib_min = 1.6; // between small holes, so those still save filament
 corner_solid = 6; // closed strip next to the round corner
 band = 4; // closed strip above the foot and below the ledge
 label_depth = 0.4; // how deep the label field lies in the wall
@@ -48,6 +49,7 @@ $fs = 0.5;
 eps = 0.01;
 
 corner_r = min(max(corner_radius, min_corner_r), min(length, width) / 2 - 1);
+rib = min(max(hole_size / 4, rib_min), rib_max);
 foot_inset = wall + stack_play;
 foot_h = foot_straight + foot_inset; // here the box reaches its full size
 rim_h = foot_h - rim_land - rim_gap; // from the ledge to the top of the rim

@@ -55,6 +55,13 @@ describe('clampParams', () => {
   })
 })
 
+describe('hole size', () => {
+  it('goes from 4 mm for small things to 16 mm', () => {
+    expect(clampParams({ ...DEFAULTS, hole_size: 1 }).hole_size).toBe(4)
+    expect(clampParams({ ...DEFAULTS, hole_size: 30 }).hole_size).toBe(16)
+  })
+})
+
 describe('defines', () => {
   it('pass every setting', () => {
     const defines = toDefines(DEFAULTS)

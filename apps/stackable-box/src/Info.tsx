@@ -24,7 +24,7 @@ const FAQ = [
   },
   {
     q: 'Small things fall through the holes. What now?',
-    a: 'Make the holes smaller, or turn them off. The bottom is always closed. The default box without holes takes about 80 g more filament.',
+    a: 'Make the holes smaller, down to 4 mm wide and about 6 mm high. That hardly takes more filament, but prints slower. For even smaller things turn the holes off: the default box then takes about 80 g more filament. The bottom is always closed.',
   },
   ...COMMON_FAQ,
 ]

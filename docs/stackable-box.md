@@ -12,7 +12,7 @@ design choices and strength calculations are in the
 | Width, Length | `width`, `length` | 50–420 mm, outside; the front is along the width |
 | Height | `height` | 25–400 mm, one box on its own |
 | Round corners | `corner_radius` | 3–20 mm |
-| Holes in the walls, Hole size | `holes`, `hole_size` | 8–25 mm, adjusted to fill each wall with whole holes |
+| Holes in the walls, Hole size | `holes`, `hole_size` | 4–16 mm, adjusted a little to fill each wall with whole holes |
 | Wall thickness | `wall` | 1.2–4 mm |
 | Bottom thickness | `floor_t` | 1.2–6 mm |
 | Room between stacked boxes | `stack_play` | 0.1–0.6 mm on every side |
