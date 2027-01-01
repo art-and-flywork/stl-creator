@@ -8,6 +8,7 @@
 - [Honeycomb wall tray](honeycomb-tray.md) — tray with wall clips for the honeycomb storage wall
 - [Angled marker holder](marker-holder.md) — marker block at an angle, with a wall plate for the honeycomb wall
 - [Storage box with lid](storage-box.md) — drawer box with a lid and a text cut into it
+- [Stackable box](stackable-box.md) — box that stacks, with holes in the walls and an optional lid
 - [Ice cube tray](ice-cube-tray.md) — tray by ice cube size, columns and rows
 - [Key tag](key-label.md) — tag for a paper name card, with a closed or open back
 - [Key tag with text](key-tag.md) — printed tag with raised text and edge, for one filament change

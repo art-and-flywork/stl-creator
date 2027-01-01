@@ -16,6 +16,7 @@ apps/
   honeycomb-tray/  Tray for the honeycomb wall       :5175
   marker-holder/   Angled marker holder + wall plate :5176
   storage-box/ Drawer box with a lid + text          :5177
+  stackable-box/   Box that stacks, optional lid     :5184
   ice-cube-tray/   Ice cube tray in your own size    :5179
   key-label/   Key tag for a paper name card         :5181
   key-tag/     Key tag with raised text              :5183
@@ -31,6 +32,7 @@ models/
   honeycomb-tray/  Honeycomb wall tray OpenSCAD model
   marker-holder/   Marker holder OpenSCAD model (uses the tray clip)
   storage-box/ Storage box OpenSCAD model
+  stackable-box/   Stackable box OpenSCAD model
   ice-cube-tray/   Ice cube tray OpenSCAD model
   key-label/   Key tag OpenSCAD model
   key-tag/     Key tag with text OpenSCAD model

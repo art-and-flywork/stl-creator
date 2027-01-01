@@ -27,6 +27,7 @@ thumb onigiri 55,0,25 models/onigiri/onigiri.scad
 thumb honeycomb-tray 65,0,330 models/honeycomb-tray/honeycomb-tray.scad
 thumb marker-holder 65,0,330 models/marker-holder/marker-holder.scad -D 'part="holder"'
 thumb storage-box 50,0,20 models/storage-box/storage-box.scad -D 'part="closed"' -D 'font="Playwrite NL"'
+thumb stackable-box 65,0,55 models/stackable-box/stackable-box.scad -D 'part="stack"'
 thumb ice-cube-tray 45,0,25 models/ice-cube-tray/ice-cube-tray.scad
 thumb keychain 40,0,20 models/keychain/keychain.scad -D 'font="Arial Rounded MT Bold"' -D 'name="Robin"'
 # key-label and key-tag are not in this list: their pictures have more colours and a key ring in them
