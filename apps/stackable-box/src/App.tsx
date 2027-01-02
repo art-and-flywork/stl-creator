@@ -135,6 +135,14 @@ export default function App() {
           hint="thicker sags less"
           onChange={(v) => set('floor_t', v)}
         />
+        <Toggle
+          label="Grooves under the bottom"
+          checked={params.bottom_grooves}
+          onChange={(v) => set('bottom_grooves', v)}
+        />
+        <p className="size-note">
+          A diamond pattern, 0.6 mm deep, that can help against corners that lift while printing. Also on the lid.
+        </p>
         <Slider
           label="Room between stacked boxes"
           value={params.stack_play}
@@ -145,11 +153,14 @@ export default function App() {
       </Section>
 
       <Section title="Front">
-        <Toggle
-          label="Opening to reach in"
-          checked={params.front_opening}
-          onChange={(v) => set('front_opening', v)}
-        />
+        <Toggle label="Grip for your hand" checked={params.front_grip} onChange={(v) => set('front_grip', v)} />
+        {params.front_grip && (
+          <p className="size-note">
+            A wide notch in the top and a recess in the bottom edge, to lift a box when others stand close beside it.
+            The recess takes up to 14 mm of the floor at the front. Needs a box at least 40 mm high and 68 mm wide, or
+            wider with very round corners.
+          </p>
+        )}
         <Toggle label="Field for a label" checked={params.label} onChange={(v) => set('label', v)} />
         {params.label && (
           <>

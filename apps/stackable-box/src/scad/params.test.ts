@@ -12,9 +12,10 @@ describe('DEFAULTS', () => {
       corner_radius: 8,
       wall: 1.6,
       floor_t: 3,
+      bottom_grooves: true,
       holes: true,
       hole_size: 12,
-      front_opening: false,
+      front_grip: true,
       label: true,
       label_width: 70,
       label_height: 30,
@@ -26,7 +27,7 @@ describe('DEFAULTS', () => {
     expect(clampParams(DEFAULTS)).toEqual(DEFAULTS)
   })
 
-  it('hold 3 × 2 standard food cans of 76.2 × 112.7 mm, with a box on top', () => {
+  it('hold 3 × 2 standard food cans of 76.2 × 112.7 mm without the front grip, with a box on top', () => {
     const inside = insideSize(DEFAULTS)
     expect(inside.length).toBeGreaterThan(3 * 76.2)
     expect(inside.width).toBeGreaterThan(2 * 76.2)
@@ -62,6 +63,13 @@ describe('hole size', () => {
   })
 })
 
+describe.each(['bottom_grooves', 'front_grip'] as const)('%s', (name) => {
+  it('is on by default and can be turned off', () => {
+    expect(toDefines(DEFAULTS)).toContain(`${name}=true`)
+    expect(toDefines({ ...DEFAULTS, [name]: false })).toContain(`${name}=false`)
+  })
+})
+
 describe('defines', () => {
   it('pass every setting', () => {
     const defines = toDefines(DEFAULTS)
@@ -72,6 +80,12 @@ describe('defines', () => {
   it('only change the part for the stacked view', () => {
     const defines = toDefines({ ...DEFAULTS, part: 'lid' })
     expect(toStackDefines(defines)).toEqual(['part="stack"', ...defines.slice(1)])
+  })
+})
+
+describe('the front opening of 1.0', () => {
+  it('is ignored in older settings and links', () => {
+    expect(clampParams({ ...DEFAULTS, front_opening: true } as never)).toEqual(DEFAULTS)
   })
 })
 
