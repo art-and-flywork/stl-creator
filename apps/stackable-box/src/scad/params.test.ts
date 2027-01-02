@@ -16,6 +16,7 @@ describe('DEFAULTS', () => {
       holes: true,
       hole_size: 12,
       front_opening: false,
+      front_grip: false,
       label: true,
       label_width: 70,
       label_height: 30,
@@ -63,14 +64,15 @@ describe('hole size', () => {
   })
 })
 
-describe('grooves in the bottom', () => {
-  it('stay off for settings and links from before they existed', () => {
-    const { bottom_grooves: _, ...older } = DEFAULTS
-    expect(clampParams(older as never).bottom_grooves).toBe(false)
+describe.each(['bottom_grooves', 'front_grip'] as const)('%s', (name) => {
+  it('stays off for settings and links from before it existed', () => {
+    const older: Partial<typeof DEFAULTS> = { ...DEFAULTS }
+    delete older[name]
+    expect(clampParams(older as typeof DEFAULTS)[name]).toBe(false)
   })
 
-  it('reach the model when they are on', () => {
-    expect(toDefines({ ...DEFAULTS, bottom_grooves: true })).toContain('bottom_grooves=true')
+  it('reaches the model when it is on', () => {
+    expect(toDefines({ ...DEFAULTS, [name]: true })).toContain(`${name}=true`)
   })
 })
 

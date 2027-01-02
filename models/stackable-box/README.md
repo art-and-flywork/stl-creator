@@ -22,6 +22,12 @@ the one below and the outer walls line up.
   successful print](https://forum.snapmaker.com/t/yet-another-adhesion-post-but-more-specific-designing-to-reduce-warpage/16786)
   with 1 mm slots around the corners; this grid has not been test printed. It
   makes the bottom a little less stiff.
+- **Front grip (optional).** A notch in the top of the front, up to 90 mm wide
+  and 15 mm deep, and a recess of the same size in the bottom edge. Stacked,
+  they form one opening of about 26 mm high. The recess runs back at 45°, so it
+  needs no supports, and the bottom stays closed over it. Lower boxes get a
+  smaller grip (a fifth of the height); below 40 mm high or with less than
+  40 mm between the closed corners there is none.
 - **45° everywhere.** The foot, the underside of the ledge and the tops of the
   holes. Only whole holes, sized to fill each wall.
 - **Thinner strips between small holes.** A quarter of the hole size, from
@@ -65,6 +71,7 @@ a box on top, is 156 × 232 × 115.2 mm.
 | `bottom_grooves` | diamond grid of shallow grooves under the bottom of the box and the lid |
 | `holes`, `hole_size` | holes in the walls and their width (mm), adjusted to fill the wall |
 | `front_opening` | a lower part in the front, to reach in |
+| `front_grip` | notch in the top and recess in the bottom edge of the front, for a hand |
 | `label`, `label_width`, `label_height` | closed field for a sticker, 0.4 mm deep; smaller when the front has no room |
 | `stack_play` | gap between a box and the rim it stands in, on every side (mm) |
 

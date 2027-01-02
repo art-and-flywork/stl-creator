@@ -8,11 +8,15 @@ const FAQ = [
   },
   {
     q: 'Which boxes fit on each other?',
-    a: 'Boxes and lids with the same width, length, round corners, wall thickness and room between stacked boxes. The height, holes, label and front opening can differ.',
+    a: 'Boxes and lids with the same width, length, round corners, wall thickness and room between stacked boxes. The height, holes, label, front opening and grip can differ.',
   },
   {
     q: 'What fits in the default size?',
     a: 'Six standard food cans of 400 g (about 76 mm wide and 113 mm high), three by two. The box fits on a print bed of 250 × 220 mm.',
+  },
+  {
+    q: 'How do I lift a box when others stand close beside it?',
+    a: 'Turn on “Grip for your hand”. Each box then has a notch in the top of the front and a recess in its bottom edge. In a stack they form one opening for your fingers. The bottom stays closed, but the recess takes up to 14 mm of the floor at the front, so six cans no longer fit in the default size.',
   },
   {
     q: 'Can I put a box on a lid?',

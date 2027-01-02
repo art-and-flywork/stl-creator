@@ -7,7 +7,10 @@ export const CHANGELOG: Changelog = [
   {
     version: '1.1.0',
     date: '2027-01-02',
-    changes: ['New option: shallow grooves under the bottom, to help against corners that lift while printing.'],
+    changes: [
+      'New option: shallow grooves under the bottom, to help against corners that lift while printing.',
+      'New option: a grip for your hand in the front, to lift a box when others stand close beside it.',
+    ],
   },
   {
     version: '1.0.0',

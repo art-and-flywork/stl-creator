@@ -88,6 +88,12 @@ $s $f -D label_width=160 -D label_height=100 -D front_opening=true
 PIECES=2 $s $f -D 'part="both"' -D bottom_grooves=true
 PIECES=2 $s $f -D 'part="both"' -D bottom_grooves=true -D width=50 -D length=50 -D height=25 -D corner_radius=20 -D wall=4
 $s $f -D bottom_grooves=true -D width=420 -D length=420 -D height=400 -D floor_t=1.2
+# front grip: plain, with everything on, on the smallest box that has one, and too small for one
+$s $f -D front_grip=true
+$s $f -D front_grip=true -D front_opening=true -D bottom_grooves=true -D floor_t=1.2 -D wall=1.2
+$s $f -D front_grip=true -D width=68 -D length=50 -D height=40 -D bottom_grooves=true
+$s $f -D front_grip=true -D width=50 -D length=50 -D height=25
+$s $f -D front_grip=true -D width=420 -D length=420 -D height=400 -D wall=4 -D floor_t=6
 
 f=models/ice-cube-tray/ice-cube-tray.scad
 $s $f

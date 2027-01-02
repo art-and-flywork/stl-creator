@@ -18,6 +18,7 @@ bottom_grooves = false; // diamond grid of shallow grooves under the bottom, aga
 holes = true; // holes in the walls, to save filament
 hole_size = 12; // width of the holes, adjusted a little to fill the wall
 front_opening = false; // a lower part in the front, to reach in
+front_grip = false; // a wide notch in the top of the front and a recess in its bottom edge: room for a hand between stacked boxes
 label = true; // a closed field for a sticker in the front
 label_width = 70;
 label_height = 30;
@@ -41,6 +42,14 @@ opening_depth = 0.3; // depth of the front opening, as a share of the height
 max_opening = 60; // and never deeper than this
 grip = 36; // notches in the middle of the front and back rim, to lift a lid or box; measured halfway up
 grip_slope = 8; // each side of a notch runs up over this width, in two round bends
+hand_width = 90; // the front grip, at its widest
+hand_size = 15; // depth of its notch, and height and depth of its recess
+hand_share = 0.2; // but never more than this share of the height
+hand_min_width = 40; // no grip on a front or height too small for fingers
+hand_min_size = 8;
+hand_lean = 0.5; // the sides of the recess lean in this much per mm
+hand_round = 4; // round top corners of the recess
+hand_wall = 2; // the closed bottom over the recess
 min_corner_r = 0.5; // inner corners never get sharper than this
 groove_w = 1; // grooves under the bottom; narrow enough to print over without supports
 groove_depth = 0.6; // three layers of 0.2 mm
@@ -71,11 +80,18 @@ field_z1 = ledge_z - ledge_edge - ledge - band;
 open_d = min(height * opening_depth, max_opening);
 open_w = (width - 2 * side) * opening_share;
 has_opening = front_opening && open_w >= 20;
+hand_d = min(hand_size, height * hand_share);
+hand_w = min(hand_width, width - 2 * side);
+has_grip = front_grip && hand_d >= hand_min_size && hand_w >= hand_min_width;
+hand_top = hand_d + hand_wall * sqrt(2); // here the bottom over the recess meets the front
+front_z0 = has_grip ? max(field_z0, hand_top + label_margin) : field_z0;
 // the label sits in the middle of what is left of the front
-label_top = has_opening ? min(field_z1, height - open_d - label_margin) : field_z1;
+label_top = min(field_z1,
+  has_opening ? height - open_d - label_margin : field_z1,
+  has_grip ? height - hand_d - label_margin : field_z1);
 label_w = min(label_width, width - 2 * side);
-label_h = min(label_height, label_top - field_z0);
-label_z = (field_z0 + label_top) / 2;
+label_h = min(label_height, label_top - front_z0);
+label_z = (front_z0 + label_top) / 2;
 has_label = label && label_h >= 5 && label_w >= 10;
 
 if (part == "box") {
@@ -124,20 +140,21 @@ module seat(z, h) {
   slab(z, wall, bevel + eps, wall);
   slab(bevel, wall, h, rim_land);
   slab(h - eps, rim_land, h + 1, rim_land);
-  translate([-length / 2 - 1, 0, z]) rotate([90, 0, 90]) linear_extrude(length + 2) notch();
+  translate([-length / 2 - 1, 0, z]) rotate([90, 0, 90]) linear_extrude(length + 2)
+    notch(min(grip, width / 3) / 2 - grip_slope / 2, grip_slope, rim_h);
 }
 
-// The notch seen from the front, from the ledge up. Each side is two arcs, so
-// both the bottom and the top corners are round.
-module notch() {
-  flat = min(grip, width / 3) / 2 - grip_slope / 2; // half the flat bottom
-  r = (pow(grip_slope, 2) + pow(rim_h, 2)) / (4 * rim_h);
-  bend = asin(grip_slope / 2 / r);
+// A notch of depth `d` seen from the front, from its flat bottom up; `flat` is
+// half the width of that. Each side runs up over the width `slope` in two arcs,
+// so both the bottom and the top corners are round. Keep `slope` >= `d`.
+module notch(flat, slope, d) {
+  r = (pow(slope, 2) + pow(d, 2)) / (4 * d);
+  bend = asin(min(slope / 2 / r, 1));
   steps = 10;
   side_line = concat(
     [for (i = [0:steps]) let (a = bend * i / steps) [flat + r * sin(a), r - r * cos(a)]],
-    [for (i = [steps - 1:-1:0]) let (a = bend * i / steps) [flat + grip_slope - r * sin(a), rim_h - r + r * cos(a)]],
-    [[flat + grip_slope, rim_h + 2]]
+    [for (i = [steps - 1:-1:0]) let (a = bend * i / steps) [flat + slope - r * sin(a), d - r + r * cos(a)]],
+    [[flat + slope, d + 2]]
   );
   polygon(concat(side_line, [for (i = [len(side_line) - 1:-1:0]) [-side_line[i].x, side_line[i].y]]));
 }
@@ -146,8 +163,13 @@ module box() {
   slope_z = foot_h + knee; // up to here the inside follows the foot
   difference() {
     outside(height);
-    slab(floor_t, wall + max(slope_z - floor_t, 0), max(slope_z, floor_t + eps) + eps, wall);
-    slab(max(slope_z, floor_t), wall, ledge_z - ledge_edge - ledge + eps, wall);
+    difference() {
+      union() {
+        slab(floor_t, wall + max(slope_z - floor_t, 0), max(slope_z, floor_t + eps) + eps, wall);
+        slab(max(slope_z, floor_t), wall, ledge_z - ledge_edge - ledge + eps, wall);
+      }
+      if (has_grip) recess(hand_wall);
+    }
     slab(ledge_z - ledge_edge - ledge, wall, ledge_z - ledge_edge, ledge_in);
     slab(ledge_z - ledge_edge - eps, ledge_in, ledge_z + 1, ledge_in);
     seat(ledge_z, height);
@@ -156,10 +178,15 @@ module box() {
       for (a = [90, 270]) rotate(a) through(width) hole_field(length, false);
     }
     if (has_opening) through(length, ledge_in + 1) opening();
+    if (has_grip) {
+      recess(0);
+      if (!has_opening)
+        through(length, ledge_in + 1) translate([0, height - hand_d]) notch(hand_w / 2 - hand_d, hand_d, hand_d);
+    }
     if (has_label)
       translate([length / 2 - label_depth, 0, label_z]) rotate([90, 0, 90])
         linear_extrude(1) offset(1) square([label_w - 2, label_h - 2], center = true);
-    if (bottom_grooves) grooves(floor_t);
+    if (bottom_grooves) grooves(floor_t, has_grip);
   }
 }
 
@@ -177,7 +204,8 @@ module lid() {
 // It interrupts the long lines of the first layers, which shrink and pull at
 // the corners. The grid fits the bottom so that a groove runs across every
 // corner, never into it, and all grooves end before the edge.
-module grooves(t) {
+// They also keep clear of the recess for a hand, if there is one.
+module grooves(t, recessed = false) {
   inset = foot_inset + groove_edge;
   w = length - 2 * inset;
   h = width - 2 * inset;
@@ -187,12 +215,41 @@ module grooves(t) {
   dx = w / nx;
   dy = h / ny;
   translate([0, 0, -1]) linear_extrude(1 + min(groove_depth, t - groove_cover))
-    intersection() {
-      outline(inset);
-      for (s = [-1, 1], k = [1 - nx - ny:2:nx + ny - 1])
-        translate([k * dx / 4, s * k * dy / 4]) rotate(atan2(-s * dy, dx))
-          square([2 * (w + h), groove_w], center = true);
+    difference() {
+      intersection() {
+        outline(inset);
+        for (s = [-1, 1], k = [1 - nx - ny:2:nx + ny - 1])
+          translate([k * dx / 4, s * k * dy / 4]) rotate(atan2(-s * dy, dx))
+            square([2 * (w + h), groove_w], center = true);
+      }
+      if (recessed)
+        translate([length / 2 - hand_d - groove_edge, -hand_w / 2 - groove_edge])
+          square([hand_d + groove_edge, hand_w + 2 * groove_edge]);
     }
+}
+
+// The recess in the bottom edge of the front: a wedge that runs back from the
+// front at 45 degrees, so it prints without supports. With `grow` it is that
+// much bigger on every side, for the closed bottom over it.
+module recess(grow) {
+  top = hand_d + grow * sqrt(2);
+  half = hand_w / 2 + grow * sqrt(1 + hand_lean * hand_lean);
+  intersection() {
+    translate([0, width / 2, 0]) rotate([90, 0, 0]) linear_extrude(width)
+      polygon([[length / 2 - top - 1, -1], [length / 2 + 1, -1], [length / 2 + 1, top + 1]]);
+    translate([length / 2 - top - 2, 0, 0]) rotate([90, 0, 90]) linear_extrude(top + 4)
+      union() {
+        offset(hand_round) offset(-hand_round) recess_front(half, top);
+        intersection() { // the corners at the print bed stay sharp
+          recess_front(half, top);
+          translate([-width, -1]) square([2 * width, top / 2 + 1]);
+        }
+      }
+  }
+}
+
+module recess_front(half, top) {
+  polygon([[-half - hand_lean, -1], [half + hand_lean, -1], [half - top * hand_lean, top], [-half + top * hand_lean, top]]);
 }
 
 // Cuts a drawing of the wall (across, up) through the wall at +x.
@@ -230,7 +287,9 @@ module hole_field(size, front) {
     }
 }
 
-// Is this hole in the way of the label or the opening?
+// Is this hole in the way of the label, the opening or the grip?
 function blocked(x, z, hw, hh) =
   (has_label && abs(x) < hw + label_w / 2 + label_margin && abs(z - label_z) < hh + label_h / 2 + label_margin)
-  || (has_opening && abs(x) < hw + open_w / 2 + label_margin && z + hh > height - open_d - label_margin);
+  || (has_opening && abs(x) < hw + open_w / 2 + label_margin && z + hh > height - open_d - label_margin)
+  || (has_grip && abs(x) < hw + hand_w / 2 + label_margin
+    && (z - hh < hand_top + label_margin || z + hh > height - hand_d - label_margin));

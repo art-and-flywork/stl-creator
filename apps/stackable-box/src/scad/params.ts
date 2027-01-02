@@ -16,6 +16,7 @@ export interface Params {
   holes: boolean
   hole_size: number
   front_opening: boolean
+  front_grip: boolean
   label: boolean
   label_width: number
   label_height: number
@@ -34,6 +35,7 @@ const SETTINGS = [
   'holes',
   'hole_size',
   'front_opening',
+  'front_grip',
   'label',
   'label_width',
   'label_height',
@@ -87,6 +89,7 @@ export function clampParams(params: Params): Params {
     holes: Boolean(params.holes),
     hole_size: clampRange(params.hole_size, RANGES.hole_size),
     front_opening: Boolean(params.front_opening),
+    front_grip: Boolean(params.front_grip),
     label: Boolean(params.label),
     label_width: clampRange(params.label_width, RANGES.label_width),
     label_height: clampRange(params.label_height, RANGES.label_height),

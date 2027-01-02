@@ -158,6 +158,14 @@ export default function App() {
           checked={params.front_opening}
           onChange={(v) => set('front_opening', v)}
         />
+        <Toggle label="Grip for your hand" checked={params.front_grip} onChange={(v) => set('front_grip', v)} />
+        {params.front_grip && (
+          <p className="size-note">
+            A wide notch in the top and a recess in the bottom edge, to lift a box when others stand close beside it.
+            The recess takes up to 14 mm of the floor at the front. Needs a box at least 40 mm high and 68 mm wide, or
+            wider with very round corners.
+          </p>
+        )}
         <Toggle label="Field for a label" checked={params.label} onChange={(v) => set('label', v)} />
         {params.label && (
           <>

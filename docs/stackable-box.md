@@ -18,6 +18,7 @@ design choices and strength calculations are in the
 | Grooves under the bottom | `bottom_grooves` | off by default; also under the lid |
 | Room between stacked boxes | `stack_play` | 0.1–0.6 mm on every side |
 | Opening to reach in | `front_opening` | off by default: a closed rim is stiffer |
+| Grip for your hand | `front_grip` | off by default; takes up to 14 mm of the floor at the front |
 | Field for a label | `label`, `label_width`, `label_height` | smaller when the front has no room |
 | Download | `part` | Box, lid, or both; also sets the file name |
 
