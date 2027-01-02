@@ -68,3 +68,22 @@ describe('pickSettings', () => {
     expect(pickSettings<typeof defaults>({ width: 1, text: 'a', eps: 0.01 }, ['width', 'text'])).toEqual({ width: 1, text: 'a' })
   })
 })
+
+describe('settings from an older version', () => {
+  const renamed = createSettings({
+    storageKey: 'box-stl',
+    hash: 'box',
+    defaults,
+    upgrade: ({ size, ...saved }) => (size === undefined ? saved : { ...saved, width: size }),
+  })
+
+  it('are upgraded when loaded from the browser', () => {
+    stored.set('box-stl:params', JSON.stringify({ size: 30, text: 'Tea' }))
+    expect(renamed.load().params).toEqual({ width: 30, text: 'Tea' })
+  })
+
+  it('are upgraded when read from a link', () => {
+    open(`https://stl-creator.app/box/#box=${toBase64Url(JSON.stringify({ v: 1, p: { size: 30 } }))}`)
+    expect(renamed.readShared(renamed.defaults)?.params).toEqual({ width: 30, text: '' })
+  })
+})

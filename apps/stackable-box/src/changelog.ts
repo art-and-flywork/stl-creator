@@ -5,6 +5,14 @@ import type { Changelog } from '@stl-creator/stl-kit'
 // version: patch for fixes, minor for new settings, major for a new design.
 export const CHANGELOG: Changelog = [
   {
+    version: '1.2.0',
+    date: '2027-01-02',
+    changes: [
+      'Choose the bottom: smooth, lines or diamonds. Lines is new: only thin diamond lines touch the print bed.',
+      'The holes in the walls start at 6 mm instead of 12 mm, so small things stay in.',
+    ],
+  },
+  {
     version: '1.1.0',
     date: '2027-01-02',
     changes: [
