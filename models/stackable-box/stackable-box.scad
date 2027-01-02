@@ -14,6 +14,7 @@ height = 122; // outside, one box on its own
 corner_radius = 8; // round corners, seen from above
 wall = 1.6; // side walls
 floor_t = 3; // bottom; thick with infill is stiffer than thin and solid
+bottom_grooves = false; // diamond grid of shallow grooves under the bottom, against corners that lift while printing
 holes = true; // holes in the walls, to save filament
 hole_size = 12; // width of the holes, adjusted a little to fill the wall
 front_opening = false; // a lower part in the front, to reach in
@@ -41,6 +42,11 @@ max_opening = 60; // and never deeper than this
 grip = 36; // notches in the middle of the front and back rim, to lift a lid or box; measured halfway up
 grip_slope = 8; // each side of a notch runs up over this width, in two round bends
 min_corner_r = 0.5; // inner corners never get sharper than this
+groove_w = 1; // grooves under the bottom; narrow enough to print over without supports
+groove_depth = 0.6; // three layers of 0.2 mm
+groove_cover = 0.8; // at least this much bottom stays above the grooves
+groove_pitch = 20; // from groove to groove, adjusted a little to fit the bottom
+groove_edge = 6; // closed strip around the grooves: it holds the edge on the print bed and stands on the ledge
 part_gap = 10; // between the two parts on the print bed
 stack_boxes = 2; // in the "stack" view
 
@@ -153,6 +159,7 @@ module box() {
     if (has_label)
       translate([length / 2 - label_depth, 0, label_z]) rotate([90, 0, 90])
         linear_extrude(1) offset(1) square([label_w - 2, label_h - 2], center = true);
+    if (bottom_grooves) grooves(floor_t);
   }
 }
 
@@ -162,7 +169,30 @@ module lid() {
     outside(lid_h);
     slab(lid_t, ledge_in, lid_seat + 1, ledge_in);
     seat(lid_seat, lid_h);
+    if (bottom_grooves) grooves(lid_t);
   }
+}
+
+// A diamond grid of grooves in the underside of a bottom of thickness `t`.
+// It interrupts the long lines of the first layers, which shrink and pull at
+// the corners. The grid fits the bottom so that a groove runs across every
+// corner, never into it, and all grooves end before the edge.
+module grooves(t) {
+  inset = foot_inset + groove_edge;
+  w = length - 2 * inset;
+  h = width - 2 * inset;
+  diagonal = groove_pitch * sqrt(2);
+  nx = max(round(w / diagonal), 1); // whole diamonds along each side
+  ny = max(round(h / diagonal), 1);
+  dx = w / nx;
+  dy = h / ny;
+  translate([0, 0, -1]) linear_extrude(1 + min(groove_depth, t - groove_cover))
+    intersection() {
+      outline(inset);
+      for (s = [-1, 1], k = [1 - nx - ny:2:nx + ny - 1])
+        translate([k * dx / 4, s * k * dy / 4]) rotate(atan2(-s * dy, dx))
+          square([2 * (w + h), groove_w], center = true);
+    }
 }
 
 // Cuts a drawing of the wall (across, up) through the wall at +x.

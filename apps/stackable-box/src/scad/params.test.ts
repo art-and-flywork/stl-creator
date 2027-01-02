@@ -12,6 +12,7 @@ describe('DEFAULTS', () => {
       corner_radius: 8,
       wall: 1.6,
       floor_t: 3,
+      bottom_grooves: false,
       holes: true,
       hole_size: 12,
       front_opening: false,
@@ -59,6 +60,17 @@ describe('hole size', () => {
   it('goes from 4 mm for small things to 16 mm', () => {
     expect(clampParams({ ...DEFAULTS, hole_size: 1 }).hole_size).toBe(4)
     expect(clampParams({ ...DEFAULTS, hole_size: 30 }).hole_size).toBe(16)
+  })
+})
+
+describe('grooves in the bottom', () => {
+  it('stay off for settings and links from before they existed', () => {
+    const { bottom_grooves: _, ...older } = DEFAULTS
+    expect(clampParams(older as never).bottom_grooves).toBe(false)
+  })
+
+  it('reach the model when they are on', () => {
+    expect(toDefines({ ...DEFAULTS, bottom_grooves: true })).toContain('bottom_grooves=true')
   })
 })
 

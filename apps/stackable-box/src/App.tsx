@@ -135,6 +135,14 @@ export default function App() {
           hint="thicker sags less"
           onChange={(v) => set('floor_t', v)}
         />
+        <Toggle
+          label="Grooves under the bottom"
+          checked={params.bottom_grooves}
+          onChange={(v) => set('bottom_grooves', v)}
+        />
+        <p className="size-note">
+          A diamond pattern, 0.6 mm deep, that can help when corners lift while printing. Also on the lid.
+        </p>
         <Slider
           label="Room between stacked boxes"
           value={params.stack_play}

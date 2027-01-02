@@ -14,6 +14,14 @@ the one below and the outer walls line up.
   is an L-shaped column that carries the stack.
 - **Bottom with infill.** 3 mm with skins and 15% infill sags far less than a
   1.6 mm solid bottom, for about 20 g more filament.
+- **Grooves under the bottom (optional).** A diamond grid, 1 mm wide, 0.6 mm
+  deep and about 20 mm apart, breaks up the long lines of the first layers that
+  pull at the corners. A groove crosses every corner. The outer 6 mm stays closed, so the
+  edge holds on the print bed and stands on the ledge as before. At least
+  0.8 mm of bottom stays above the grooves. The idea comes from [one
+  successful print](https://forum.snapmaker.com/t/yet-another-adhesion-post-but-more-specific-designing-to-reduce-warpage/16786)
+  with 1 mm slots around the corners; this grid has not been test printed. It
+  makes the bottom a little less stiff.
 - **45° everywhere.** The foot, the underside of the ledge and the tops of the
   holes. Only whole holes, sized to fill each wall.
 - **Thinner strips between small holes.** A quarter of the hole size, from
@@ -54,6 +62,7 @@ a box on top, is 156 × 232 × 115.2 mm.
 | `width`, `length`, `height` | outside of one box (mm); the front is along `width` |
 | `corner_radius` | round corners, seen from above (mm) |
 | `wall`, `floor_t` | walls and bottom (mm) |
+| `bottom_grooves` | diamond grid of shallow grooves under the bottom of the box and the lid |
 | `holes`, `hole_size` | holes in the walls and their width (mm), adjusted to fill the wall |
 | `front_opening` | a lower part in the front, to reach in |
 | `label`, `label_width`, `label_height` | closed field for a sticker, 0.4 mm deep; smaller when the front has no room |

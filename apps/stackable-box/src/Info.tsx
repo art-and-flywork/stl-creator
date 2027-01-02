@@ -61,7 +61,8 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
               </li>
               <li>
                 <strong>Corners that lift.</strong> Clean the bed and add a brim. The bottom has to be flat to stand
-                well on the box below.
+                well on the box below. On a big box, also try “Grooves under the bottom”: they break up the long lines
+                that pull at the corners. The edge stays closed, so the box stacks the same.
               </li>
               <li>
                 <strong>Food.</strong> Printed plastic has fine grooves that are hard to clean. Keep food in its own

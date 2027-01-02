@@ -84,6 +84,10 @@ $s $f -D width=420 -D length=420 -D height=400 -D hole_size=4
 $s $f -D width=420 -D length=420 -D height=400 -D hole_size=16 -D wall=4 -D floor_t=6
 $s $f -D floor_t=1.2 -D wall=1.2 -D stack_play=0.1
 $s $f -D label_width=160 -D label_height=100 -D front_opening=true
+# grooves under the bottom: box and lid, smallest and biggest, thinnest bottom
+PIECES=2 $s $f -D 'part="both"' -D bottom_grooves=true
+PIECES=2 $s $f -D 'part="both"' -D bottom_grooves=true -D width=50 -D length=50 -D height=25 -D corner_radius=20 -D wall=4
+$s $f -D bottom_grooves=true -D width=420 -D length=420 -D height=400 -D floor_t=1.2
 
 f=models/ice-cube-tray/ice-cube-tray.scad
 $s $f
