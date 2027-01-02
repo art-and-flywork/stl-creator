@@ -14,13 +14,17 @@ the one below and the outer walls line up.
   is an L-shaped column that carries the stack.
 - **Bottom with infill.** 3 mm with skins and 15% infill sags far less than a
   1.6 mm solid bottom, for about 20 g more filament.
-- **Diamond lines under the bottom.** The bottom stands on lines of 2 mm with
-  diamonds of about 5 mm in between, which cuts the contact with the print bed
-  almost in half. Each diamond is a small dome: a pyramid with 45° sides, so it
-  needs no supports. The edge stays closed, at least 3 mm wide, so the box
-  stands on the ledge as before. At least 0.8 mm of bottom stays above the
-  domes; in a thin bottom they get a flat top, which is bridged. Not test
-  printed yet.
+- **Bottom against warping.** `"diamonds"` has grooves of 1 mm wide and 0.6 mm
+  deep, about 20 mm apart. They break up the long lines of the first layers
+  that pull at the corners. The idea comes from [one successful
+  print](https://forum.snapmaker.com/t/yet-another-adhesion-post-but-more-specific-designing-to-reduce-warpage/16786)
+  with 1 mm slots around the corners. With `"lines"` only lines of 2 mm touch the
+  print bed, with diamonds of about 5 mm in between, which cuts the contact
+  almost in half. Each of those is a small dome: a pyramid with 45° sides, so
+  it needs no supports; in a thin bottom it gets a flat top, which is bridged.
+  Both keep at least 0.8 mm of bottom and a closed edge, so the box stands on
+  the ledge as before. They make the bottom a little less stiff than
+  `"smooth"`. Neither has been test printed yet.
 - **Front grip.** A notch in the top of the front, up to 90 mm wide
   and 15 mm deep, and a recess of the same size in the bottom edge. Stacked,
   they form one opening of about 26 mm high. The recess runs back at 45°, so it
@@ -32,7 +36,7 @@ the one below and the outer walls line up.
   holes. Only whole holes, sized to fill each wall.
 - **Thinner strips between small holes.** A quarter of the hole size, from
   1.6 to 3 mm. So a box with 4 mm holes takes only 14 g more plastic than one
-  with 12 mm holes.
+  with 12 mm holes, and one with the default 6 mm holes takes the same.
 - **Lid.** It has the foot and the rim of a box, so boxes stack on lids. It
   prints standing, like the box.
 - **Round notches** in the front and back rim, to lift a lid or the next box.
@@ -68,7 +72,7 @@ a box on top, is 156 × 232 × 115.2 mm.
 | `width`, `length`, `height` | outside of one box (mm); the front is along `width` |
 | `corner_radius` | round corners, seen from above (mm) |
 | `wall`, `floor_t` | walls and bottom (mm) |
-| `bottom_grid` | diamond lines with small domes under the bottom of the box and the lid |
+| `bottom` | underside of the box and the lid: `"smooth"`, `"lines"` or `"diamonds"` |
 | `holes`, `hole_size` | holes in the walls and their width (mm), adjusted to fill the wall |
 | `front_grip` | notch in the top and recess in the bottom edge of the front, for a hand |
 | `label`, `label_width`, `label_height` | closed field for a sticker, 0.4 mm deep; smaller when the front has no room |

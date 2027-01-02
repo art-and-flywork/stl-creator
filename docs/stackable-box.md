@@ -15,7 +15,7 @@ design choices and strength calculations are in the
 | Holes in the walls, Hole size | `holes`, `hole_size` | 4–16 mm, adjusted a little to fill each wall with whole holes |
 | Wall thickness | `wall` | 1.2–4 mm |
 | Bottom thickness | `floor_t` | 1.2–6 mm |
-| Diamond lines under the bottom | `bottom_grid` | on by default; also under the lid |
+| Bottom | `bottom` | Smooth, Lines or Diamonds (default); also under the lid. `bottom_grooves` from version 1.1 is read as Diamonds or Smooth |
 | Room between stacked boxes | `stack_play` | 0.1–0.6 mm on every side |
 | Grip for your hand | `front_grip` | on by default; takes up to 14 mm of the floor at the front |
 | Field for a label | `label`, `label_width`, `label_height` | smaller when the front has no room |

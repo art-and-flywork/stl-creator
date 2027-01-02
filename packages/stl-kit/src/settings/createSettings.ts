@@ -31,6 +31,8 @@ interface Options<P> {
   hash: string
   defaults: P
   clean?: (params: P) => P
+  /** Turns settings saved or shared by an older version into the current ones, before unknown names are dropped. */
+  upgrade?: (saved: Record<string, unknown>) => Record<string, unknown>
   /** For creators with text in a font of choice. */
   font?: {
     fallback: FontChoice
@@ -48,6 +50,7 @@ export function createSettings<P extends object>({
   hash,
   defaults,
   clean = (params) => params,
+  upgrade = (saved) => saved,
   font,
 }: Options<P>): CreatorSettings<P> {
   const paramsKey = `${storageKey}:params`
@@ -57,7 +60,7 @@ export function createSettings<P extends object>({
     defaults: { params: defaults, font: fallback },
     clean,
     load: () => ({
-      params: loadStored(paramsKey, { ...defaults }, (_, saved) => clean(knownFrom(defaults, saved))),
+      params: loadStored(paramsKey, { ...defaults }, (_, saved) => clean(knownFrom(defaults, upgrade(saved as Record<string, unknown>)))),
       font: font ? loadFontChoice(fontKey, fallback) : fallback,
     }),
     save: (settings) => {
@@ -75,7 +78,7 @@ export function createSettings<P extends object>({
     readShared: () => {
       const payload = readHash<P>(hash)
       if (!payload) return null
-      return { params: clean(mergeKnown(defaults, payload.p ?? {})), font: sharedFont(payload.f, fallback) }
+      return { params: clean(mergeKnown(defaults, upgrade((payload.p ?? {}) as Record<string, unknown>))), font: sharedFont(payload.f, fallback) }
     },
   }
 }

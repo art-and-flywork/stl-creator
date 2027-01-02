@@ -1,5 +1,5 @@
 import { createSettings } from '@stl-creator/stl-kit'
-import { clampParams, DEFAULTS } from './scad/params'
+import { clampParams, DEFAULTS, upgradeParams } from './scad/params'
 
 /** Kept in the browser and in share links. */
 export const settingsStore = createSettings({
@@ -7,4 +7,5 @@ export const settingsStore = createSettings({
   hash: 'stackable-box',
   defaults: DEFAULTS,
   clean: clampParams,
+  upgrade: upgradeParams,
 })

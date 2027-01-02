@@ -1,6 +1,17 @@
 import { describe, expect, it } from 'vitest'
 import { modelFiles, MODEL_FILE } from './files'
-import { clampParams, DEFAULTS, fileName, FIXED, insideSize, stackStep, toDefines, toStackDefines } from './params'
+import {
+  BOTTOM_OPTIONS,
+  clampParams,
+  DEFAULTS,
+  fileName,
+  FIXED,
+  insideSize,
+  stackStep,
+  toDefines,
+  toStackDefines,
+  upgradeParams,
+} from './params'
 
 describe('DEFAULTS', () => {
   it('come from stackable-box.scad', () => {
@@ -12,9 +23,9 @@ describe('DEFAULTS', () => {
       corner_radius: 8,
       wall: 1.6,
       floor_t: 3,
-      bottom_grid: true,
+      bottom: 'diamonds',
       holes: true,
-      hole_size: 12,
+      hole_size: 6,
       front_grip: true,
       label: true,
       label_width: 70,
@@ -63,10 +74,27 @@ describe('hole size', () => {
   })
 })
 
-describe.each(['bottom_grid', 'front_grip'] as const)('%s', (name) => {
+describe('front_grip', () => {
   it('is on by default and can be turned off', () => {
-    expect(toDefines(DEFAULTS)).toContain(`${name}=true`)
-    expect(toDefines({ ...DEFAULTS, [name]: false })).toContain(`${name}=false`)
+    expect(toDefines(DEFAULTS)).toContain('front_grip=true')
+    expect(toDefines({ ...DEFAULTS, front_grip: false })).toContain('front_grip=false')
+  })
+})
+
+describe('bottom', () => {
+  it('reaches the model', () => {
+    for (const { value } of BOTTOM_OPTIONS)
+      expect(toDefines({ ...DEFAULTS, bottom: value })).toContain(`bottom="${value}"`)
+  })
+
+  it('falls back to the default when it is unknown', () => {
+    expect(clampParams({ ...DEFAULTS, bottom: 'waves' as never }).bottom).toBe('diamonds')
+  })
+
+  it('keeps what older settings and links chose for the grooves', () => {
+    expect(upgradeParams({ bottom_grooves: false, width: 100 })).toEqual({ bottom: 'smooth', width: 100 })
+    expect(upgradeParams({ bottom_grooves: true })).toEqual({ bottom: 'diamonds' })
+    expect(upgradeParams({ width: 100 })).toEqual({ width: 100 })
   })
 })
 

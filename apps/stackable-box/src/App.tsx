@@ -12,7 +12,17 @@ import {
 import { useMemo, useState } from 'react'
 import { Info } from './Info'
 import { MODEL_FILE } from './scad/files'
-import { fileName, insideSize, PART_OPTIONS, RANGES, stackStep, toDefines, toStackDefines } from './scad/params'
+import {
+  BOTTOM_OPTIONS,
+  fileName,
+  insideSize,
+  PART_OPTIONS,
+  RANGES,
+  stackStep,
+  toDefines,
+  toStackDefines,
+  type Bottom,
+} from './scad/params'
 import { settingsStore } from './settings'
 import './App.css'
 
@@ -135,14 +145,23 @@ export default function App() {
           hint="thicker sags less"
           onChange={(v) => set('floor_t', v)}
         />
-        <Toggle
-          label="Diamond lines under the bottom"
-          checked={params.bottom_grid}
-          onChange={(v) => set('bottom_grid', v)}
-        />
-        <p className="size-note">
-          The bottom stands on lines of 2 mm with small domes in between. That can help against corners that lift while
-          printing. Also on the lid.
+        <div className="field">
+          <label htmlFor="bottom">Bottom</label>
+          <select
+            id="bottom"
+            aria-describedby="bottom-note"
+            value={params.bottom}
+            onChange={(e) => set('bottom', e.target.value as Bottom)}
+          >
+            {BOTTOM_OPTIONS.map(({ value, label }) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <p id="bottom-note" className="size-note">
+          {BOTTOM_OPTIONS.find(({ value }) => value === params.bottom)?.hint} The lid gets the same bottom.
         </p>
         <Slider
           label="Room between stacked boxes"
