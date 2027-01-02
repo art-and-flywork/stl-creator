@@ -15,10 +15,9 @@ design choices and strength calculations are in the
 | Holes in the walls, Hole size | `holes`, `hole_size` | 4–16 mm, adjusted a little to fill each wall with whole holes |
 | Wall thickness | `wall` | 1.2–4 mm |
 | Bottom thickness | `floor_t` | 1.2–6 mm |
-| Grooves under the bottom | `bottom_grooves` | off by default; also under the lid |
+| Grooves under the bottom | `bottom_grooves` | on by default; also under the lid |
 | Room between stacked boxes | `stack_play` | 0.1–0.6 mm on every side |
-| Opening to reach in | `front_opening` | off by default: a closed rim is stiffer |
-| Grip for your hand | `front_grip` | off by default; takes up to 14 mm of the floor at the front |
+| Grip for your hand | `front_grip` | on by default; takes up to 14 mm of the floor at the front |
 | Field for a label | `label`, `label_width`, `label_height` | smaller when the front has no room |
 | Download | `part` | Box, lid, or both; also sets the file name |
 

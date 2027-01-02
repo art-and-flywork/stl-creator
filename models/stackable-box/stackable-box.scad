@@ -14,11 +14,10 @@ height = 122; // outside, one box on its own
 corner_radius = 8; // round corners, seen from above
 wall = 1.6; // side walls
 floor_t = 3; // bottom; thick with infill is stiffer than thin and solid
-bottom_grooves = false; // diamond grid of shallow grooves under the bottom, against corners that lift while printing
+bottom_grooves = true; // diamond grid of shallow grooves under the bottom, against corners that lift while printing
 holes = true; // holes in the walls, to save filament
 hole_size = 12; // width of the holes, adjusted a little to fill the wall
-front_opening = false; // a lower part in the front, to reach in
-front_grip = false; // a wide notch in the top of the front and a recess in its bottom edge: room for a hand between stacked boxes
+front_grip = true; // a wide notch in the top of the front and a recess in its bottom edge: room for a hand between stacked boxes
 label = true; // a closed field for a sticker in the front
 label_width = 70;
 label_height = 30;
@@ -36,10 +35,7 @@ rib_min = 1.6; // between small holes, so those still save filament
 corner_solid = 6; // closed strip next to the round corner
 band = 4; // closed strip above the foot and below the ledge
 label_depth = 0.4; // how deep the label field lies in the wall
-label_margin = 3; // closed strip around the label and the opening
-opening_share = 0.6; // width of the front opening, as a share of the front between its closed corners
-opening_depth = 0.3; // depth of the front opening, as a share of the height
-max_opening = 60; // and never deeper than this
+label_margin = 3; // closed strip around the label and the grip
 grip = 36; // notches in the middle of the front and back rim, to lift a lid or box; measured halfway up
 grip_slope = 8; // each side of a notch runs up over this width, in two round bends
 hand_width = 90; // the front grip, at its widest
@@ -77,18 +73,13 @@ side = max(corner_r, wall) + corner_solid; // closed corner columns
 field_z0 = foot_h + knee + band;
 field_z1 = ledge_z - ledge_edge - ledge - band;
 
-open_d = min(height * opening_depth, max_opening);
-open_w = (width - 2 * side) * opening_share;
-has_opening = front_opening && open_w >= 20;
 hand_d = min(hand_size, height * hand_share);
 hand_w = min(hand_width, width - 2 * side);
 has_grip = front_grip && hand_d >= hand_min_size && hand_w >= hand_min_width;
 hand_top = hand_d + hand_wall * sqrt(2); // here the bottom over the recess meets the front
 front_z0 = has_grip ? max(field_z0, hand_top + label_margin) : field_z0;
 // the label sits in the middle of what is left of the front
-label_top = min(field_z1,
-  has_opening ? height - open_d - label_margin : field_z1,
-  has_grip ? height - hand_d - label_margin : field_z1);
+label_top = has_grip ? min(field_z1, height - hand_d - label_margin) : field_z1;
 label_w = min(label_width, width - 2 * side);
 label_h = min(label_height, label_top - front_z0);
 label_z = (front_z0 + label_top) / 2;
@@ -177,11 +168,9 @@ module box() {
       for (a = [0, 180]) rotate(a) through(length) hole_field(width, a == 0);
       for (a = [90, 270]) rotate(a) through(width) hole_field(length, false);
     }
-    if (has_opening) through(length, ledge_in + 1) opening();
     if (has_grip) {
       recess(0);
-      if (!has_opening)
-        through(length, ledge_in + 1) translate([0, height - hand_d]) notch(hand_w / 2 - hand_d, hand_d, hand_d);
+      through(length, ledge_in + 1) translate([0, height - hand_d]) notch(hand_w / 2 - hand_d, hand_d, hand_d);
     }
     if (has_label)
       translate([length / 2 - label_depth, 0, label_z]) rotate([90, 0, 90])
@@ -257,15 +246,6 @@ module through(size, depth = wall + 1) {
   translate([size / 2 - depth, 0, 0]) rotate([90, 0, 90]) linear_extrude(depth + 1) children();
 }
 
-// The front opening: sloped sides, so the closed edge runs on into the rim.
-module opening() {
-  slope = min(open_d / 2, open_w / 4);
-  polygon([
-    [-open_w / 2 + slope, height - open_d], [open_w / 2 - slope, height - open_d],
-    [open_w / 2, height + eps], [open_w / 2, height + 1], [-open_w / 2, height + 1], [-open_w / 2, height + eps],
-  ]);
-}
-
 // Rows of hexagons with 45 degree tops, which print cleanly at any size. Only
 // whole holes: their size and height are adjusted until they fill the wall.
 module hole_field(size, front) {
@@ -287,9 +267,8 @@ module hole_field(size, front) {
     }
 }
 
-// Is this hole in the way of the label, the opening or the grip?
+// Is this hole in the way of the label or the grip?
 function blocked(x, z, hw, hh) =
   (has_label && abs(x) < hw + label_w / 2 + label_margin && abs(z - label_z) < hh + label_h / 2 + label_margin)
-  || (has_opening && abs(x) < hw + open_w / 2 + label_margin && z + hh > height - open_d - label_margin)
   || (has_grip && abs(x) < hw + hand_w / 2 + label_margin
     && (z - hh < hand_top + label_margin || z + hh > height - hand_d - label_margin));

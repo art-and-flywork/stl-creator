@@ -141,7 +141,7 @@ export default function App() {
           onChange={(v) => set('bottom_grooves', v)}
         />
         <p className="size-note">
-          A diamond pattern, 0.6 mm deep, that can help when corners lift while printing. Also on the lid.
+          A diamond pattern, 0.6 mm deep, that can help against corners that lift while printing. Also on the lid.
         </p>
         <Slider
           label="Room between stacked boxes"
@@ -153,11 +153,6 @@ export default function App() {
       </Section>
 
       <Section title="Front">
-        <Toggle
-          label="Opening to reach in"
-          checked={params.front_opening}
-          onChange={(v) => set('front_opening', v)}
-        />
         <Toggle label="Grip for your hand" checked={params.front_grip} onChange={(v) => set('front_grip', v)} />
         {params.front_grip && (
           <p className="size-note">

@@ -8,8 +8,9 @@ export const CHANGELOG: Changelog = [
     version: '1.1.0',
     date: '2027-01-02',
     changes: [
-      'New option: shallow grooves under the bottom, to help against corners that lift while printing.',
-      'New option: a grip for your hand in the front, to lift a box when others stand close beside it.',
+      'Shallow grooves under the bottom, to help against corners that lift while printing. You can turn them off.',
+      'A grip for your hand in the front, to lift a box when others stand close beside it. Turn it off for more room inside.',
+      'The grip replaces the opening to reach in.',
     ],
   },
   {

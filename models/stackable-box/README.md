@@ -14,7 +14,7 @@ the one below and the outer walls line up.
   is an L-shaped column that carries the stack.
 - **Bottom with infill.** 3 mm with skins and 15% infill sags far less than a
   1.6 mm solid bottom, for about 20 g more filament.
-- **Grooves under the bottom (optional).** A diamond grid, 1 mm wide, 0.6 mm
+- **Grooves under the bottom.** A diamond grid, 1 mm wide, 0.6 mm
   deep and about 20 mm apart, breaks up the long lines of the first layers that
   pull at the corners. A groove crosses every corner. The outer 6 mm stays closed, so the
   edge holds on the print bed and stands on the ledge as before. At least
@@ -22,12 +22,13 @@ the one below and the outer walls line up.
   successful print](https://forum.snapmaker.com/t/yet-another-adhesion-post-but-more-specific-designing-to-reduce-warpage/16786)
   with 1 mm slots around the corners; this grid has not been test printed. It
   makes the bottom a little less stiff.
-- **Front grip (optional).** A notch in the top of the front, up to 90 mm wide
+- **Front grip.** A notch in the top of the front, up to 90 mm wide
   and 15 mm deep, and a recess of the same size in the bottom edge. Stacked,
   they form one opening of about 26 mm high. The recess runs back at 45°, so it
   needs no supports, and the bottom stays closed over it. Lower boxes get a
   smaller grip (a fifth of the height); below 40 mm high or with less than
-  40 mm between the closed corners there is none.
+  40 mm between the closed corners there is none. It takes up to 14 mm of the
+  floor at the front.
 - **45° everywhere.** The foot, the underside of the ledge and the tops of the
   holes. Only whole holes, sized to fill each wall.
 - **Thinner strips between small holes.** A quarter of the hole size, from
@@ -57,7 +58,7 @@ an assumption. Load: a stack of 4 boxes with 6 cans each (0.47 kg per can), so
 | Box as solid plastic, with and without holes | 256 g and 339 g |
 | Lid | 91 g |
 
-The cans are 300 × 407 (76.2 × 112.7 mm over the seams). The room inside, with
+Six cans only fit with `front_grip=false`. They are 300 × 407 (76.2 × 112.7 mm over the seams). The room inside, with
 a box on top, is 156 × 232 × 115.2 mm.
 
 ## Settings
@@ -70,7 +71,6 @@ a box on top, is 156 × 232 × 115.2 mm.
 | `wall`, `floor_t` | walls and bottom (mm) |
 | `bottom_grooves` | diamond grid of shallow grooves under the bottom of the box and the lid |
 | `holes`, `hole_size` | holes in the walls and their width (mm), adjusted to fill the wall |
-| `front_opening` | a lower part in the front, to reach in |
 | `front_grip` | notch in the top and recess in the bottom edge of the front, for a hand |
 | `label`, `label_width`, `label_height` | closed field for a sticker, 0.4 mm deep; smaller when the front has no room |
 | `stack_play` | gap between a box and the rim it stands in, on every side (mm) |

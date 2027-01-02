@@ -8,15 +8,15 @@ const FAQ = [
   },
   {
     q: 'Which boxes fit on each other?',
-    a: 'Boxes and lids with the same width, length, round corners, wall thickness and room between stacked boxes. The height, holes, label, front opening and grip can differ.',
+    a: 'Boxes and lids with the same width, length, round corners, wall thickness and room between stacked boxes. The height, holes, label and grip can differ.',
   },
   {
     q: 'What fits in the default size?',
-    a: 'Six standard food cans of 400 g (about 76 mm wide and 113 mm high), three by two. The box fits on a print bed of 250 × 220 mm.',
+    a: 'Six standard food cans of 400 g (about 76 mm wide and 113 mm high), three by two, when you turn off “Grip for your hand”. With the grip there is no room for the front two. The box fits on a print bed of 250 × 220 mm.',
   },
   {
     q: 'How do I lift a box when others stand close beside it?',
-    a: 'Turn on “Grip for your hand”. Each box then has a notch in the top of the front and a recess in its bottom edge. In a stack they form one opening for your fingers. The bottom stays closed, but the recess takes up to 14 mm of the floor at the front, so six cans no longer fit in the default size.',
+    a: 'By the grip in the front: a notch in the top and a recess in the bottom edge. In a stack they form one opening for your fingers. The bottom stays closed, but the recess takes up to 14 mm of the floor at the front. Need that room? Turn off “Grip for your hand”.',
   },
   {
     q: 'Can I put a box on a lid?',
@@ -65,8 +65,8 @@ export function Info({ open, onClose }: { open: boolean; onClose: () => void }) 
               </li>
               <li>
                 <strong>Corners that lift.</strong> Clean the bed and add a brim. The bottom has to be flat to stand
-                well on the box below. On a big box, also try “Grooves under the bottom”: they break up the long lines
-                that pull at the corners. The edge stays closed, so the box stacks the same.
+                well on the box below. Keep “Grooves under the bottom” on for a big box: they break up
+                the long lines that pull at the corners. The edge stays closed, so the box stacks the same.
               </li>
               <li>
                 <strong>Food.</strong> Printed plastic has fine grooves that are hard to clean. Keep food in its own

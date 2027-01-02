@@ -73,27 +73,19 @@ f=models/stackable-box/stackable-box.scad
 $s $f
 $s $f -D 'part="lid"'
 PIECES=2 $s $f -D 'part="both"'
-$s $f -D front_opening=true
+$s $f -D front_grip=false -D bottom_grooves=false
 $s $f -D holes=false -D label=false
 # smallest and biggest boxes, narrow and tall, thinnest and thickest walls
 PIECES=2 $s $f -D 'part="both"' -D width=50 -D length=50 -D height=25 -D corner_radius=20 -D wall=4
-PIECES=2 $s $f -D 'part="both"' -D width=50 -D length=50 -D height=25 -D corner_radius=3 -D wall=1.2 -D front_opening=true
-$s $f -D width=50 -D length=420 -D height=400 -D front_opening=true
+PIECES=2 $s $f -D 'part="both"' -D width=50 -D length=50 -D height=25 -D corner_radius=3 -D wall=1.2
+$s $f -D width=50 -D length=420 -D height=400
 $s $f -D hole_size=4
 $s $f -D width=420 -D length=420 -D height=400 -D hole_size=4
 $s $f -D width=420 -D length=420 -D height=400 -D hole_size=16 -D wall=4 -D floor_t=6
 $s $f -D floor_t=1.2 -D wall=1.2 -D stack_play=0.1
-$s $f -D label_width=160 -D label_height=100 -D front_opening=true
-# grooves under the bottom: box and lid, smallest and biggest, thinnest bottom
-PIECES=2 $s $f -D 'part="both"' -D bottom_grooves=true
-PIECES=2 $s $f -D 'part="both"' -D bottom_grooves=true -D width=50 -D length=50 -D height=25 -D corner_radius=20 -D wall=4
-$s $f -D bottom_grooves=true -D width=420 -D length=420 -D height=400 -D floor_t=1.2
-# front grip: plain, with everything on, on the smallest box that has one, and too small for one
-$s $f -D front_grip=true
-$s $f -D front_grip=true -D front_opening=true -D bottom_grooves=true -D floor_t=1.2 -D wall=1.2
-$s $f -D front_grip=true -D width=68 -D length=50 -D height=40 -D bottom_grooves=true
-$s $f -D front_grip=true -D width=50 -D length=50 -D height=25
-$s $f -D front_grip=true -D width=420 -D length=420 -D height=400 -D wall=4 -D floor_t=6
+$s $f -D label_width=160 -D label_height=100
+# the smallest box that has a front grip
+$s $f -D width=68 -D length=50 -D height=40
 
 f=models/ice-cube-tray/ice-cube-tray.scad
 $s $f
