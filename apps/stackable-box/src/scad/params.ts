@@ -12,7 +12,7 @@ export interface Params {
   corner_radius: number
   wall: number
   floor_t: number
-  bottom_grooves: boolean
+  bottom_grid: boolean
   holes: boolean
   hole_size: number
   front_grip: boolean
@@ -30,7 +30,7 @@ const SETTINGS = [
   'corner_radius',
   'wall',
   'floor_t',
-  'bottom_grooves',
+  'bottom_grid',
   'holes',
   'hole_size',
   'front_grip',
@@ -83,7 +83,7 @@ export function clampParams(params: Params): Params {
     corner_radius: clampRange(params.corner_radius, RANGES.corner_radius),
     wall: clampRange(params.wall, RANGES.wall),
     floor_t: clampRange(params.floor_t, RANGES.floor_t),
-    bottom_grooves: Boolean(params.bottom_grooves),
+    bottom_grid: Boolean(params.bottom_grid),
     holes: Boolean(params.holes),
     hole_size: clampRange(params.hole_size, RANGES.hole_size),
     front_grip: Boolean(params.front_grip),

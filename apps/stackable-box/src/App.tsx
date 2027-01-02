@@ -136,12 +136,13 @@ export default function App() {
           onChange={(v) => set('floor_t', v)}
         />
         <Toggle
-          label="Grooves under the bottom"
-          checked={params.bottom_grooves}
-          onChange={(v) => set('bottom_grooves', v)}
+          label="Diamond lines under the bottom"
+          checked={params.bottom_grid}
+          onChange={(v) => set('bottom_grid', v)}
         />
         <p className="size-note">
-          A diamond pattern, 0.6 mm deep, that can help against corners that lift while printing. Also on the lid.
+          The bottom stands on lines of 2 mm with small domes in between. That can help against corners that lift while
+          printing. Also on the lid.
         </p>
         <Slider
           label="Room between stacked boxes"

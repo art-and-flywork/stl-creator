@@ -12,7 +12,7 @@ describe('DEFAULTS', () => {
       corner_radius: 8,
       wall: 1.6,
       floor_t: 3,
-      bottom_grooves: true,
+      bottom_grid: true,
       holes: true,
       hole_size: 12,
       front_grip: true,
@@ -63,7 +63,7 @@ describe('hole size', () => {
   })
 })
 
-describe.each(['bottom_grooves', 'front_grip'] as const)('%s', (name) => {
+describe.each(['bottom_grid', 'front_grip'] as const)('%s', (name) => {
   it('is on by default and can be turned off', () => {
     expect(toDefines(DEFAULTS)).toContain(`${name}=true`)
     expect(toDefines({ ...DEFAULTS, [name]: false })).toContain(`${name}=false`)

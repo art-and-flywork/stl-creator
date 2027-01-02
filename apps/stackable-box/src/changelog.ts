@@ -5,6 +5,13 @@ import type { Changelog } from '@stl-creator/stl-kit'
 // version: patch for fixes, minor for new settings, major for a new design.
 export const CHANGELOG: Changelog = [
   {
+    version: '1.2.0',
+    date: '2027-01-02',
+    changes: [
+      'The bottom stands on diamond lines with small domes in between, instead of having grooves. Even less plastic lies flat on the bed.',
+    ],
+  },
+  {
     version: '1.1.0',
     date: '2027-01-02',
     changes: [

@@ -14,14 +14,13 @@ the one below and the outer walls line up.
   is an L-shaped column that carries the stack.
 - **Bottom with infill.** 3 mm with skins and 15% infill sags far less than a
   1.6 mm solid bottom, for about 20 g more filament.
-- **Grooves under the bottom.** A diamond grid, 1 mm wide, 0.6 mm
-  deep and about 20 mm apart, breaks up the long lines of the first layers that
-  pull at the corners. A groove crosses every corner. The outer 6 mm stays closed, so the
-  edge holds on the print bed and stands on the ledge as before. At least
-  0.8 mm of bottom stays above the grooves. The idea comes from [one
-  successful print](https://forum.snapmaker.com/t/yet-another-adhesion-post-but-more-specific-designing-to-reduce-warpage/16786)
-  with 1 mm slots around the corners; this grid has not been test printed. It
-  makes the bottom a little less stiff.
+- **Diamond lines under the bottom.** The bottom stands on lines of 2 mm with
+  diamonds of about 5 mm in between, which cuts the contact with the print bed
+  almost in half. Each diamond is a small dome: a pyramid with 45° sides, so it
+  needs no supports. The edge stays closed, at least 3 mm wide, so the box
+  stands on the ledge as before. At least 0.8 mm of bottom stays above the
+  domes; in a thin bottom they get a flat top, which is bridged. Not test
+  printed yet.
 - **Front grip.** A notch in the top of the front, up to 90 mm wide
   and 15 mm deep, and a recess of the same size in the bottom edge. Stacked,
   they form one opening of about 26 mm high. The recess runs back at 45°, so it
@@ -69,7 +68,7 @@ a box on top, is 156 × 232 × 115.2 mm.
 | `width`, `length`, `height` | outside of one box (mm); the front is along `width` |
 | `corner_radius` | round corners, seen from above (mm) |
 | `wall`, `floor_t` | walls and bottom (mm) |
-| `bottom_grooves` | diamond grid of shallow grooves under the bottom of the box and the lid |
+| `bottom_grid` | diamond lines with small domes under the bottom of the box and the lid |
 | `holes`, `hole_size` | holes in the walls and their width (mm), adjusted to fill the wall |
 | `front_grip` | notch in the top and recess in the bottom edge of the front, for a hand |
 | `label`, `label_width`, `label_height` | closed field for a sticker, 0.4 mm deep; smaller when the front has no room |

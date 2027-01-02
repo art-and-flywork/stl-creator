@@ -73,7 +73,7 @@ f=models/stackable-box/stackable-box.scad
 $s $f
 $s $f -D 'part="lid"'
 PIECES=2 $s $f -D 'part="both"'
-$s $f -D front_grip=false -D bottom_grooves=false
+$s $f -D front_grip=false -D bottom_grid=false
 $s $f -D holes=false -D label=false
 # smallest and biggest boxes, narrow and tall, thinnest and thickest walls
 PIECES=2 $s $f -D 'part="both"' -D width=50 -D length=50 -D height=25 -D corner_radius=20 -D wall=4

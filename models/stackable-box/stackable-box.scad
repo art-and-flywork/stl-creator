@@ -14,7 +14,7 @@ height = 122; // outside, one box on its own
 corner_radius = 8; // round corners, seen from above
 wall = 1.6; // side walls
 floor_t = 3; // bottom; thick with infill is stiffer than thin and solid
-bottom_grooves = true; // diamond grid of shallow grooves under the bottom, against corners that lift while printing
+bottom_grid = true; // the bottom stands on a grid of diamond lines with small domes in between, against corners that lift while printing
 holes = true; // holes in the walls, to save filament
 hole_size = 12; // width of the holes, adjusted a little to fill the wall
 front_grip = true; // a wide notch in the top of the front and a recess in its bottom edge: room for a hand between stacked boxes
@@ -47,11 +47,10 @@ hand_lean = 0.5; // the sides of the recess lean in this much per mm
 hand_round = 4; // round top corners of the recess
 hand_wall = 2; // the closed bottom over the recess
 min_corner_r = 0.5; // inner corners never get sharper than this
-groove_w = 1; // grooves under the bottom; narrow enough to print over without supports
-groove_depth = 0.6; // three layers of 0.2 mm
-groove_cover = 0.8; // at least this much bottom stays above the grooves
-groove_pitch = 20; // from groove to groove, adjusted a little to fit the bottom
-groove_edge = 6; // closed strip around the grooves: it holds the edge on the print bed and stands on the ledge
+grid_line = 2; // width of the lines that stand on the print bed
+grid_gap = 5; // between the lines, adjusted a little to fit the bottom
+grid_edge = 3; // closed strip around the grid, at least: it stands on the ledge
+grid_cover = 0.8; // at least this much bottom stays above the domes
 part_gap = 10; // between the two parts on the print bed
 stack_boxes = 2; // in the "stack" view
 
@@ -175,7 +174,7 @@ module box() {
     if (has_label)
       translate([length / 2 - label_depth, 0, label_z]) rotate([90, 0, 90])
         linear_extrude(1) offset(1) square([label_w - 2, label_h - 2], center = true);
-    if (bottom_grooves) grooves(floor_t, has_grip);
+    if (bottom_grid) domes(floor_t, has_grip);
   }
 }
 
@@ -185,37 +184,57 @@ module lid() {
     outside(lid_h);
     slab(lid_t, ledge_in, lid_seat + 1, ledge_in);
     seat(lid_seat, lid_h);
-    if (bottom_grooves) grooves(lid_t);
+    if (bottom_grid) domes(lid_t);
   }
 }
 
-// A diamond grid of grooves in the underside of a bottom of thickness `t`.
-// It interrupts the long lines of the first layers, which shrink and pull at
-// the corners. The grid fits the bottom so that a groove runs across every
-// corner, never into it, and all grooves end before the edge.
-// They also keep clear of the recess for a hand, if there is one.
-module grooves(t, recessed = false) {
-  inset = foot_inset + groove_edge;
+// The domes between the grid lines, cut from the underside of a bottom of
+// thickness `t`. Each is a pyramid with 45 degree sides, which needs no
+// supports; a thin bottom cuts its top off flat, and that short stretch is
+// bridged. Only whole diamonds, and none near the recess for a hand. One
+// polyhedron for all of them, because separate ones render slowly.
+module domes(t, recessed = false) {
+  inset = foot_inset + grid_edge;
   w = length - 2 * inset;
   h = width - 2 * inset;
-  diagonal = groove_pitch * sqrt(2);
+  diagonal = (grid_gap + grid_line) * sqrt(2);
   nx = max(round(w / diagonal), 1); // whole diamonds along each side
   ny = max(round(h / diagonal), 1);
   dx = w / nx;
   dy = h / ny;
-  translate([0, 0, -1]) linear_extrude(1 + min(groove_depth, t - groove_cover))
-    difference() {
-      intersection() {
-        outline(inset);
-        for (s = [-1, 1], k = [1 - nx - ny:2:nx + ny - 1])
-          translate([k * dx / 4, s * k * dy / 4]) rotate(atan2(-s * dy, dx))
-            square([2 * (w + h), groove_w], center = true);
-      }
-      if (recessed)
-        translate([length / 2 - hand_d - groove_edge, -hand_w / 2 - groove_edge])
-          square([hand_d + groove_edge, hand_w + 2 * groove_edge]);
-    }
+  pitch = dx * dy / norm([dx, dy]); // from line to line
+  gap = pitch - grid_line;
+  open = gap / pitch / 2; // half a diagonal of an opening, as a share of dx and dy
+  depth = min(t - grid_cover, gap / 2 - 0.1);
+  centres = [
+    for (i = [1:2 * nx - 1], j = [1:2 * ny - 1])
+      let (x = (i * dx - w) / 2, y = (j * dy - h) / 2, a = open * dx, b = open * dy)
+        if ((i + j) % 2 == 0 && in_outline(abs(x) + a, abs(y), inset) && in_outline(abs(x), abs(y) + b, inset)
+          && !(recessed && x + a > length / 2 - hand_d - grid_edge && abs(y) - b < hand_w / 2 + grid_edge))
+          [x, y]
+  ];
+  // from just below the bottom to the flat top, both on the same slope
+  levels = [-0.2, depth];
+  if (len(centres) > 0)
+    polyhedron(
+      points = [
+        for (c = centres, z = levels, p = [[1, 0], [0, 1], [-1, 0], [0, -1]])
+          let (s = open * (1 - 2 * z / gap)) [c.x + p.x * s * dx, c.y + p.y * s * dy, z]
+      ],
+      faces = [
+        for (n = [0:len(centres) - 1]) let (o = 8 * n)
+          each concat(
+            [[o, o + 1, o + 2, o + 3], [o + 7, o + 6, o + 5, o + 4]],
+            [for (k = [0:3]) [o + k, o + 4 + k, o + 4 + (k + 1) % 4, o + (k + 1) % 4]]
+          )
+      ]
+    );
 }
+
+// Is the point x, y (both positive) inside the outline that is `inset` smaller?
+function in_outline(x, y, inset) =
+  let (r = max(corner_r - inset, min_corner_r), cx = length / 2 - inset - r, cy = width / 2 - inset - r)
+    x <= cx + r + eps && y <= cy + r + eps && norm([max(x - cx, 0), max(y - cy, 0)]) <= r + eps;
 
 // The recess in the bottom edge of the front: a wedge that runs back from the
 // front at 45 degrees, so it prints without supports. With `grow` it is that
